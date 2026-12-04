@@ -84,7 +84,17 @@
     transition: border-color 0.2s ease;
   }
   .ame-cart-freight__input::placeholder {
-    color: color-mix(in srgb, var(--color-primary) 40%, transparent);
+    color: var(--color-on-surface-muted, #6f645d);
+  }
+  /* Preenchimento automático do navegador (CEP salvo) pintava o campo de cinza, com texto escuro
+     sobre fundo cinza: sem contraste. Mantém o fundo e o texto do tema. */
+  .ame-cart-freight__input:-webkit-autofill,
+  .ame-cart-freight__input:-webkit-autofill:hover,
+  .ame-cart-freight__input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px var(--color-surface, #fff) inset;
+    -webkit-text-fill-color: var(--color-on-background, #201b14);
+    caret-color: var(--color-on-background, #201b14);
+    transition: background-color 9999s ease-out 0s;
   }
   .ame-cart-freight__input:focus {
     border-color: var(--color-primary, #5a4742);
