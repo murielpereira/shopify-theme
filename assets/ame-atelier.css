@@ -393,6 +393,11 @@
     width: 84%;
     margin: -42% 0 0 -42%;
   }
+
+  /* A palavra gravada (15rem) passava da largura do cartão e era cortada nas pontas. */
+  .atl--escuro .atl-hero__word {
+    font-size: 11rem;
+  }
 }
 
 /* A foto quadrada tem a coleira numa faixa no meio; o palco do topo mostra
