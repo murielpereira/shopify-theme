@@ -1,0 +1,50 @@
+{{ 'dz-natal.css' | asset_url | stylesheet_tag }}
+<section class="dz dz-secao" id="dz-duvidas">
+  <div class="dz-larg dz-faq">
+    <div>
+      {%- if section.settings.olho != blank -%}<p class="dz-olho">{{ section.settings.olho }}</p>{%- endif -%}
+      <h2 class="dz-titulo">{{ section.settings.titulo }}{% if section.settings.titulo_destaque != blank %} <em>{{ section.settings.titulo_destaque }}</em>{% endif %}</h2>
+      {%- if section.settings.texto != blank -%}<p class="dz-texto">{{ section.settings.texto }}</p>{%- endif -%}
+    </div>
+    <div class="dz-faq__lista">
+      {%- for block in section.blocks -%}
+        <details class="dz-faq__item" {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.pergunta }}<span aria-hidden="true">+</span></summary>
+          <div class="dz-faq__resposta">{{ block.settings.resposta }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+<style>
+  .dz-faq { display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; align-items: start; }
+  .dz-faq__item { border-bottom: 1px solid var(--dz-linha); }
+  .dz-faq__item:first-child { border-top: 1px solid var(--dz-linha); }
+  .dz-faq__item summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; list-style: none; cursor: pointer; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; color: var(--dz-verde); }
+  .dz-faq__item summary::-webkit-details-marker { display: none; }
+  .dz-faq__item summary span { font-family: Montserrat, sans-serif; font-size: 20px; color: var(--dz-dourado-esc); transition: transform .2s ease; }
+  .dz-faq__item[open] summary span { transform: rotate(45deg); }
+  .dz-faq__resposta { padding: 0 0 20px; color: var(--dz-suave); font-size: 14px; }
+  .dz-faq__resposta p { margin: 0 0 8px; }
+  @media (max-width: 749px) { .dz-faq { grid-template-columns: 1fr; gap: 24px; } .dz-faq__item summary { font-size: 19px; } }
+</style>
+{% schema %}
+{
+  "name": "Natal · Dúvidas",
+  "tag": "div",
+  "class": "section-dz-faq",
+  "settings": [
+    { "type": "text", "id": "olho", "label": "Linha acima do título", "default": "Dúvidas" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Antes de" },
+    { "type": "text", "id": "titulo_destaque", "label": "Título — parte em itálico", "default": "presentear" },
+    { "type": "textarea", "id": "texto", "label": "Texto", "default": "O que mais perguntam sobre as peças, o prazo e o envio para todo o Brasil." }
+  ],
+  "blocks": [
+    { "type": "pergunta", "name": "Pergunta", "settings": [
+      { "type": "text", "id": "pergunta", "label": "Pergunta", "default": "As peças são de couro legítimo?" },
+      { "type": "richtext", "id": "resposta", "label": "Resposta", "default": "<p>Sim. Todas as peças são feitas à mão em couro legítimo.</p>" }
+    ] }
+  ],
+  "presets": [ { "name": "Natal · Dúvidas", "blocks": [ { "type": "pergunta" } ] } ]
+}
+{% endschema %}

@@ -1,0 +1,82 @@
+{{ 'dz-natal.css' | asset_url | stylesheet_tag }}
+{%- assign colecao = section.settings.colecao -%}
+<section class="dz dz-secao dz-secao--creme" id="dz-aumigo">
+  <div class="dz-larg">
+    <div class="dz-aumigo">
+      <div>
+        {%- if section.settings.olho != blank -%}<p class="dz-olho">{{ section.settings.olho }}</p>{%- endif -%}
+        <h2 class="dz-titulo">{{ section.settings.titulo }}{% if section.settings.titulo_destaque != blank %} <em>{{ section.settings.titulo_destaque }}</em>{% endif %}</h2>
+        {%- if section.settings.texto != blank -%}<p class="dz-texto">{{ section.settings.texto }}</p>{%- endif -%}
+        {%- if section.settings.botao != blank and section.settings.link != blank -%}
+          <a class="dz-btn dz-btn--bordo dz-aumigo__btn" href="{{ section.settings.link }}">{{ section.settings.botao }} <span aria-hidden="true">→</span></a>
+        {%- endif -%}
+      </div>
+      <div class="dz-aumigo__pontos">
+        {%- for i in (1..3) -%}
+          {%- assign t = 'ponto' | append: i | append: '_titulo' -%}
+          {%- assign x = 'ponto' | append: i | append: '_texto' -%}
+          {%- if section.settings[t] != blank -%}
+            <div class="dz-aumigo__ponto">
+              <p class="dz-aumigo__ponto-titulo">{{ section.settings[t] }}</p>
+              <p class="dz-aumigo__ponto-texto">{{ section.settings[x] }}</p>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if section.settings.vale_texto != blank -%}
+          <div class="dz-aumigo__vale">
+            <p class="dz-olho">{{ section.settings.vale_olho }}</p>
+            <p class="dz-aumigo__vale-texto">{{ section.settings.vale_texto }}</p>
+            {%- if section.settings.vale_link != blank -%}<a class="dz-btn dz-btn--dourado" href="{{ section.settings.vale_link }}">{{ section.settings.vale_botao }}</a>{%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+    {%- if colecao != blank -%}
+      <div class="dz-grade dz-aumigo__grade">
+        {%- for produto in colecao.products limit: section.settings.quantidade -%}
+          {% render 'dz-card', produto: produto %}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+<style>
+  .dz-aumigo { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; margin-bottom: 48px; }
+  .dz-aumigo__btn { margin-top: 28px; }
+  .dz-aumigo__pontos { display: grid; gap: 14px; }
+  .dz-aumigo__ponto { padding: 18px 20px; border-left: 2px solid var(--dz-dourado); background: var(--dz-cartao); }
+  .dz-aumigo__ponto-titulo { margin: 0 0 4px; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--dz-verde); }
+  .dz-aumigo__ponto-texto { margin: 0; font-size: 14px; color: var(--dz-suave); }
+  .dz-aumigo__vale { padding: 22px 20px; background: var(--dz-verde); color: #F6F2EC; }
+  .dz-aumigo__vale .dz-olho { color: var(--dz-dourado); }
+  .dz-aumigo__vale-texto { margin: 0 0 16px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; line-height: 1.3; }
+  @media (max-width: 749px) { .dz-aumigo { grid-template-columns: 1fr; gap: 28px; margin-bottom: 32px; } .dz-aumigo__btn, .dz-aumigo__vale .dz-btn { width: 100%; } }
+</style>
+{% schema %}
+{
+  "name": "Natal · Presente aumigo",
+  "tag": "div",
+  "class": "section-dz-aumigo",
+  "settings": [
+    { "type": "text", "id": "olho", "label": "Linha acima do título", "default": "Presente aumigo" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Vai passar o Natal" },
+    { "type": "text", "id": "titulo_destaque", "label": "Título — parte em itálico", "default": "na casa de quem?" },
+    { "type": "textarea", "id": "texto", "label": "Texto", "default": "Lá tem um aumigo de quatro patas te esperando. Comece pelas peças que não dependem de medidas: o acerto é garantido." },
+    { "type": "text", "id": "botao", "label": "Botão", "default": "Ver todos os acessórios" },
+    { "type": "url", "id": "link", "label": "Link do botão" },
+    { "type": "text", "id": "ponto1_titulo", "label": "Ponto 1 — título", "default": "Sem medida, sem erro" },
+    { "type": "textarea", "id": "ponto1_texto", "label": "Ponto 1 — texto", "default": "Jogo americano, capa de AirTag, porta saquinhos e pingentes servem em qualquer porte." },
+    { "type": "text", "id": "ponto2_titulo", "label": "Ponto 2 — título", "default": "Nome gravado no couro" },
+    { "type": "textarea", "id": "ponto2_texto", "label": "Ponto 2 — texto", "default": "Pingentes e coleiras personalizadas levam o nome do aumigo direto na peça." },
+    { "type": "text", "id": "ponto3_titulo", "label": "Ponto 3 — título", "default": "Recado no pedido" },
+    { "type": "textarea", "id": "ponto3_texto", "label": "Ponto 3 — texto", "default": "Escreva a mensagem no campo de observação do carrinho — a equipe lê antes de separar." },
+    { "type": "text", "id": "vale_olho", "label": "Vale-presente — linha pequena", "default": "Vale-presente Âme" },
+    { "type": "textarea", "id": "vale_texto", "label": "Vale-presente — texto (vazio esconde)", "default": "Não sabe o tamanho? Dê o Vale-Presente: o tutor escolhe a peça certinha." },
+    { "type": "text", "id": "vale_botao", "label": "Vale-presente — botão", "default": "Comprar vale-presente" },
+    { "type": "url", "id": "vale_link", "label": "Vale-presente — link" },
+    { "type": "collection", "id": "colecao", "label": "Coleção dos produtos sem medida" },
+    { "type": "range", "id": "quantidade", "label": "Quantos produtos", "min": 2, "max": 12, "step": 1, "default": 4 }
+  ],
+  "presets": [ { "name": "Natal · Presente aumigo" } ]
+}
+{% endschema %}

@@ -1,0 +1,46 @@
+{{ 'dz-natal.css' | asset_url | stylesheet_tag }}
+{%- assign colecao = section.settings.colecao -%}
+<section class="dz dz-secao{% if section.settings.fundo_creme %} dz-secao--creme{% endif %}" id="{{ section.settings.ancora | default: 'dz-vitrine' }}">
+  <div class="dz-larg">
+    <div class="dz-cabeca">
+      <div>
+        {%- if section.settings.olho != blank -%}<p class="dz-olho">{{ section.settings.olho }}</p>{%- endif -%}
+        <h2 class="dz-titulo">{{ section.settings.titulo }}{% if section.settings.titulo_destaque != blank %} <em>{{ section.settings.titulo_destaque }}</em>{% endif %}</h2>
+      </div>
+      {%- if section.settings.texto != blank -%}<p class="dz-texto">{{ section.settings.texto }}</p>{%- endif -%}
+    </div>
+    {%- if colecao != blank -%}
+      <div class="dz-grade">
+        {%- for produto in colecao.products limit: section.settings.quantidade -%}
+          {% render 'dz-card', produto: produto %}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <p class="dz-texto">Escolha a coleção desta vitrine no editor.</p>
+    {%- endif -%}
+    {%- if section.settings.botao != blank and section.settings.link != blank -%}
+      <div class="dz-vitrine__botao"><a class="dz-btn dz-btn--linha" href="{{ section.settings.link }}">{{ section.settings.botao }} <span aria-hidden="true">→</span></a></div>
+    {%- endif -%}
+  </div>
+</section>
+<style>.dz-vitrine__botao { margin-top: 40px; text-align: center; }</style>
+{% schema %}
+{
+  "name": "Natal · Vitrine",
+  "tag": "div",
+  "class": "section-dz-vitrine",
+  "settings": [
+    { "type": "text", "id": "olho", "label": "Linha acima do título", "default": "Mais vendidos" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Os favoritos" },
+    { "type": "text", "id": "titulo_destaque", "label": "Título — parte em itálico", "default": "da casa" },
+    { "type": "textarea", "id": "texto", "label": "Texto", "default": "As peças que mais saem na Âme — as escolhas certeiras de quem já presenteia." },
+    { "type": "collection", "id": "colecao", "label": "Coleção" },
+    { "type": "range", "id": "quantidade", "label": "Quantos produtos", "min": 2, "max": 12, "step": 1, "default": 4 },
+    { "type": "text", "id": "botao", "label": "Botão (opcional)" },
+    { "type": "url", "id": "link", "label": "Link do botão" },
+    { "type": "checkbox", "id": "fundo_creme", "label": "Fundo creme", "default": false },
+    { "type": "text", "id": "ancora", "label": "Âncora (para links do menu)", "default": "dz-vitrine" }
+  ],
+  "presets": [ { "name": "Natal · Vitrine" } ]
+}
+{% endschema %}

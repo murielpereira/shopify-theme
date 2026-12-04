@@ -1,0 +1,87 @@
+{{ 'dz-natal.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign img = section.settings.imagem
+  assign img_m = section.settings.imagem_mobile
+  assign foco = '50% 50%'
+  if img != blank
+    assign foco = img.presentation.focal_point | default: '50% 50%'
+  endif
+  assign foco_m = foco
+  if img_m != blank
+    assign foco_m = img_m.presentation.focal_point | default: '50% 50%'
+  endif
+  assign estilo_foco = '--foco: ' | append: foco | append: '; --foco-m: ' | append: foco_m | append: ';'
+  assign tem_foto = false
+  if img != blank or img_m != blank
+    assign tem_foto = true
+  endif
+  assign img_d = img | default: img_m
+-%}
+<section class="dz dz-topo{% if tem_foto %} dz-topo--foto{% endif %} dz-topo--{{ section.settings.alinhamento }}" id="dz-topo" style="--dz-topo-h: {{ section.settings.altura }}vh; --dz-veu: {{ section.settings.escurecer | divided_by: 100.0 }};">
+  {%- if tem_foto -%}
+    <picture>
+      {%- if img_m != blank -%}
+        <source media="(max-width: 749px)" srcset="{{ img_m | image_url: width: 750 }} 750w, {{ img_m | image_url: width: 1100 }} 1100w, {{ img_m | image_url: width: 1500 }} 1500w" sizes="100vw">
+      {%- endif -%}
+      {{ img_d | image_url: width: 2400 | image_tag: class: 'dz-topo__img', loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '800, 1200, 1600, 2400', alt: '', style: estilo_foco }}
+    </picture>
+    <div class="dz-topo__veu"></div>
+  {%- endif -%}
+  <div class="dz-larg dz-topo__conteudo">
+    {%- if section.settings.olho != blank -%}<p class="dz-olho dz-topo__olho">{{ section.settings.olho }}</p>{%- endif -%}
+    <h1 class="dz-topo__titulo">{{ section.settings.titulo }}{% if section.settings.titulo_destaque != blank %}<br><em>{{ section.settings.titulo_destaque }}</em>{% endif %}</h1>
+    {%- if section.settings.texto != blank -%}<p class="dz-topo__texto">{{ section.settings.texto }}</p>{%- endif -%}
+    <div class="dz-topo__botoes">
+      {%- if section.settings.botao1 != blank -%}<a class="dz-btn dz-btn--dourado" href="{{ section.settings.link1 | default: '#dz-valor' }}">{{ section.settings.botao1 }} <span aria-hidden="true">→</span></a>{%- endif -%}
+      {%- if section.settings.botao2 != blank -%}<a class="dz-btn dz-btn--contorno" href="{{ section.settings.link2 | default: '#dz-aumigo' }}">{{ section.settings.botao2 }}</a>{%- endif -%}
+    </div>
+    {%- if section.settings.nota != blank -%}<p class="dz-topo__nota">{{ section.settings.nota }}</p>{%- endif -%}
+  </div>
+</section>
+
+<style>
+  .dz-topo { display: flex; align-items: center; min-height: var(--dz-topo-h, 60vh); padding: 72px 0; overflow: hidden; background: var(--dz-verde); color: #F6F2EC; }
+  .dz-topo__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--foco, 50% 50%); }
+  .dz-topo__veu { position: absolute; inset: 0; background: rgba(10, 30, 22, var(--dz-veu, .35)); }
+  .dz-topo__conteudo { position: relative; z-index: 1; }
+  .dz-topo--centro .dz-topo__conteudo { text-align: center; }
+  .dz-topo--centro .dz-topo__texto { margin-left: auto; margin-right: auto; }
+  .dz-topo--centro .dz-topo__botoes { justify-content: center; }
+  .dz-topo__olho { color: var(--dz-dourado); }
+  .dz-topo__titulo { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(40px, 5.6vw, 68px); line-height: 1.05; color: #F6F2EC; }
+  .dz-topo__titulo em { font-style: italic; color: var(--dz-dourado); }
+  .dz-topo__texto { max-width: 560px; margin: 20px 0 0; color: rgba(246,242,236,.85); }
+  .dz-topo__botoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .dz-topo__nota { margin: 22px 0 0; font-size: 12px; color: rgba(246,242,236,.7); }
+  @media (max-width: 749px) {
+    .dz-topo { min-height: auto; padding: 56px 0; }
+    .dz-topo--foto { min-height: clamp(520px, 80vh, 720px); align-items: flex-start; }
+    .dz-topo__img { object-position: var(--foco-m, var(--foco, 50% 50%)); }
+    .dz-topo__botoes .dz-btn { flex: 1 1 100%; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Natal · Topo (banner)",
+  "tag": "div",
+  "class": "section-dz-topo",
+  "settings": [
+    { "type": "image_picker", "id": "imagem", "label": "Banner — computador", "info": "Depois de escolher, clique na foto e marque o ponto de foco para ele nunca ser cortado. Sem foto, o fundo fica verde." },
+    { "type": "image_picker", "id": "imagem_mobile", "label": "Banner — celular", "info": "Vazio = usa a do computador." },
+    { "type": "range", "id": "escurecer", "label": "Escurecer a foto", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 35 },
+    { "type": "range", "id": "altura", "label": "Altura no computador", "min": 40, "max": 100, "step": 5, "unit": "vh", "default": 60 },
+    { "type": "select", "id": "alinhamento", "label": "Alinhamento do texto", "options": [ { "value": "centro", "label": "Centro" }, { "value": "esquerda", "label": "Esquerda" } ], "default": "centro" },
+    { "type": "text", "id": "olho", "label": "Linha acima do título", "default": "Guia de presentes · Natal" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Presentes de Natal" },
+    { "type": "text", "id": "titulo_destaque", "label": "Título — segunda linha em itálico", "default": "para o seu aumigo" },
+    { "type": "textarea", "id": "texto", "label": "Texto", "default": "Couro legítimo, feito à mão no Brasil. Uma curadoria natalina da Âme para presentear o pet que faz parte da família — organizada por valor, do mimo ao grande presente." },
+    { "type": "text", "id": "botao1", "label": "Botão 1", "default": "Ver por valor" },
+    { "type": "url", "id": "link1", "label": "Link do botão 1", "info": "Vazio = desce até \"Por valor\"." },
+    { "type": "text", "id": "botao2", "label": "Botão 2", "default": "Presente aumigo" },
+    { "type": "url", "id": "link2", "label": "Link do botão 2", "info": "Vazio = desce até \"Presente aumigo\"." },
+    { "type": "text", "id": "nota", "label": "Nota abaixo dos botões (opcional)" }
+  ],
+  "presets": [ { "name": "Natal · Topo (banner)" } ]
+}
+{% endschema %}

@@ -1,0 +1,119 @@
+{{ 'dz-natal.css' | asset_url | stylesheet_tag }}
+{%- assign colecao_precos = section.settings.colecao -%}
+<section class="dz dz-secao" id="dz-valor">
+  <div class="dz-larg">
+    <div class="dz-cabeca">
+      <div>
+        {%- if section.settings.olho != blank -%}<p class="dz-olho">{{ section.settings.olho }}</p>{%- endif -%}
+        <h2 class="dz-titulo">{{ section.settings.titulo }}{% if section.settings.titulo_destaque != blank %} <em>{{ section.settings.titulo_destaque }}</em>{% endif %}</h2>
+      </div>
+      {%- if section.settings.texto != blank -%}<p class="dz-texto">{{ section.settings.texto }}</p>{%- endif -%}
+    </div>
+
+    <nav class="dz-valor__abas" aria-label="Faixas de valor">
+      {%- for block in section.blocks -%}
+        <a class="dz-valor__aba" href="#dz-faixa-{{ forloop.index }}">{{ block.settings.rotulo }}</a>
+      {%- endfor -%}
+    </nav>
+
+    {%- for block in section.blocks -%}
+      <div class="dz-faixa" id="dz-faixa-{{ forloop.index }}" {{ block.shopify_attributes }}>
+        <div class="dz-faixa__cabeca">
+          <span class="dz-faixa__num">{{ block.settings.numeral }}</span>
+          <div>
+            <p class="dz-olho dz-faixa__rot">{{ block.settings.rotulo }}</p>
+            <h3 class="dz-faixa__titulo">{{ block.settings.titulo }}</h3>
+          </div>
+          {%- if block.settings.texto != blank -%}<p class="dz-faixa__texto">{{ block.settings.texto }}</p>{%- endif -%}
+        </div>
+        {%- assign achados = 0 -%}
+        <div class="dz-grade">
+          {%- if block.settings.produtos != blank -%}
+            {%- comment -%} 1) Produtos escolhidos à mão, na ordem escolhida {%- endcomment -%}
+            {%- for produto in block.settings.produtos -%}
+              {%- assign achados = achados | plus: 1 -%}
+              {%- if achados <= block.settings.limite -%}{% render 'dz-card', produto: produto %}{%- endif -%}
+            {%- endfor -%}
+          {%- elsif block.settings.colecao != blank -%}
+            {%- comment -%} 2) Produtos de uma coleção {%- endcomment -%}
+            {%- for produto in block.settings.colecao.products -%}
+              {%- if produto.available -%}
+                {%- assign achados = achados | plus: 1 -%}
+                {%- if achados <= block.settings.limite -%}{% render 'dz-card', produto: produto %}{%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- elsif colecao_precos != blank -%}
+            {%- comment -%} 3) Automático: produtos da coleção da seção dentro da faixa de preço {%- endcomment -%}
+            {%- liquid
+              assign minimo = block.settings.minimo | times: 100
+              assign maximo = block.settings.maximo | times: 100
+              if block.settings.maximo == 0 or block.settings.maximo == blank
+                assign maximo = 999999999
+              endif
+              assign ordenados = colecao_precos.products | sort: 'price'
+            -%}
+            {%- for produto in ordenados -%}
+              {%- if produto.available and produto.price_min >= minimo and produto.price_min < maximo -%}
+                {%- assign achados = achados | plus: 1 -%}
+                {%- if achados <= block.settings.limite -%}{% render 'dz-card', produto: produto %}{%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+        {%- if achados == 0 -%}<p class="dz-texto">Escolha os produtos desta faixa no editor.</p>{%- endif -%}
+        {%- if block.settings.botao != blank and block.settings.link != blank -%}
+          <div class="dz-faixa__mais"><a class="dz-btn dz-btn--linha" href="{{ block.settings.link }}">{{ block.settings.botao }} <span aria-hidden="true">→</span></a></div>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+<style>
+  .dz-valor__abas { position: sticky; top: 0; z-index: 3; display: flex; gap: 8px; margin: 0 0 12px; padding: 12px 0; overflow-x: auto; background: var(--dz-fundo); }
+  .dz-valor__aba { flex: none; padding: 10px 18px; border: 1px solid var(--dz-linha); font-size: 11px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; color: var(--dz-tinta) !important; }
+  .dz-valor__aba:hover { border-color: var(--dz-verde); background: var(--dz-verde); color: #F6F2EC !important; }
+  .dz-faixa { padding: 44px 0 20px; scroll-margin-top: 140px; }
+  .dz-faixa + .dz-faixa { border-top: 1px solid var(--dz-linha); }
+  .dz-faixa__cabeca { display: grid; grid-template-columns: auto 1fr minmax(0, 380px); align-items: start; gap: 16px 18px; margin-bottom: 30px; }
+  .dz-faixa__num { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 40px; line-height: 1; color: var(--dz-dourado); }
+  .dz-faixa__rot { margin: 4px 0 4px; }
+  .dz-faixa__titulo { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: 32px; color: var(--dz-verde); }
+  .dz-faixa__texto { margin: 6px 0 0; color: var(--dz-suave); font-size: 14px; }
+  .dz-faixa__mais { margin-top: 30px; text-align: center; }
+  @media (max-width: 749px) {
+    .dz-faixa__cabeca { grid-template-columns: auto 1fr; }
+    .dz-faixa__texto { grid-column: 1 / -1; }
+    .dz-faixa__titulo { font-size: 27px; }
+  }
+</style>
+{% schema %}
+{
+  "name": "Natal · Por valor",
+  "tag": "div",
+  "class": "section-dz-valor",
+  "settings": [
+    { "type": "text", "id": "olho", "label": "Linha acima do título", "default": "Guia por valor" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Escolha o presente" },
+    { "type": "text", "id": "titulo_destaque", "label": "Título — parte em itálico", "default": "pelo valor" },
+    { "type": "textarea", "id": "texto", "label": "Texto" },
+    { "type": "collection", "id": "colecao", "label": "Coleção para o modo automático", "info": "Usada só nas faixas sem produtos escolhidos: mostra os produtos desta coleção dentro da faixa de preço." }
+  ],
+  "blocks": [
+    { "type": "faixa", "name": "Faixa de valor", "limit": 8, "settings": [
+      { "type": "text", "id": "numeral", "label": "Numeral", "default": "I" },
+      { "type": "text", "id": "rotulo", "label": "Nome da faixa", "default": "Até R$ 100" },
+      { "type": "text", "id": "titulo", "label": "Título", "default": "O mimo certeiro" },
+      { "type": "textarea", "id": "texto", "label": "Texto" },
+      { "type": "product_list", "id": "produtos", "label": "Produtos desta faixa", "limit": 24, "info": "Escolha e ordene os produtos que aparecem nesta faixa. Vazio = escolha automática pelo preço." },
+      { "type": "range", "id": "limite", "label": "Máximo de produtos", "min": 4, "max": 24, "step": 1, "default": 8 },
+      { "type": "text", "id": "botao", "label": "Botão abaixo da faixa (opcional)" },
+      { "type": "url", "id": "link", "label": "Link do botão" },
+      { "type": "header", "content": "Modo automático (sem produtos escolhidos)" },
+      { "type": "number", "id": "minimo", "label": "Preço mínimo (R$)", "default": 0 },
+      { "type": "number", "id": "maximo", "label": "Preço máximo (R$, 0 = sem limite)", "default": 100 },
+      { "type": "collection", "id": "colecao", "label": "Ou: mostrar uma coleção inteira" }
+    ] }
+  ],
+  "presets": [ { "name": "Natal · Por valor", "blocks": [ { "type": "faixa" } ] } ]
+}
+{% endschema %}

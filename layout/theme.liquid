@@ -138,7 +138,11 @@
     <style>body > #wcb-root { display: none !important; }</style>
     {%- comment -%} Tema de Natal: só na coleção Natal e nos produtos com a tag "natal" {%- endcomment -%}
     {%- liquid
+      # Natal em todo o site: opção do tema (Personalizar → Tema · Natal). Fora dela, só na coleção Natal e nos produtos com a tag "natal".
       assign tema_natal = false
+      if settings.tema_natal_todo_o_site
+        assign tema_natal = true
+      endif
       if template.name == 'product' and product.tags contains 'natal'
         assign tema_natal = true
       endif

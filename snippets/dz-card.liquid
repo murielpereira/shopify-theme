@@ -1,0 +1,31 @@
+{%- comment -%}
+  Cartão de produto do Guia de Presentes (seções dz-*).
+  Uso: {% render 'dz-card', produto: product %}
+  Selo: metacampo custom.selo; senão tag "natal" → "Edição Natal", tag "lancamento" → "Lançamento".
+  Subtítulo: metacampo custom.subtitulo (linha pequena acima do nome).
+{%- endcomment -%}
+{%- if produto != blank -%}
+  {%- liquid
+    assign selo = produto.metafields.custom.selo.value | default: produto.metafields.custom.selo
+    if selo == blank
+      if produto.tags contains 'natal'
+        assign selo = 'Edição Natal'
+      elsif produto.tags contains 'lancamento'
+        assign selo = 'Lançamento'
+      endif
+    endif
+    assign sub = produto.metafields.custom.subtitulo.value | default: produto.metafields.custom.subtitulo
+  -%}
+  <a class="dz-card" href="{{ produto.url }}">
+    <div class="dz-card__foto">
+      {%- if produto.featured_image -%}
+        {{ produto.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw', widths: '360, 540, 800', alt: produto.title }}
+      {%- endif -%}
+      {%- if selo != blank -%}<span class="dz-card__selo">{{ selo }}</span>{%- endif -%}
+    </div>
+    {%- if sub != blank -%}<p class="dz-card__sub">{{ sub }}</p>{%- endif -%}
+    <h3 class="dz-card__nome">{{ produto.title }}</h3>
+    <p class="dz-card__preco">{% if produto.price_varies %}A partir de {% endif %}{{ produto.price_min | money }}{% if produto.compare_at_price_min > produto.price_min %}<s>{{ produto.compare_at_price_min | money }}</s>{% endif %}</p>
+    <span class="dz-card__ver">Ver na loja <span aria-hidden="true">↗</span></span>
+  </a>
+{%- endif -%}

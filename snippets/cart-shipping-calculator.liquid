@@ -257,3 +257,40 @@
     white-space: nowrap;
   }
 </style>
+
+{%- comment -%}
+  Esconde a calculadora quando nada no carrinho precisa de entrega
+  (ex.: só vale-presente). Usa cart.requires_shipping da Shopify, então vale
+  para qualquer produto sem frete e não depende do nome do produto.
+  Carrinho misto (vale + produto físico) continua mostrando a calculadora.
+  Para remover: apagar daqui até o fim do arquivo.
+{%- endcomment -%}
+<script>
+  (function () {
+    var bloco = document.querySelector('[data-cart-freight]');
+    if (!bloco) return;
+    var aplica = function (cart) {
+      if (!cart) return;
+      var semFrete = cart.item_count > 0 && cart.requires_shipping === false;
+      bloco.style.display = semFrete ? 'none' : '';
+      bloco.setAttribute('aria-hidden', semFrete ? 'true' : 'false');
+    };
+    var espera = null;
+    var confere = function () {
+      clearTimeout(espera);
+      espera = setTimeout(function () {
+        fetch('/cart.js', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+          .then(function (r) { return r.json(); })
+          .then(aplica)
+          .catch(function () {});
+      }, 300);
+    };
+    aplica({ item_count: {{ cart.item_count | json }}, requires_shipping: {{ cart.requires_shipping | json }} });
+    var gaveta = bloco.closest('.ame-cart-drawer') || document.querySelector('.ame-cart-drawer');
+    if (gaveta) {
+      new MutationObserver(function () {
+        if (gaveta.classList.contains('is-open')) confere();
+      }).observe(gaveta, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true });
+    }
+  })();
+</script>

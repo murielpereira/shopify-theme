@@ -1431,6 +1431,11 @@
         </p>
       {%- endif -%}
 
+      {%- comment -%} Cartão-presente: formulário nativo de destinatário (snippets/ame-gift-card-recipient.liquid). Só aparece quando o produto é cartão-presente. {%- endcomment -%}
+      {%- if product.gift_card? -%}
+        {%- render 'ame-gift-card-recipient', product: product, form: form, section: section -%}
+      {%- endif -%}
+
       <!-- CTAs -->
       <div class="pdp__ctas">
         <div id="pdp-add-btn-wrap" style="display:contents">
@@ -2135,6 +2140,9 @@
         const coleiraQty = parseInt(form.querySelector('#pdp-qty')?.value || '1', 10);
         const coleiraProps = {};
         form.querySelectorAll('[name^="properties["]').forEach(el => {
+          /* Campos desativados e caixas desmarcadas não vão pro carrinho (ex.: destinatário do cartão-presente desligado). */
+          if (el.disabled) return;
+          if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
           if (!el.value || !el.value.trim()) return;
           const key = el.name.replace(/^properties\[/, '').replace(/\]$/, '');
           let value = el.value.trim();
@@ -2142,7 +2150,7 @@
           // mesmo com locale pt-BR na UI. Converte pra DD/MM/YYYY antes de
           // enviar pro cart, pra o admin Shopify e o Tiny mostrarem a data
           // no formato brasileiro nas observações do pedido.
-          if (el.type === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+          if (el.type === 'date' && key !== 'Send on' && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
             const [y, m, d] = value.split('-');
             value = `${d}/${m}/${y}`;
           }
@@ -2194,7 +2202,9 @@
           xhrAdd.setRequestHeader('Accept', 'application/json');
           xhrAdd.onload = () => {
             if (xhrAdd.status < 200 || xhrAdd.status >= 300) {
-              return reject(new Error('cart/add HTTP ' + xhrAdd.status));
+              const erroAdd = new Error('cart/add HTTP ' + xhrAdd.status);
+              try { erroAdd.resposta = JSON.parse(xhrAdd.responseText); } catch (_) {}
+              return reject(erroAdd);
             }
             // Busca cart.js depois do add (também via XHR pelo mesmo motivo)
             const xhrGet = new XMLHttpRequest();
@@ -2234,7 +2244,9 @@
         btn.removeAttribute('aria-busy');
         setTimeout(() => { btn.innerHTML = orig; btn.disabled = false; }, 1800);
 
-      } catch {
+      } catch (erroAdd) {
+        /* Cartão-presente: mostra no formulário o erro do destinatário devolvido pela Shopify. */
+        if (erroAdd && erroAdd.resposta && window.AmeGiftCardRecipient) window.AmeGiftCardRecipient.mostrarErros(erroAdd.resposta);
         btn.innerHTML = 'Tente novamente';
         btn.style.opacity = '0.7';
         btn.removeAttribute('aria-busy');

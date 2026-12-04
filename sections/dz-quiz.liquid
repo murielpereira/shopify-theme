@@ -1,0 +1,202 @@
+{{ 'dz-natal.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign inicial = section.settings.colecao_inicial
+  assign cao = section.settings.colecao_cao
+  assign gato = section.settings.colecao_gato
+-%}
+<section class="dz dz-secao dz-secao--creme" id="dz-encontre" data-dz-quiz>
+  <div class="dz-larg">
+    <div class="dz-centro">
+      {%- if section.settings.olho != blank -%}<p class="dz-olho">{{ section.settings.olho }}</p>{%- endif -%}
+      <h2 class="dz-titulo">{{ section.settings.titulo }}{% if section.settings.titulo_destaque != blank %} <em>{{ section.settings.titulo_destaque }}</em>{% endif %}</h2>
+    </div>
+
+    <div class="dz-quiz">
+      <div class="dz-quiz__passo" data-dz-passo="1">
+        <p class="dz-quiz__num">01 <span>/ 03</span></p>
+        <p class="dz-quiz__pergunta">Pra quem?</p>
+        <div class="dz-quiz__opcoes">
+          <button type="button" data-dz-op="meu">Meu pet</button>
+          <button type="button" data-dz-op="amigo">Pet de um amigo</button>
+          <button type="button" data-dz-op="chegando">Pet que está chegando</button>
+        </div>
+      </div>
+      <div class="dz-quiz__passo" data-dz-passo="2" hidden>
+        <p class="dz-quiz__num">02 <span>/ 03</span></p>
+        <p class="dz-quiz__pergunta">Cachorro ou gato?</p>
+        <div class="dz-quiz__opcoes">
+          <button type="button" data-dz-op="cao">Cachorro</button>
+          <button type="button" data-dz-op="gato">Gato</button>
+        </div>
+      </div>
+      <div class="dz-quiz__passo" data-dz-passo="3" hidden>
+        <p class="dz-quiz__num">03 <span>/ 03</span></p>
+        <p class="dz-quiz__pergunta">Quanto quer investir?</p>
+        <div class="dz-quiz__opcoes">
+          <button type="button" data-dz-op="0-100">Até R$ 100</button>
+          <button type="button" data-dz-op="100-200">R$ 100 a R$ 200</button>
+          <button type="button" data-dz-op="200-300">R$ 200 a R$ 300</button>
+          <button type="button" data-dz-op="300-0">Acima de R$ 300</button>
+        </div>
+      </div>
+      <div class="dz-quiz__rodape">
+        <button type="button" class="dz-quiz__link" data-dz-pular>Pular</button>
+        <button type="button" class="dz-quiz__link" data-dz-recomecar hidden>Recomeçar</button>
+        <p class="dz-quiz__status" data-dz-status>{{ section.settings.texto_inicial }}</p>
+      </div>
+    </div>
+
+    <div class="dz-grade dz-quiz__resultado" data-dz-resultado>
+      {%- if inicial != blank -%}
+        {%- for produto in inicial.products limit: 4 -%}{% render 'dz-card', produto: produto %}{%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    <div class="dz-quiz__fim">
+      {%- if section.settings.link_todos != blank -%}<a class="dz-btn dz-btn--bordo" href="{{ section.settings.link_todos }}">{{ section.settings.botao_todos }} <span aria-hidden="true">→</span></a>{%- endif -%}
+      {%- if section.settings.link_whats != blank -%}<a class="dz-quiz__whats" href="{{ section.settings.link_whats }}" target="_blank" rel="noopener">{{ section.settings.texto_whats }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var raiz = document.querySelector('[data-dz-quiz]');
+    if (!raiz) return;
+    var COLECOES = { cao: {{ cao.handle | json }}, gato: {{ gato.handle | json }} };
+    var SEM_MEDIDA = {{ section.settings.sem_medida | downcase | json }}.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+    var resp = {};
+    var passo = 1;
+    var cache = {};
+    var passos = raiz.querySelectorAll('[data-dz-passo]');
+    var status = raiz.querySelector('[data-dz-status]');
+    var resultado = raiz.querySelector('[data-dz-resultado]');
+    var inicialHTML = resultado.innerHTML;
+    var pular = raiz.querySelector('[data-dz-pular]');
+    var recomecar = raiz.querySelector('[data-dz-recomecar]');
+
+    var brl = function (c) { return 'R$ ' + (c / 100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+    var esc = function (t) { return String(t || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var tira = function (t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+
+    function mostraPasso(n) {
+      passo = n;
+      passos.forEach(function (p) { p.hidden = Number(p.getAttribute('data-dz-passo')) !== n; });
+      pular.hidden = n > 3;
+      recomecar.hidden = n === 1;
+    }
+
+    function carrega(handle) {
+      if (!handle) return Promise.resolve([]);
+      if (cache[handle]) return Promise.resolve(cache[handle]);
+      return fetch('/collections/' + handle + '/products.json?limit=250')
+        .then(function (r) { return r.json(); })
+        .then(function (j) { cache[handle] = (j && j.products) || []; return cache[handle]; })
+        .catch(function () { return []; });
+    }
+
+    function cartao(p) {
+      var precos = p.variants.filter(function (v) { return v.available !== false; }).map(function (v) { return Math.round(parseFloat(v.price) * 100); });
+      var min = Math.min.apply(null, precos.length ? precos : [0]);
+      var varia = precos.some(function (x) { return x !== min; });
+      var img = p.images && p.images[0] ? p.images[0].src + (p.images[0].src.indexOf('?') === -1 ? '?' : '&') + 'width=600' : '';
+      var selo = p.tags.indexOf('natal') !== -1 ? 'Edição Natal' : (p.tags.indexOf('lancamento') !== -1 ? 'Lançamento' : '');
+      return '<a class="dz-card" href="/products/' + p.handle + '"><div class="dz-card__foto">' +
+        (img ? '<img src="' + img + '" alt="' + esc(p.title) + '" loading="lazy">' : '') +
+        (selo ? '<span class="dz-card__selo">' + selo + '</span>' : '') +
+        '</div><h3 class="dz-card__nome">' + esc(p.title) + '</h3>' +
+        '<p class="dz-card__preco">' + (varia ? 'A partir de ' : '') + brl(min) + '</p>' +
+        '<span class="dz-card__ver">Ver na loja <span aria-hidden="true">↗</span></span></a>';
+    }
+
+    function mostraResultado() {
+      mostraPasso(4);
+      status.textContent = 'Separando as peças...';
+      var handle = COLECOES[resp.pet || 'cao'] || COLECOES.cao;
+      carrega(handle).then(function (lista) {
+        var faixa = (resp.valor || '0-0').split('-').map(Number);
+        var min = faixa[0] * 100, max = faixa[1] ? faixa[1] * 100 : Infinity;
+        var semMedida = resp.quem === 'amigo' || resp.quem === 'chegando';
+        var escolhidos = lista.filter(function (p) {
+          if (!p.variants.some(function (v) { return v.available !== false; })) return false;
+          var preco = Math.min.apply(null, p.variants.map(function (v) { return Math.round(parseFloat(v.price) * 100); }));
+          return !resp.valor || (preco >= min && preco < max);
+        });
+        if (semMedida && SEM_MEDIDA.length) {
+          var eSem = function (p) { var t = tira(p.product_type + ' ' + p.title); return SEM_MEDIDA.some(function (s) { return t.indexOf(tira(s)) !== -1; }); };
+          escolhidos.sort(function (a, b) { return eSem(b) - eSem(a); });
+        }
+        escolhidos = escolhidos.slice(0, 8);
+        if (!escolhidos.length) {
+          status.textContent = 'Nenhuma peça nessa combinação — veja os mais vendidos.';
+          resultado.innerHTML = inicialHTML;
+          return;
+        }
+        status.textContent = escolhidos.length + (escolhidos.length === 1 ? ' sugestão' : ' sugestões') + ' para você.';
+        resultado.innerHTML = escolhidos.map(cartao).join('');
+      });
+    }
+
+    raiz.querySelectorAll('[data-dz-op]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var p = Number(b.closest('[data-dz-passo]').getAttribute('data-dz-passo'));
+        var v = b.getAttribute('data-dz-op');
+        if (p === 1) resp.quem = v;
+        if (p === 2) resp.pet = v;
+        if (p === 3) resp.valor = v;
+        if (p < 3) mostraPasso(p + 1); else mostraResultado();
+      });
+    });
+    pular.addEventListener('click', function () { if (passo < 3) mostraPasso(passo + 1); else mostraResultado(); });
+    recomecar.addEventListener('click', function () {
+      resp = {};
+      resultado.innerHTML = inicialHTML;
+      status.textContent = {{ section.settings.texto_inicial | json }};
+      mostraPasso(1);
+    });
+  })();
+</script>
+
+<style>
+  .dz-quiz { max-width: 760px; margin: 36px auto 40px; padding: 30px 32px; border: 1px solid var(--dz-linha); background: var(--dz-cartao); text-align: center; }
+  .dz-quiz__num { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: var(--dz-dourado); }
+  .dz-quiz__num span { font-size: 18px; color: var(--dz-suave); }
+  .dz-quiz__pergunta { margin: 4px 0 20px; font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--dz-verde); }
+  .dz-quiz__opcoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .dz-quiz__opcoes button { min-height: 46px; padding: 0 22px; border: 1px solid var(--dz-linha); background: var(--dz-fundo); color: var(--dz-tinta); font: 500 13px/1 Montserrat, sans-serif; cursor: pointer; transition: all .2s ease; }
+  .dz-quiz__opcoes button:hover { border-color: var(--dz-verde); background: var(--dz-verde); color: #F6F2EC; }
+  .dz-quiz__rodape { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 18px; margin-top: 20px; }
+  .dz-quiz__link { padding: 0; border: 0; background: none; font: 500 11px/1 Montserrat, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--dz-suave); text-decoration: underline; cursor: pointer; }
+  .dz-quiz__status { flex-basis: 100%; margin: 0; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--dz-dourado-esc); }
+  .dz-quiz__fim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 40px; }
+  .dz-quiz__whats { font-size: 13px; color: var(--dz-suave) !important; }
+  @media (max-width: 749px) {
+    .dz-quiz { padding: 24px 18px; }
+    .dz-quiz__opcoes button { flex: 1 1 100%; }
+    .dz-quiz__fim { justify-content: center; text-align: center; }
+    .dz-quiz__fim .dz-btn { width: 100%; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Natal · Ache o presente",
+  "tag": "div",
+  "class": "section-dz-quiz",
+  "settings": [
+    { "type": "text", "id": "olho", "label": "Linha acima do título", "default": "Guia interativo" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Encontre o presente" },
+    { "type": "text", "id": "titulo_destaque", "label": "Título — parte em itálico", "default": "em 3 toques" },
+    { "type": "text", "id": "texto_inicial", "label": "Texto antes de responder", "default": "Comece pelos mais vendidos" },
+    { "type": "collection", "id": "colecao_inicial", "label": "Coleção mostrada antes de responder" },
+    { "type": "collection", "id": "colecao_cao", "label": "Coleção de cachorro" },
+    { "type": "collection", "id": "colecao_gato", "label": "Coleção de gato" },
+    { "type": "text", "id": "sem_medida", "label": "Peças sem medida (tipo ou nome, separados por vírgula)", "info": "Aparecem primeiro quando o presente é para o pet de um amigo ou que está chegando.", "default": "pingente, jogo americano, airtag, porta saquinho, vale" },
+    { "type": "text", "id": "botao_todos", "label": "Botão", "default": "Ver todas as opções" },
+    { "type": "url", "id": "link_todos", "label": "Link do botão" },
+    { "type": "text", "id": "texto_whats", "label": "Texto do WhatsApp", "default": "Ficou em dúvida no tamanho? Chama no WhatsApp 💬" },
+    { "type": "url", "id": "link_whats", "label": "Link do WhatsApp" }
+  ],
+  "presets": [ { "name": "Natal · Ache o presente" } ]
+}
+{% endschema %}

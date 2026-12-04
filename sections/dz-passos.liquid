@@ -1,0 +1,61 @@
+{{ 'dz-natal.css' | asset_url | stylesheet_tag }}
+<section class="dz dz-secao dz-secao--creme" id="dz-presentear">
+  <div class="dz-larg">
+    <div class="dz-centro">
+      {%- if section.settings.olho != blank -%}<p class="dz-olho">{{ section.settings.olho }}</p>{%- endif -%}
+      <h2 class="dz-titulo">{{ section.settings.titulo }}{% if section.settings.titulo_destaque != blank %} <em>{{ section.settings.titulo_destaque }}</em>{% endif %}</h2>
+    </div>
+    <div class="dz-passos">
+      {%- for block in section.blocks -%}
+        <div class="dz-passo" {{ block.shopify_attributes }}>
+          <span class="dz-passo__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          <h3 class="dz-passo__titulo">{{ block.settings.titulo }}</h3>
+          <p class="dz-passo__texto">{{ block.settings.texto }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.cta_titulo != blank -%}
+      <div class="dz-passos__cta">
+        <div>
+          <p class="dz-passos__cta-titulo">{{ section.settings.cta_titulo }}</p>
+          {%- if section.settings.cta_texto != blank -%}<p class="dz-passos__cta-texto">{{ section.settings.cta_texto }}</p>{%- endif -%}
+        </div>
+        {%- if section.settings.cta_link != blank -%}<a class="dz-btn dz-btn--bordo" href="{{ section.settings.cta_link }}">{{ section.settings.cta_botao }} <span aria-hidden="true">→</span></a>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+<style>
+  .dz-passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 44px; }
+  .dz-passo { padding: 30px 26px; border: 1px solid var(--dz-linha); background: var(--dz-cartao); }
+  .dz-passo__num { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 40px; line-height: 1; color: var(--dz-dourado); }
+  .dz-passo__titulo { margin: 14px 0 8px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 24px; color: var(--dz-verde); }
+  .dz-passo__texto { margin: 0; color: var(--dz-suave); font-size: 14px; }
+  .dz-passos__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 36px; padding: 28px 32px; background: var(--dz-verde); color: #F6F2EC; }
+  .dz-passos__cta-titulo { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; }
+  .dz-passos__cta-texto { margin: 4px 0 0; font-size: 14px; color: rgba(246,242,236,.75); }
+  @media (max-width: 749px) { .dz-passos { grid-template-columns: 1fr; gap: 14px; } .dz-passos__cta .dz-btn { width: 100%; } }
+</style>
+{% schema %}
+{
+  "name": "Natal · Como presentear",
+  "tag": "div",
+  "class": "section-dz-passos",
+  "settings": [
+    { "type": "text", "id": "olho", "label": "Linha acima do título", "default": "Como presentear" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Do carrinho" },
+    { "type": "text", "id": "titulo_destaque", "label": "Título — parte em itálico", "default": "ao Natal" },
+    { "type": "text", "id": "cta_titulo", "label": "Chamada — título (vazio esconde)", "default": "Ainda em dúvida entre duas peças?" },
+    { "type": "text", "id": "cta_texto", "label": "Chamada — texto", "default": "A coleção completa da Âme está na loja, com todas as cores e tamanhos." },
+    { "type": "text", "id": "cta_botao", "label": "Chamada — botão", "default": "Ver a loja" },
+    { "type": "url", "id": "cta_link", "label": "Chamada — link" }
+  ],
+  "blocks": [
+    { "type": "passo", "name": "Passo", "limit": 4, "settings": [
+      { "type": "text", "id": "titulo", "label": "Título", "default": "Escolha a faixa" },
+      { "type": "textarea", "id": "texto", "label": "Texto", "default": "Comece pelo valor que cabe no bolso." }
+    ] }
+  ],
+  "presets": [ { "name": "Natal · Como presentear", "blocks": [ { "type": "passo" }, { "type": "passo" }, { "type": "passo" } ] } ]
+}
+{% endschema %}

@@ -1,0 +1,248 @@
+{%- comment -%}
+  Formulário NATIVO de destinatário de cartão-presente da Shopify.
+  Docs: https://shopify.dev/docs/storefronts/themes/product-merchandising/gift-cards
+  Renderizado dentro do {% form 'product' %} de sections/product.liquid, apenas
+  quando product.gift_card? (ver o if no render).
+
+  Propriedades nativas (os nomes precisam ser exatamente estes):
+    __shopify_send_gift_card_to_recipient = true  → liga o envio ao destinatário
+    Recipient email  (obrigatório quando ligado)
+    Recipient name   (opcional, até 255)
+    Message          (opcional, até 200)
+    Send on          (opcional, AAAA-MM-DD, até 90 dias) — vazio = envio imediato
+    __shopify_offset (fuso do navegador, em minutos)
+
+  Com a caixa desmarcada, todos os campos ficam disabled e o handler do carrinho
+  (sections/product.liquid) não os envia: o cartão vai para o e-mail do comprador.
+
+  O form tem novalidate, então a validação é feita aqui, num listener de submit
+  em fase de captura, que roda antes do handler AJAX do tema e o interrompe se
+  houver erro. Erros devolvidos pelo /cart/add.js são exibidos por
+  window.AmeGiftCardRecipient.mostrarErros(resposta).
+
+  Para remover: apagar este arquivo e a linha do render em sections/product.liquid.
+{%- endcomment -%}
+{%- liquid
+  assign gcr = 'gcr-' | append: section.id
+  assign hoje = 'now' | date: '%Y-%m-%d'
+  assign limite_seg = 'now' | date: '%s' | plus: 7776000
+  assign limite = limite_seg | date: '%Y-%m-%d'
+-%}
+<div class="ame-gcr" data-ame-gcr>
+  <div class="ame-gcr__topo">
+    <input
+      class="ame-gcr__check"
+      type="checkbox"
+      id="{{ gcr }}-ativo"
+      name="properties[__shopify_send_gift_card_to_recipient]"
+      value="true"
+      aria-controls="{{ gcr }}-campos"
+      aria-expanded="false"
+      data-gcr-ativo
+    >
+    <label class="ame-gcr__titulo" for="{{ gcr }}-ativo">Enviar como presente para outra pessoa</label>
+  </div>
+  <p class="ame-gcr__ajuda" id="{{ gcr }}-ajuda">Sem marcar esta opção, o vale-presente chega no seu e-mail.</p>
+
+  <div class="ame-gcr__campos" id="{{ gcr }}-campos" data-gcr-campos hidden>
+    <p class="ame-gcr__erro ame-gcr__erro--geral" role="alert" data-gcr-erro="geral" hidden></p>
+
+    <div class="ame-gcr__campo">
+      <label for="{{ gcr }}-email">E-mail de quem vai receber <span aria-hidden="true">*</span></label>
+      <input
+        type="email"
+        id="{{ gcr }}-email"
+        name="properties[Recipient email]"
+        autocomplete="off"
+        inputmode="email"
+        autocapitalize="off"
+        spellcheck="false"
+        placeholder="nome@email.com"
+        aria-required="true"
+        aria-describedby="{{ gcr }}-email-erro"
+        disabled
+        data-gcr-campo="email"
+      >
+      <p class="ame-gcr__erro" id="{{ gcr }}-email-erro" data-gcr-erro="email" hidden></p>
+    </div>
+
+    <div class="ame-gcr__campo">
+      <label for="{{ gcr }}-nome">Nome de quem vai receber <span class="ame-gcr__opc">(opcional)</span></label>
+      <input
+        type="text"
+        id="{{ gcr }}-nome"
+        name="properties[Recipient name]"
+        autocomplete="off"
+        maxlength="255"
+        aria-describedby="{{ gcr }}-nome-erro"
+        disabled
+        data-gcr-campo="name"
+      >
+      <p class="ame-gcr__erro" id="{{ gcr }}-nome-erro" data-gcr-erro="name" hidden></p>
+    </div>
+
+    <div class="ame-gcr__campo">
+      <label for="{{ gcr }}-mensagem">Mensagem <span class="ame-gcr__opc">(opcional)</span></label>
+      <textarea
+        id="{{ gcr }}-mensagem"
+        name="properties[Message]"
+        rows="3"
+        maxlength="200"
+        aria-describedby="{{ gcr }}-mensagem-conta {{ gcr }}-mensagem-erro"
+        disabled
+        data-gcr-campo="message"
+      ></textarea>
+      <p class="ame-gcr__nota" id="{{ gcr }}-mensagem-conta" aria-live="polite"><span data-gcr-conta>0</span>/200 caracteres</p>
+      <p class="ame-gcr__erro" id="{{ gcr }}-mensagem-erro" data-gcr-erro="message" hidden></p>
+    </div>
+
+    <div class="ame-gcr__campo">
+      <label for="{{ gcr }}-data">Data de envio <span class="ame-gcr__opc">(opcional)</span></label>
+      <input
+        type="date"
+        id="{{ gcr }}-data"
+        name="properties[Send on]"
+        min="{{ hoje }}"
+        max="{{ limite }}"
+        pattern="\d{4}-\d{2}-\d{2}"
+        aria-describedby="{{ gcr }}-data-nota {{ gcr }}-data-erro"
+        disabled
+        data-gcr-campo="send_on"
+      >
+      <p class="ame-gcr__nota" id="{{ gcr }}-data-nota">Deixe em branco para enviar logo após a compra. Dá para agendar até 90 dias; o envio acontece pela manhã da data escolhida.</p>
+      <p class="ame-gcr__erro" id="{{ gcr }}-data-erro" data-gcr-erro="send_on" hidden></p>
+    </div>
+
+    <input type="hidden" name="properties[__shopify_offset]" value="" disabled data-gcr-offset>
+  </div>
+</div>
+
+<style>
+  .ame-gcr { margin: 18px 0; padding: 16px; border: 1px solid var(--color-outline-variant, #4d4742); border-radius: 12px; background: var(--color-surface-container, transparent); color: var(--color-on-surface, inherit); }
+  .ame-gcr [hidden] { display: none !important; }
+  .ame-gcr__topo { display: flex; align-items: center; gap: 12px; }
+  .ame-gcr__check { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--color-primary, currentColor); cursor: pointer; }
+  .ame-gcr__titulo { font-weight: 600; font-size: 15px; line-height: 1.35; cursor: pointer; }
+  .ame-gcr__ajuda { margin: 6px 0 0 34px; font-size: 13px; color: var(--color-on-surface-muted, inherit); opacity: .9; }
+  .ame-gcr__campos { display: grid; gap: 14px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--color-outline-variant, #4d4742); }
+  .ame-gcr__campo { display: grid; gap: 6px; }
+  .ame-gcr__campo label { font-size: 13px; font-weight: 600; }
+  .ame-gcr__opc { font-weight: 400; color: var(--color-on-surface-muted, inherit); }
+  .ame-gcr__campo input, .ame-gcr__campo textarea { width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid var(--color-outline, #8a827c); border-radius: 10px; background: var(--color-surface, transparent); color: var(--color-on-surface, inherit); font: inherit; font-size: 16px; line-height: 1.4; box-sizing: border-box; }
+  .ame-gcr__campo textarea { min-height: 96px; resize: vertical; }
+  .ame-gcr__campo input:focus-visible, .ame-gcr__campo textarea:focus-visible { outline: 2px solid var(--color-primary, currentColor); outline-offset: 1px; }
+  .ame-gcr__campo [aria-invalid="true"] { border-color: var(--color-error, #d33); }
+  .ame-gcr__nota { margin: 0; font-size: 12px; color: var(--color-on-surface-muted, inherit); }
+  .ame-gcr__erro { margin: 0; font-size: 13px; font-weight: 500; color: var(--color-error, #d33); }
+  .ame-gcr__erro--geral { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--color-error, #d33); }
+</style>
+
+<script>
+  (function () {
+    var raiz = document.currentScript && document.currentScript.previousElementSibling && document.currentScript.previousElementSibling.previousElementSibling;
+    if (!raiz || !raiz.hasAttribute('data-ame-gcr')) raiz = document.querySelector('[data-ame-gcr]');
+    if (!raiz || raiz.dataset.gcrPronto) return;
+    raiz.dataset.gcrPronto = '1';
+
+    var form = raiz.closest('form');
+    var ativo = raiz.querySelector('[data-gcr-ativo]');
+    var bloco = raiz.querySelector('[data-gcr-campos]');
+    var campos = bloco.querySelectorAll('[data-gcr-campo]');
+    var offset = raiz.querySelector('[data-gcr-offset]');
+    var email = raiz.querySelector('[data-gcr-campo="email"]');
+    var mensagem = raiz.querySelector('[data-gcr-campo="message"]');
+    var data = raiz.querySelector('[data-gcr-campo="send_on"]');
+    var conta = raiz.querySelector('[data-gcr-conta]');
+
+    var iso = function (d) {
+      var m = String(d.getMonth() + 1).padStart(2, '0');
+      var dia = String(d.getDate()).padStart(2, '0');
+      return d.getFullYear() + '-' + m + '-' + dia;
+    };
+    var hoje = new Date();
+    var limite = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + 90);
+    data.min = iso(hoje);
+    data.max = iso(limite);
+
+    function limpaErros() {
+      raiz.querySelectorAll('[data-gcr-erro]').forEach(function (p) { p.hidden = true; p.textContent = ''; });
+      campos.forEach(function (c) { c.removeAttribute('aria-invalid'); });
+    }
+    function erro(chave, texto) {
+      var p = raiz.querySelector('[data-gcr-erro="' + chave + '"]') || raiz.querySelector('[data-gcr-erro="geral"]');
+      p.textContent = texto;
+      p.hidden = false;
+      var campo = raiz.querySelector('[data-gcr-campo="' + chave + '"]');
+      if (campo) campo.setAttribute('aria-invalid', 'true');
+      return campo || p;
+    }
+
+    function aplica() {
+      var ligado = ativo.checked;
+      bloco.hidden = !ligado;
+      ativo.setAttribute('aria-expanded', ligado ? 'true' : 'false');
+      campos.forEach(function (c) { c.disabled = !ligado; });
+      email.required = ligado;
+      offset.disabled = !ligado;
+      offset.value = ligado ? String(new Date().getTimezoneOffset()) : '';
+      if (!ligado) limpaErros();
+    }
+    ativo.addEventListener('change', function () {
+      aplica();
+      if (ativo.checked) email.focus();
+    });
+    mensagem.addEventListener('input', function () { conta.textContent = mensagem.value.length; });
+    campos.forEach(function (c) { c.addEventListener('input', function () { c.removeAttribute('aria-invalid'); }); });
+    aplica();
+
+    /* Validação antes do handler AJAX do tema (o form tem novalidate).
+       Fase de captura: roda primeiro e, se houver erro, impede o envio. */
+    if (form) {
+      form.addEventListener('submit', function (ev) {
+        if (!ativo.checked) return;
+        limpaErros();
+        offset.value = String(new Date().getTimezoneOffset());
+        var primeiro = null;
+        var v = (email.value || '').trim();
+        email.value = v;
+        if (!v) primeiro = primeiro || erro('email', 'Informe o e-mail de quem vai receber o vale-presente.');
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) primeiro = primeiro || erro('email', 'Confira o e-mail: parece que falta alguma parte.');
+        if (mensagem.value.length > 200) primeiro = primeiro || erro('message', 'A mensagem pode ter até 200 caracteres.');
+        if (data.value) {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(data.value)) primeiro = primeiro || erro('send_on', 'Escolha a data pelo calendário.');
+          else if (data.value < data.min || data.value > data.max) primeiro = primeiro || erro('send_on', 'Escolha uma data entre hoje e os próximos 90 dias.');
+        }
+        if (primeiro) {
+          ev.preventDefault();
+          ev.stopImmediatePropagation();
+          primeiro.focus && primeiro.focus();
+          primeiro.scrollIntoView && primeiro.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }
+      }, true);
+    }
+
+    /* Mostra os erros que a Shopify devolve no /cart/add.js (ex.: 422). */
+    window.AmeGiftCardRecipient = {
+      mostrarErros: function (resposta) {
+        if (!ativo.checked || !resposta) return false;
+        limpaErros();
+        var mapa = { email: 'email', recipient_email: 'email', name: 'name', recipient_name: 'name', message: 'message', send_on: 'send_on' };
+        var primeiro = null;
+        var errs = resposta.errors;
+        if (errs && typeof errs === 'object' && !Array.isArray(errs)) {
+          Object.keys(errs).forEach(function (k) {
+            var texto = [].concat(errs[k]).join(' ');
+            var alvo = erro(mapa[k] || 'geral', texto);
+            primeiro = primeiro || alvo;
+          });
+        } else {
+          var texto = (typeof errs === 'string' && errs) || resposta.description || resposta.message;
+          if (!texto) return false;
+          primeiro = erro('geral', texto);
+        }
+        if (primeiro && primeiro.scrollIntoView) primeiro.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return true;
+      }
+    };
+  })();
+</script>

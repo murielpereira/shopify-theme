@@ -955,6 +955,22 @@
     ]
   },
   {
+    "name": "Tema · Natal",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Visual de Natal"
+      },
+      {
+        "type": "checkbox",
+        "id": "tema_natal_todo_o_site",
+        "label": "Visual de Natal em todo o site",
+        "default": true,
+        "info": "Ligado: o visual de Natal (creme, vermelho, verde e dourado) vale em todas as páginas. Desligado: só na coleção Natal e nos produtos com a tag \"natal\". Desmarque depois do Natal."
+      }
+    ]
+  },
+  {
     "name": "Cabeçalho",
     "settings": [
       {

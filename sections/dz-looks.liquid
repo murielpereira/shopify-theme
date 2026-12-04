@@ -1,0 +1,215 @@
+{{ 'dz-natal.css' | asset_url | stylesheet_tag }}
+<section class="dz dz-secao dz-looks" id="dz-looks" data-dz-looks>
+  <div class="dz-larg">
+    <div class="dz-centro dz-looks__cabeca">
+      {%- if section.settings.olho != blank -%}<p class="dz-olho">{{ section.settings.olho }}</p>{%- endif -%}
+      <h2 class="dz-titulo">{{ section.settings.titulo }}{% if section.settings.titulo_destaque != blank %} <em>{{ section.settings.titulo_destaque }}</em>{% endif %}</h2>
+      {%- if section.settings.texto != blank -%}<p class="dz-texto">{{ section.settings.texto }}</p>{%- endif -%}
+    </div>
+
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign total = 0
+        assign qtd = 0
+        for i in (1..4)
+          assign chave = 'produto_' | append: i
+          assign p = block.settings[chave]
+          if p != blank
+            assign total = total | plus: p.price_min
+            assign qtd = qtd | plus: 1
+          endif
+        endfor
+      -%}
+      <div class="dz-look" data-dz-look="{{ forloop.index0 }}" {% unless forloop.first %}hidden{% endunless %} {{ block.shopify_attributes }}>
+        <div class="dz-look__topo">
+          <p class="dz-olho">Look {{ forloop.index | prepend: '0' | slice: -2, 2 }}</p>
+          <h3 class="dz-look__nome">{{ block.settings.nome }}</h3>
+          <p class="dz-look__qtd">{{ qtd }} {% if qtd == 1 %}peça{% else %}peças{% endif %}</p>
+        </div>
+        <div class="dz-look__grade">
+          <div class="dz-look__foto">
+            {%- if block.settings.imagem != blank -%}
+              {{ block.settings.imagem | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 66vw, 100vw', widths: '600, 900, 1200, 1600', alt: block.settings.nome }}
+            {%- else -%}
+              <div class="dz-look__vazio">Escolha a foto do look no editor</div>
+            {%- endif -%}
+            {%- for i in (1..4) -%}
+              {%- liquid
+                assign chave = 'produto_' | append: i
+                assign cx = 'x_' | append: i
+                assign cy = 'y_' | append: i
+                assign p = block.settings[chave]
+              -%}
+              {%- if p != blank -%}
+                <button type="button" class="dz-ponto" style="left: {{ block.settings[cx] }}%; top: {{ block.settings[cy] }}%;" data-dz-ponto="{{ i }}" aria-label="Ver {{ p.title | escape }}">{{ i }}</button>
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if section.blocks.size > 1 -%}
+              <button type="button" class="dz-look__seta dz-look__seta--ant" data-dz-seta="-1" aria-label="Look anterior">‹</button>
+              <button type="button" class="dz-look__seta dz-look__seta--prox" data-dz-seta="1" aria-label="Próximo look">›</button>
+            {%- endif -%}
+          </div>
+          <div class="dz-look__lista">
+            <p class="dz-look__rot">Neste look</p>
+            {%- for i in (1..4) -%}
+              {%- assign chave = 'produto_' | append: i -%}
+              {%- assign p = block.settings[chave] -%}
+              {%- if p != blank -%}
+                <a class="dz-look__item" href="{{ p.url }}" data-dz-item="{{ i }}">
+                  <span class="dz-look__img">
+                    {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: p.title }}{%- endif -%}
+                    <span class="dz-look__num">{{ i }}</span>
+                  </span>
+                  <span class="dz-look__info">
+                    <span class="dz-look__titulo">{{ p.title }}</span>
+                    {%- assign sub = p.metafields.custom.subtitulo.value | default: p.metafields.custom.subtitulo -%}
+                    {%- if sub != blank -%}<span class="dz-look__sub">{{ sub }}</span>{%- endif -%}
+                    <span class="dz-look__preco">{{ p.price_min | money }}</span>
+                  </span>
+                  <span class="dz-look__ir" aria-hidden="true">→</span>
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
+            <div class="dz-look__total">
+              <p class="dz-look__rot">Complete o look</p>
+              <p class="dz-look__soma"><span>Total</span><b>{{ total | money }}</b></p>
+              {%- if section.settings.nota != blank -%}<p class="dz-look__nota">{{ section.settings.nota }}</p>{%- endif -%}
+              {%- assign link_look = block.settings.link | default: block.settings.produto_1.url -%}
+              {%- if link_look != blank -%}<a class="dz-btn dz-btn--bordo dz-look__btn" href="{{ link_look }}">{{ section.settings.botao }} <span aria-hidden="true">→</span></a>{%- endif -%}
+            </div>
+          </div>
+        </div>
+      </div>
+    {%- endfor -%}
+
+    {%- if section.blocks.size > 1 -%}
+      <div class="dz-looks__abas" role="tablist">
+        {%- for block in section.blocks -%}
+          <button type="button" class="dz-looks__aba{% if forloop.first %} is-ativa{% endif %}" data-dz-aba="{{ forloop.index0 }}" role="tab"><span>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ block.settings.nome }}</button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (function () {
+    document.querySelectorAll('[data-dz-looks]').forEach(function (raiz) {
+      var looks = raiz.querySelectorAll('[data-dz-look]');
+      var abas = raiz.querySelectorAll('[data-dz-aba]');
+      var atual = 0;
+      var mostra = function (n) {
+        atual = (n + looks.length) % looks.length;
+        looks.forEach(function (l, i) { l.hidden = i !== atual; });
+        abas.forEach(function (a, i) { a.classList.toggle('is-ativa', i === atual); });
+      };
+      abas.forEach(function (a, i) { a.addEventListener('click', function () { mostra(i); }); });
+      raiz.querySelectorAll('[data-dz-seta]').forEach(function (b) {
+        b.addEventListener('click', function () { mostra(atual + Number(b.getAttribute('data-dz-seta'))); });
+      });
+      raiz.querySelectorAll('[data-dz-ponto]').forEach(function (p) {
+        p.addEventListener('click', function () {
+          var look = p.closest('[data-dz-look]');
+          var item = look.querySelector('[data-dz-item="' + p.getAttribute('data-dz-ponto') + '"]');
+          look.querySelectorAll('[data-dz-item]').forEach(function (i) { i.classList.remove('is-ativo'); });
+          if (item) { item.classList.add('is-ativo'); item.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .dz-looks__cabeca { margin-bottom: 40px; }
+  .dz-look__topo { display: flex; align-items: baseline; gap: 14px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--dz-linha); }
+  .dz-look__topo .dz-olho { margin: 0; }
+  .dz-look__nome { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 24px; color: var(--dz-verde); }
+  .dz-look__qtd { margin: 0 0 0 auto; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--dz-suave); }
+  .dz-look__grade { display: grid; grid-template-columns: 2.6fr 1fr; gap: 40px; align-items: start; }
+  .dz-look__foto { position: relative; overflow: hidden; aspect-ratio: 3 / 2; background: var(--dz-fundo-2); }
+  .dz-look__foto img { width: 100%; height: 100%; object-fit: cover; }
+  .dz-look__vazio { display: grid; place-items: center; height: 100%; color: var(--dz-suave); font-size: 13px; }
+  .dz-ponto { position: absolute; z-index: 2; display: grid; place-items: center; width: 32px; height: 32px; margin: -16px 0 0 -16px; padding: 0; border: 0; border-radius: 50%; background: rgba(246,242,236,.92); color: var(--dz-verde); font: 600 12px/1 Montserrat, sans-serif; cursor: pointer; box-shadow: 0 2px 12px rgba(0,0,0,.18); }
+  .dz-ponto::after { content: ""; position: absolute; inset: -6px; border: 1px solid rgba(246,242,236,.7); border-radius: 50%; animation: dz-pulso 2.4s ease-out infinite; }
+  @keyframes dz-pulso { 0% { transform: scale(.8); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+  .dz-look__seta { position: absolute; bottom: 18px; z-index: 2; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(246,242,236,.92); color: var(--dz-tinta); font-size: 22px; line-height: 1; cursor: pointer; }
+  .dz-look__seta--ant { left: 18px; }
+  .dz-look__seta--prox { right: 18px; }
+  .dz-look__lista { border: 1px solid var(--dz-linha); background: var(--dz-cartao); }
+  .dz-look__rot { margin: 0; padding: 18px 20px 10px; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--dz-suave); }
+  .dz-look__item { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: start; padding: 14px 20px; border-top: 1px solid var(--dz-linha); text-decoration: none; transition: background .2s ease; }
+  .dz-look__item:hover, .dz-look__item.is-ativo { background: var(--dz-fundo-2); }
+  .dz-look__img { position: relative; display: block; width: 64px; height: 64px; background: var(--dz-fundo-2); }
+  .dz-look__img img { width: 100%; height: 100%; object-fit: cover; }
+  .dz-look__num { position: absolute; top: 4px; left: 4px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--dz-verde); color: #F6F2EC; font-size: 10px; font-weight: 600; }
+  .dz-look__info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .dz-look__titulo { font-size: 14px; color: var(--dz-tinta); }
+  .dz-look__sub { font-size: 12px; color: var(--dz-suave); }
+  .dz-look__preco { margin-top: 4px; font-size: 13px; font-weight: 500; color: var(--dz-tinta); }
+  .dz-look__ir { color: var(--dz-suave); }
+  .dz-look__total { padding: 0 20px 22px; border-top: 1px solid var(--dz-linha); }
+  .dz-look__total .dz-look__rot { padding-left: 0; padding-right: 0; }
+  .dz-look__soma { display: flex; align-items: baseline; justify-content: space-between; margin: 6px 0 0; }
+  .dz-look__soma span { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--dz-suave); }
+  .dz-look__soma b { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; font-weight: 500; color: var(--dz-verde); }
+  .dz-look__nota { margin: 6px 0 16px; font-size: 12px; color: var(--dz-suave); }
+  .dz-look__btn { width: 100%; justify-content: space-between; }
+  .dz-looks__abas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; margin-top: 28px; max-width: calc(72% - 10px); }
+  .dz-looks__aba { padding: 0 0 0; border: 0; background: none; text-align: left; font: 500 11px/1.4 Montserrat, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--dz-suave); cursor: pointer; }
+  .dz-looks__aba span { display: block; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid var(--dz-linha); }
+  .dz-looks__aba.is-ativa { color: var(--dz-tinta); }
+  .dz-looks__aba.is-ativa span { border-bottom: 2px solid var(--dz-verde); }
+  @media (max-width: 989px) {
+    .dz-look__grade { grid-template-columns: 1fr; gap: 20px; }
+    .dz-looks__abas { max-width: none; grid-template-columns: repeat(5, minmax(120px, 1fr)); overflow-x: auto; }
+  }
+  @media (max-width: 749px) {
+    .dz-look__foto { aspect-ratio: 4 / 5; }
+    .dz-look__topo { flex-wrap: wrap; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Natal · Monte o look",
+  "tag": "div",
+  "class": "section-dz-looks",
+  "settings": [
+    { "type": "text", "id": "olho", "label": "Linha acima do título", "default": "Shop the look" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Monte o" },
+    { "type": "text", "id": "titulo_destaque", "label": "Título — parte em itálico", "default": "look" },
+    { "type": "textarea", "id": "texto", "label": "Texto", "default": "Cinco looks completos, do focinho ao rabo. Toque nos pontos da foto para ver cada peça." },
+    { "type": "text", "id": "nota", "label": "Nota abaixo do total (opcional)" },
+    { "type": "text", "id": "botao", "label": "Botão", "default": "Ver as peças na loja" }
+  ],
+  "blocks": [
+    {
+      "type": "look",
+      "name": "Look",
+      "limit": 8,
+      "settings": [
+        { "type": "text", "id": "nome", "label": "Nome do look", "default": "Natal Clássico" },
+        { "type": "image_picker", "id": "imagem", "label": "Foto do look" },
+        { "type": "url", "id": "link", "label": "Link do botão", "info": "Vazio = vai para a peça 1." },
+        { "type": "header", "content": "Peça 1" },
+        { "type": "product", "id": "produto_1", "label": "Produto" },
+        { "type": "range", "id": "x_1", "label": "Posição na foto — horizontal", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 30 },
+        { "type": "range", "id": "y_1", "label": "Posição na foto — vertical", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+        { "type": "header", "content": "Peça 2" },
+        { "type": "product", "id": "produto_2", "label": "Produto" },
+        { "type": "range", "id": "x_2", "label": "Posição na foto — horizontal", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+        { "type": "range", "id": "y_2", "label": "Posição na foto — vertical", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 30 },
+        { "type": "header", "content": "Peça 3" },
+        { "type": "product", "id": "produto_3", "label": "Produto" },
+        { "type": "range", "id": "x_3", "label": "Posição na foto — horizontal", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 70 },
+        { "type": "range", "id": "y_3", "label": "Posição na foto — vertical", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 70 },
+        { "type": "header", "content": "Peça 4" },
+        { "type": "product", "id": "produto_4", "label": "Produto" },
+        { "type": "range", "id": "x_4", "label": "Posição na foto — horizontal", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 80 },
+        { "type": "range", "id": "y_4", "label": "Posição na foto — vertical", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 40 }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Natal · Monte o look", "blocks": [ { "type": "look" } ] } ]
+}
+{% endschema %}
