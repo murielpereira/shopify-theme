@@ -32,14 +32,14 @@
             {%- comment -%} 1) Produtos escolhidos à mão, na ordem escolhida {%- endcomment -%}
             {%- for produto in block.settings.produtos -%}
               {%- assign achados = achados | plus: 1 -%}
-              {%- if achados <= block.settings.limite -%}{% render 'dz-card', produto: produto %}{%- endif -%}
+              {%- if achados <= block.settings.limite -%}{%- assign esconde = false -%}{%- if achados > block.settings.visiveis -%}{%- assign esconde = true -%}{%- endif -%}{% render 'dz-card', produto: produto, escondido: esconde %}{%- endif -%}
             {%- endfor -%}
           {%- elsif block.settings.colecao != blank -%}
             {%- comment -%} 2) Produtos de uma coleção {%- endcomment -%}
             {%- for produto in block.settings.colecao.products -%}
               {%- if produto.available -%}
                 {%- assign achados = achados | plus: 1 -%}
-                {%- if achados <= block.settings.limite -%}{% render 'dz-card', produto: produto %}{%- endif -%}
+                {%- if achados <= block.settings.limite -%}{%- assign esconde = false -%}{%- if achados > block.settings.visiveis -%}{%- assign esconde = true -%}{%- endif -%}{% render 'dz-card', produto: produto, escondido: esconde %}{%- endif -%}
               {%- endif -%}
             {%- endfor -%}
           {%- elsif colecao_precos != blank -%}
@@ -55,12 +55,22 @@
             {%- for produto in ordenados -%}
               {%- if produto.available and produto.price_min >= minimo and produto.price_min < maximo -%}
                 {%- assign achados = achados | plus: 1 -%}
-                {%- if achados <= block.settings.limite -%}{% render 'dz-card', produto: produto %}{%- endif -%}
+                {%- if achados <= block.settings.limite -%}{%- assign esconde = false -%}{%- if achados > block.settings.visiveis -%}{%- assign esconde = true -%}{%- endif -%}{% render 'dz-card', produto: produto, escondido: esconde %}{%- endif -%}
               {%- endif -%}
             {%- endfor -%}
           {%- endif -%}
         </div>
         {%- if achados == 0 -%}<p class="dz-texto">Escolha os produtos desta faixa no editor.</p>{%- endif -%}
+        {%- liquid
+          assign mostrados = achados
+          if achados > block.settings.limite
+            assign mostrados = block.settings.limite
+          endif
+          assign extras = mostrados | minus: block.settings.visiveis
+        -%}
+        {%- if extras > 0 -%}
+          <div class="dz-faixa__vermais"><button type="button" class="dz-btn dz-btn--linha" data-dz-vermais aria-expanded="false" data-rotulo="Ver mais {{ extras }} {% if extras == 1 %}peça{% else %}peças{% endif %}">Ver mais {{ extras }} {% if extras == 1 %}peça{% else %}peças{% endif %}</button></div>
+        {%- endif -%}
         {%- if block.settings.botao != blank and block.settings.link != blank -%}
           <div class="dz-faixa__mais"><a class="dz-btn dz-btn--linha" href="{{ block.settings.link }}">{{ block.settings.botao }} <span aria-hidden="true">→</span></a></div>
         {%- endif -%}
@@ -72,23 +82,43 @@
   .dz-valor__abas { position: sticky; top: 0; z-index: 3; display: flex; gap: 8px; margin: 0 0 12px; padding: 12px 0; overflow-x: auto; background: var(--dz-fundo); }
   .dz-valor__aba { flex: none; padding: 10px 18px; border: 1px solid var(--dz-linha); font-size: 11px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; color: var(--dz-tinta) !important; }
   .dz-valor__aba:hover { border-color: var(--dz-verde); background: var(--dz-verde); color: #F6F2EC !important; }
-  .dz-faixa { padding: 44px 0 20px; scroll-margin-top: 140px; }
+  .dz-faixa { padding: 36px 0 16px; scroll-margin-top: 140px; }
   .dz-faixa + .dz-faixa { border-top: 1px solid var(--dz-linha); }
   .dz-faixa__cabeca { display: grid; grid-template-columns: auto 1fr minmax(0, 380px); align-items: start; gap: 16px 18px; margin-bottom: 30px; }
-  .dz-faixa__num { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 40px; line-height: 1; color: var(--dz-dourado); }
+  .dz-faixa__num { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 40px; line-height: 1; color: var(--dz-dourado-esc); }
   .dz-faixa__rot { margin: 4px 0 4px; }
   .dz-faixa__titulo { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: 32px; color: var(--dz-verde); }
   .dz-faixa__texto { margin: 6px 0 0; color: var(--dz-suave); font-size: 14px; }
   .dz-faixa__mais { margin-top: 30px; text-align: center; }
+  .dz-faixa__vermais { margin-top: 26px; text-align: center; }
+  .dz-extra[hidden] { display: none; }
+  @media (max-width: 749px) {
+    /* no celular a faixa já é um carrossel de deslizar: mostra tudo, sem botão */
+    .dz-faixa .dz-extra[hidden] { display: block; }
+    .dz-faixa__vermais { display: none; }
+  }
   @media (max-width: 749px) {
     .dz-faixa__cabeca { grid-template-columns: auto 1fr; }
     .dz-faixa__texto { grid-column: 1 / -1; }
     .dz-faixa__titulo { font-size: 27px; }
   }
 </style>
+<script>
+  (function () {
+    document.querySelectorAll('#dz-valor [data-dz-vermais]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var faixa = b.closest('.dz-faixa');
+        var abre = b.getAttribute('aria-expanded') !== 'true';
+        faixa.querySelectorAll('[data-dz-extra]').forEach(function (e) { e.hidden = !abre; });
+        b.setAttribute('aria-expanded', abre ? 'true' : 'false');
+        b.textContent = abre ? 'Ver menos' : b.getAttribute('data-rotulo');
+      });
+    });
+  })();
+</script>
 {% schema %}
 {
-  "name": "Natal · Por valor",
+  "name": "Natal · Guia por valor",
   "tag": "div",
   "class": "section-dz-valor",
   "settings": [
@@ -105,6 +135,7 @@
       { "type": "text", "id": "titulo", "label": "Título", "default": "O mimo certeiro" },
       { "type": "textarea", "id": "texto", "label": "Texto" },
       { "type": "product_list", "id": "produtos", "label": "Produtos desta faixa", "limit": 24, "info": "Escolha e ordene os produtos que aparecem nesta faixa. Vazio = escolha automática pelo preço." },
+      { "type": "range", "id": "visiveis", "label": "Mostrar de início", "min": 4, "max": 24, "step": 4, "default": 4, "info": "No computador, o resto abre em \"Ver mais\". No celular a faixa já desliza e mostra tudo." },
       { "type": "range", "id": "limite", "label": "Máximo de produtos", "min": 4, "max": 24, "step": 1, "default": 8 },
       { "type": "text", "id": "botao", "label": "Botão abaixo da faixa (opcional)" },
       { "type": "url", "id": "link", "label": "Link do botão" },
@@ -114,6 +145,6 @@
       { "type": "collection", "id": "colecao", "label": "Ou: mostrar uma coleção inteira" }
     ] }
   ],
-  "presets": [ { "name": "Natal · Por valor", "blocks": [ { "type": "faixa" } ] } ]
+  "presets": [ { "name": "Natal · Guia por valor", "blocks": [ { "type": "faixa" } ] } ]
 }
 {% endschema %}

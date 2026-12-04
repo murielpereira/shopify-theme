@@ -127,21 +127,9 @@ assign busca = product.type | default: primeira_palavra | downcase
               endif
               assign parcela = preco | divided_by: n
             -%}
-            {%- assign esgotado = false -%}
-            {%- unless product.available -%}{%- unless product.tags contains 'agrupamento_produto' -%}{%- assign esgotado = true -%}{%- endunless -%}{%- endunless -%}
-            <a class="nt-card{% if esgotado %} nt-card--esgotado{% endif %}" href="{{ product.url }}" data-nt-busca="{{ busca | escape }}">
-              <div class="nt-card__foto">
-                {%- if product.featured_image -%}
-                  {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, (min-width: 600px) 50vw, 100vw', widths: '400, 600, 900', alt: product.title }}
-                {%- endif -%}
-                {%- if selo != blank -%}<span class="nt-card__selo">{{ selo }}</span>{%- endif -%}
-                {%- if esgotado -%}<span class="nt-card__esgotado">Esgotado</span>{%- endif -%}
-              </div>
-              <h3 class="nt-card__nome">{{ nome }}</h3>
-              <p class="nt-card__pix">{% if product.price_varies %}A partir de {% endif %}<b>{{ pix | money }}</b> no Pix</p>
-              <p class="nt-card__cartao">ou {{ preco | money }} no cartão · {{ n }}x de {{ parcela | money }} sem juros</p>
-{%- if esgotado -%}<span class="nt-card__btn nt-card__btn--esgotado">Esgotado</span>{%- elsif section.settings.card_botao != blank -%}<span class="nt-card__btn">{{ section.settings.card_botao }}</span>{%- endif -%}
-            </a>
+            <div class="nt-item" data-nt-busca="{{ busca | escape }}">
+              {%- render 'product-card', card_product: product, card_estilo: 'natal', card_btn_label: section.settings.card_botao -%}
+            </div>
           {%- endfor -%}
         </div>
         <p class="nt-vazio" data-nt-vazio hidden>Nenhuma peça nesta categoria por enquanto.</p>
@@ -325,9 +313,9 @@ assign busca = product.type | default: primeira_palavra | downcase
   /* vitrine */
   .nt-vitrine { padding: clamp(56px, 7vw, 96px) 0; }
   .nt-vitrine__topo { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 26px; }
-  .nt-vitrine__conta { margin: 0; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: rgba(26,26,26,.45); }
+  .nt-vitrine__conta { margin: 0; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: rgba(26,26,26,.72); }
   .nt-abas { display: flex; gap: 8px; margin-bottom: 40px; overflow-x: auto; padding-bottom: 4px; }
-  .nt-aba { flex: none; min-height: 34px; padding: 0 16px; border: 1px solid var(--nt-linha); border-radius: 0; background: transparent; color: rgba(26,26,26,.6); font: 500 10px/1 Inter, sans-serif; letter-spacing: .18em; text-transform: uppercase; cursor: pointer; }
+  .nt-aba { flex: none; min-height: 34px; padding: 0 16px; border: 1px solid var(--nt-linha); border-radius: 0; background: transparent; color: rgba(26,26,26,.75); font: 500 10px/1 Inter, sans-serif; letter-spacing: .18em; text-transform: uppercase; cursor: pointer; }
   .nt-aba.is-ativa { border-color: var(--nt-verde); background: var(--nt-verde); color: var(--nt-creme-claro); }
   .nt-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 28px; }
   .nt-card { display: block; text-decoration: none; }
@@ -340,8 +328,8 @@ assign busca = product.type | default: primeira_palavra | downcase
   .nt-card__nome { margin: 14px 0 6px; padding-top: 14px; border-top: 1px solid var(--nt-linha); font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 20px; line-height: 1.2; color: var(--nt-vermelho); }
   .nt-card__pix { margin: 0; font-size: 14px; color: rgba(26,26,26,.7); }
   .nt-card__pix b, .nt-destaque__pix b { color: var(--nt-verde); font-weight: 600; }
-  .nt-card__cartao { margin: 2px 0 0; font-size: 11.5px; color: rgba(26,26,26,.5); }
-.nt-card__btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 42px; margin-top: 14px; border-radius: 2px; background: var(--nt-vermelho); color: var(--nt-creme-claro); font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; transition: background .2s ease; } .nt-card:hover .nt-card__btn { background: #6E0000; } .nt-card .nt-card__btn--esgotado, .nt-card:hover .nt-card__btn--esgotado { background: #8a8078; color: #fff; }
+  .nt-card__cartao { margin: 2px 0 0; font-size: 11.5px; color: rgba(26,26,26,.72); }
+.nt-card__btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 42px; margin-top: 14px; border-radius: 2px; background: var(--nt-vermelho); color: var(--nt-creme-claro); font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; transition: background .2s ease; } .nt-card:hover .nt-card__btn { background: #6E0000; } .nt-card .nt-card__btn--esgotado, .nt-card:hover .nt-card__btn--esgotado { background: #6b625b; color: #fff; }
   .nt-vazio { margin: 24px 0 0; color: rgba(26,26,26,.55); }
 
   /* destaque */
@@ -410,7 +398,7 @@ assign busca = product.type | default: primeira_palavra | downcase
 
 {% schema %}
 {
-  "name": "Natal · página da coleção",
+  "name": "Natal · Página da coleção",
   "tag": "div",
   "class": "section-natal-colecao",
   "settings": [

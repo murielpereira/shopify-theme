@@ -126,38 +126,42 @@
       }
     },
     "dz_vantagens": {
-      "type": "dz-beneficios",
+      "type": "home-ad-bar",
       "blocks": {
         "v1": {
           "type": "item",
           "settings": {
-            "icone": "workspace_premium",
-            "titulo": "Couro legítimo",
-            "texto": "Peças feitas à mão"
+            "icon": "leather",
+            "label": "Couro legítimo",
+            "sublabel": "Peças feitas à mão",
+            "link": ""
           }
         },
         "v2": {
           "type": "item",
           "settings": {
-            "icone": "back_hand",
-            "titulo": "Feito à mão",
-            "texto": "Produzido no Brasil"
+            "icon": "handmade",
+            "label": "Feito à mão",
+            "sublabel": "Produzido no Brasil",
+            "link": ""
           }
         },
         "v3": {
           "type": "item",
           "settings": {
-            "icone": "verified_user",
-            "titulo": "6 meses de garantia",
-            "texto": "Em todos os itens"
+            "icon": "warranty",
+            "label": "6 meses de garantia",
+            "sublabel": "Em todos os itens",
+            "link": ""
           }
         },
         "v4": {
           "type": "item",
           "settings": {
-            "icone": "savings",
-            "titulo": "10% de cashback",
-            "texto": "Em saldo na loja"
+            "icon": "cashback",
+            "label": "10% de cashback",
+            "sublabel": "Em saldo na loja",
+            "link": ""
           }
         }
       },
@@ -167,7 +171,13 @@
         "v3",
         "v4"
       ],
-      "settings": {}
+      "settings": {
+        "cor_fundo": "#0F3B2E",
+        "cor_texto": "#F6F2EC",
+        "cor_subtexto": "#D5DDD8",
+        "cor_icone": "#C5A35A",
+        "cor_divisor": "#3B6354"
+      }
     },
     "dz_mais_vendidos": {
       "type": "dz-vitrine",

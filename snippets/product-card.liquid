@@ -4,6 +4,8 @@
     card_product    — objeto product (obrigatório)
     card_show_badge — boolean (opcional)
     card_btn_label  — string (opcional, default "Comprar")
+    card_estilo     — string (opcional): '' (padrão), 'natal' ou 'black'. Só troca as cores do cartão
+                      (ver .ame-card--estilo-* em assets/critical.css); o conteúdo é o mesmo.
 {% endcomment %}
 
 {%- liquid
@@ -175,7 +177,7 @@
   grupo. Os data-* abaixo deixam assets/ame-card-grupo.js reabrir o card se outra
   cor do grupo ainda estiver à venda.
 {%- endcomment -%}
-<div class="ame-card{% if card_is_sold_out %} ame-card--sold-out{% endif %}" data-product-card
+<div class="ame-card{% if card_is_sold_out %} ame-card--sold-out{% endif %}{% if card_estilo != blank %} ame-card--estilo-{{ card_estilo }}{% endif %}" data-product-card
   {%- if card_is_sold_out and card_product.tags contains 'agrupamento_produto' %}
   data-grupo-handle="{{ card_product.handle }}"
   data-grupo-cta="{{ card_cta_label | escape }}"

@@ -3622,3 +3622,26 @@ shopify-account {
     padding: 0.625rem 0.75rem;
   }
 }
+
+/* Estilos do cartão de produto (parâmetro card_estilo do snippet product-card): só trocam as cores. */
+.ame-card--estilo-natal {
+  --color-primary: #8B0000;
+  --color-on-primary: #FBF1DA;
+  --color-on-background: #1A1A1A;
+  --color-on-surface-muted: #5B544D;
+  --color-on-surface-variant: #4A4540;
+  --color-outline: #B8873B;
+  --pdp-btn-bg: #8B0000;
+  --pdp-btn-fg: #FBF1DA;
+}
+.ame-card--estilo-black {
+  --color-primary: #C8FF3D;
+  --color-on-primary: #0B0B0B;
+  --color-on-background: #F3EFE9;
+  --color-on-surface-muted: #B6AFA6;
+  --color-on-surface-variant: #D8D1C8;
+  --color-outline: #4A4A4A;
+  --color-surface-container-lowest: #151515;
+  --pdp-btn-bg: #C8FF3D;
+  --pdp-btn-fg: #0B0B0B;
+}

@@ -41,7 +41,7 @@
                 assign p = block.settings[chave]
               -%}
               {%- if p != blank -%}
-                <button type="button" class="dz-ponto" style="left: {{ block.settings[cx] }}%; top: {{ block.settings[cy] }}%;" data-dz-ponto="{{ i }}" aria-label="Ver {{ p.title | escape }}">{{ i }}</button>
+                <button type="button" class="dz-ponto" style="left: {{ block.settings[cx] }}%; top: {{ block.settings[cy] }}%;" data-dz-ponto="{{ i }}" aria-label="{{ i }}: {{ p.title | escape }}">{{ i }}</button>
               {%- endif -%}
             {%- endfor -%}
             {%- if section.blocks.size > 1 -%}
@@ -171,7 +171,7 @@
 
 {% schema %}
 {
-  "name": "Natal · Monte o look",
+  "name": "Natal · Monte o look (fotos com pontos)",
   "tag": "div",
   "class": "section-dz-looks",
   "settings": [
@@ -210,6 +210,6 @@
       ]
     }
   ],
-  "presets": [ { "name": "Natal · Monte o look", "blocks": [ { "type": "look" } ] } ]
+  "presets": [ { "name": "Natal · Monte o look (fotos com pontos)", "blocks": [ { "type": "look" } ] } ]
 }
 {% endschema %}

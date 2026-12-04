@@ -4,7 +4,7 @@
 :where(.dz) {
   --dz-fundo: #F6F2EC; --dz-fundo-2: #EFE8DC; --dz-cartao: #FBF8F3; --dz-linha: #E3DACB;
   --dz-verde: #0F3B2E; --dz-verde-2: #164A3A; --dz-bordo: #6E0F14; --dz-bordo-2: #560B10;
-  --dz-dourado: #C5A35A; --dz-dourado-esc: #9C7A33; --dz-tinta: #1F2A24; --dz-suave: #6B6A62;
+  --dz-dourado: #C5A35A; --dz-dourado-esc: #806227; --dz-tinta: #1F2A24; --dz-suave: #6B6A62;
   position: relative; width: 100vw; max-width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
   background: var(--dz-fundo); color: var(--dz-tinta); font-family: Montserrat, system-ui, sans-serif; font-size: 15px; line-height: 1.6;
   scroll-margin-top: 110px;
