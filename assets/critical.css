@@ -756,7 +756,9 @@ body::after {
   padding: 0.3rem 0.6rem 0.3rem 0.4rem;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--color-on-background, #201b14);
+  /* O fundo da pílula é o do cabeçalho (--color-header-bg): o texto acompanha o texto do cabeçalho.
+     Antes usava a cor do texto da página e, no tema de Natal (cabeçalho verde-escuro), ficava ilegível. */
+  color: var(--color-header-link, var(--color-on-background, #201b14));
   letter-spacing: -0.01em;
 }
 
@@ -3644,4 +3646,9 @@ shopify-account {
   --color-surface-container-lowest: #151515;
   --pdp-btn-bg: #C8FF3D;
   --pdp-btn-fg: #0B0B0B;
+}
+
+/* Dentro de seções com regra `a { color: inherit }` (Natal, Black) o link do botão perdia a cor do botão. */
+.ame-card a.ame-card__buy-btn {
+  color: var(--pdp-btn-fg, var(--color-on-primary, #ffffff));
 }

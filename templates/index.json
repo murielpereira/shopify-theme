@@ -191,7 +191,8 @@
         "botao": "Ver todos os mais vendidos",
         "link": "/collections/mais-vendidos",
         "fundo_creme": false,
-        "ancora": "dz-vitrine"
+        "ancora": "dz-vitrine",
+        "pagamento_cartao": "resumido"
       }
     },
     "dz_valor": {
@@ -324,7 +325,8 @@
         "titulo": "Escolha o presente",
         "titulo_destaque": "pelo valor",
         "texto": "",
-        "colecao": ""
+        "colecao": "",
+        "pagamento_cartao": "resumido"
       }
     },
     "dz_aumigo": {
@@ -347,7 +349,8 @@
         "vale_botao": "Comprar vale-presente",
         "vale_link": "https://www.ameacessoriospet.com.br/products/vale-presente-ame?utm_source=copyToPasteBoard&utm_medium=product-links&utm_content=web",
         "colecao": "",
-        "quantidade": 4
+        "quantidade": 4,
+        "pagamento_cartao": "resumido"
       }
     },
     "dz_passos": {

@@ -25,7 +25,7 @@
       {%- if colecao != blank -%}
         {%- for product in colecao.products limit: limite -%}
           <li class="bn-item">
-            {%- render 'product-card', card_product: product, card_estilo: 'black', card_btn_label: section.settings.botao_card -%}
+            {%- render 'product-card', card_product: product, card_estilo: 'black', card_btn_label: section.settings.botao_card, card_pagamento: section.settings.pagamento_cartao -%}
           </li>
         {%- endfor -%}
       {%- else -%}
@@ -79,6 +79,7 @@
   "name": "Black · Vitrine de produtos (cartão Black)",
   "tag": "div",
   "settings": [
+    { "type": "select", "id": "pagamento_cartao", "label": "Condições de pagamento no cartão", "options": [ { "value": "", "label": "Padrão do tema" }, { "value": "completo", "label": "Completas (Pix, cartão, parcelas e cashback)" }, { "value": "resumido", "label": "Só o preço inicial (\"a partir de\")" } ], "default": "" },
     { "type": "collection", "id": "colecao", "label": "Coleção" },
     { "type": "text", "id": "titulo", "label": "Título (vazio = nome da coleção)", "default": "Black November" },
     { "type": "richtext", "id": "texto", "label": "Texto", "default": "<p>Todos os produtos da loja com desconto da Black November, em couro legítimo feito à mão.</p>" },

@@ -6,6 +6,6 @@
 {%- endcomment -%}
 {%- if produto != blank -%}
   {%- if escondido -%}<div class="dz-extra" data-dz-extra hidden>{%- endif -%}
-  {%- render 'product-card', card_product: produto, card_estilo: 'natal' -%}
+  {%- render 'product-card', card_product: produto, card_estilo: 'natal', card_pagamento: pagamento -%}
   {%- if escondido -%}</div>{%- endif -%}
 {%- endif -%}

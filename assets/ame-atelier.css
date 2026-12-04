@@ -379,6 +379,20 @@
 
 .atl--escuro .atl-hero__img {
   mix-blend-mode: multiply;
+  /* No cartão (palco quase quadrado) a foto de 105 % cortava as pontas da coleira e a palavra.
+     Menor e centrada, ela aparece inteira com folga. */
+  left: 50%;
+  top: 58%;
+  width: 90%;
+  margin: -45% 0 0 -45%;
+}
+
+@media (min-width: 990px) {
+  .atl--escuro .atl-hero__img {
+    top: 56%;
+    width: 84%;
+    margin: -42% 0 0 -42%;
+  }
 }
 
 /* A foto quadrada tem a coleira numa faixa no meio; o palco do topo mostra

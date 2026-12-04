@@ -34,7 +34,7 @@
 .dz-btn--dourado:hover { background: #D4B46C; }
 .dz-btn--contorno { border-color: rgba(246,242,236,.55); color: #F6F2EC !important; }
 .dz-btn--contorno:hover { border-color: #F6F2EC; }
-.dz-btn--linha { border-color: var(--dz-verde); color: var(--dz-verde) !important; }
+.dz-btn--linha { background: transparent; border-color: var(--dz-verde); color: var(--dz-verde) !important; }
 .dz-btn--linha:hover { background: var(--dz-verde); color: #F6F2EC !important; }
 
 /* Cartão de produto */

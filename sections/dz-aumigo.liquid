@@ -34,7 +34,7 @@
     {%- if colecao != blank -%}
       <div class="dz-grade dz-aumigo__grade">
         {%- for produto in colecao.products limit: section.settings.quantidade -%}
-          {% render 'dz-card', produto: produto %}
+          {% render 'dz-card', produto: produto, pagamento: section.settings.pagamento_cartao %}
         {%- endfor -%}
       </div>
     {%- endif -%}
@@ -58,6 +58,7 @@
   "tag": "div",
   "class": "section-dz-aumigo",
   "settings": [
+    { "type": "select", "id": "pagamento_cartao", "label": "Condições de pagamento no cartão", "options": [ { "value": "", "label": "Padrão do tema" }, { "value": "completo", "label": "Completas (Pix, cartão, parcelas e cashback)" }, { "value": "resumido", "label": "Só o preço inicial (\"a partir de\")" } ], "default": "" },
     { "type": "text", "id": "olho", "label": "Linha acima do título", "default": "Presente aumigo" },
     { "type": "text", "id": "titulo", "label": "Título", "default": "Vai passar o Natal" },
     { "type": "text", "id": "titulo_destaque", "label": "Título — parte em itálico", "default": "na casa de quem?" },

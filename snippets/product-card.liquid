@@ -4,6 +4,8 @@
     card_product    — objeto product (obrigatório)
     card_show_badge — boolean (opcional)
     card_btn_label  — string (opcional, default "Comprar")
+    card_pagamento  — string (opcional): 'completo' (Pix, cartão, parcelas, cashback) ou 'resumido' (só o preço inicial,
+                      com "A partir de" quando varia). Vazio = o que estiver em Configurações do tema → Pix, parcelas e cashback.
     card_estilo     — string (opcional): '' (padrão), 'natal' ou 'black'. Só troca as cores do cartão
                       (ver .ame-card--estilo-* em assets/critical.css); o conteúdo é o mesmo.
 {% endcomment %}
@@ -25,6 +27,11 @@
     endif
   endif
   assign card_cta_label = card_btn_label | default: 'Comprar'
+  assign card_pag = card_pagamento | default: settings.card_pagamento
+  assign card_resumido = false
+  if card_pag == 'resumido'
+    assign card_resumido = true
+  endif
 
   # Kit de produtos: produto-pai sem variantes próprias (preço 0) — pra
   # listagens/busca mostrarem o preço real, soma o `price_min` de cada
@@ -331,23 +338,31 @@
         Ordem: Pix em destaque → preço cartão → parcelas. Mesma decisão da
         PDP — Pix vai primeiro porque é o desconto que mais converte.
       {%- endcomment -%}
-      {%- if settings.show_pix != false -%}
+      {%- if card_resumido -%}
+        <p class="ame-card__price-main ame-card__price-main--so">
+          <strong class="ame-card__price-value">{{ card_effective_price | money }}</strong>
+        </p>
+      {%- endif -%}
+
+      {%- if settings.show_pix != false and card_resumido == false -%}
         <p class="ame-card__pix">
           <strong>{{ pix_cents | money }}</strong>
           <span>no Pix</span>
         </p>
       {%- endif -%}
 
-      <p class="ame-card__price-main">
-        <span class="ame-card__price-label">ou</span>
-        <strong class="ame-card__price-value">{{ card_effective_price | money }}</strong>
-        <span class="ame-card__price-label">no cartão</span>
-      </p>
+      {%- unless card_resumido -%}
+        <p class="ame-card__price-main">
+          <span class="ame-card__price-label">ou</span>
+          <strong class="ame-card__price-value">{{ card_effective_price | money }}</strong>
+          <span class="ame-card__price-label">no cartão</span>
+        </p>
 
-      {%- render 'installments-info', price_cents: card_effective_price, mode: 'card' -%}
+        {%- render 'installments-info', price_cents: card_effective_price, mode: 'card' -%}
+      {%- endunless -%}
     </div>
 
-    {%- if settings.cashback_enabled -%}
+    {%- if settings.cashback_enabled and card_resumido == false -%}
       {%- liquid
         assign cb_pct = shop.metafields.waltz.vitrine.value.cashback_pct | default: settings.cashback_percent | default: 8
         assign cb_min = settings.cashback_min_value | default: 10

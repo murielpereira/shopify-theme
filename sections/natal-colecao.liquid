@@ -128,7 +128,7 @@ assign busca = product.type | default: primeira_palavra | downcase
               assign parcela = preco | divided_by: n
             -%}
             <div class="nt-item" data-nt-busca="{{ busca | escape }}">
-              {%- render 'product-card', card_product: product, card_estilo: 'natal', card_btn_label: section.settings.card_botao -%}
+              {%- render 'product-card', card_product: product, card_estilo: 'natal', card_btn_label: section.settings.card_botao, card_pagamento: section.settings.pagamento_cartao -%}
             </div>
           {%- endfor -%}
         </div>
@@ -402,6 +402,7 @@ assign busca = product.type | default: primeira_palavra | downcase
   "tag": "div",
   "class": "section-natal-colecao",
   "settings": [
+    { "type": "select", "id": "pagamento_cartao", "label": "Condições de pagamento no cartão", "options": [ { "value": "", "label": "Padrão do tema" }, { "value": "completo", "label": "Completas (Pix, cartão, parcelas e cashback)" }, { "value": "resumido", "label": "Só o preço inicial (\"a partir de\")" } ], "default": "" },
     { "type": "header", "content": "Topo" },
     { "type": "image_picker", "id": "topo_imagem", "label": "Foto do topo — computador", "info": "Depois de escolher, clique na foto e marque o ponto de foco (ex.: a cabeça do cachorro) para ele nunca ser cortado." }, { "type": "image_picker", "id": "topo_imagem_mobile", "label": "Foto do topo — celular", "info": "Vazio = usa a do computador. Também aceita ponto de foco." },
     { "type": "text", "id": "topo_imagem_url", "label": "Foto do topo (link, se não escolher acima)", "default": "https://media.base44.com/images/public/6af2fbaa63cc9236e158e790/ea2bc144b_hero-natal.jpg" },

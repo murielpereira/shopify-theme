@@ -1035,6 +1035,23 @@
         "content": "Pix"
       },
       {
+        "type": "select",
+        "id": "card_pagamento",
+        "label": "Cartão de produto: condições de pagamento",
+        "options": [
+          {
+            "value": "completo",
+            "label": "Completas (Pix, cartão, parcelas e cashback)"
+          },
+          {
+            "value": "resumido",
+            "label": "Só o preço inicial (\"a partir de\")"
+          }
+        ],
+        "default": "completo",
+        "info": "Vale para todos os cartões de produto. Cada seção da Home pode escolher outra opção."
+      },
+      {
         "type": "checkbox",
         "id": "show_pix",
         "label": "Exibir preço no Pix",

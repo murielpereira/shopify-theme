@@ -48,7 +48,7 @@
 
     <div class="dz-grade dz-quiz__resultado" data-dz-resultado>
       {%- if inicial != blank -%}
-        {%- for produto in inicial.products limit: 4 -%}{% render 'dz-card', produto: produto %}{%- endfor -%}
+        {%- for produto in inicial.products limit: 4 -%}{% render 'dz-card', produto: produto, pagamento: section.settings.pagamento_cartao %}{%- endfor -%}
       {%- endif -%}
     </div>
 
@@ -184,6 +184,7 @@
   "tag": "div",
   "class": "section-dz-quiz",
   "settings": [
+    { "type": "select", "id": "pagamento_cartao", "label": "Condições de pagamento no cartão", "options": [ { "value": "", "label": "Padrão do tema" }, { "value": "completo", "label": "Completas (Pix, cartão, parcelas e cashback)" }, { "value": "resumido", "label": "Só o preço inicial (\"a partir de\")" } ], "default": "" },
     { "type": "text", "id": "olho", "label": "Linha acima do título", "default": "Guia interativo" },
     { "type": "text", "id": "titulo", "label": "Título", "default": "Encontre o presente" },
     { "type": "text", "id": "titulo_destaque", "label": "Título — parte em itálico", "default": "em 3 toques" },

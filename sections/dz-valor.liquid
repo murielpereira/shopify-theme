@@ -32,14 +32,14 @@
             {%- comment -%} 1) Produtos escolhidos à mão, na ordem escolhida {%- endcomment -%}
             {%- for produto in block.settings.produtos -%}
               {%- assign achados = achados | plus: 1 -%}
-              {%- if achados <= block.settings.limite -%}{%- assign esconde = false -%}{%- if achados > block.settings.visiveis -%}{%- assign esconde = true -%}{%- endif -%}{% render 'dz-card', produto: produto, escondido: esconde %}{%- endif -%}
+              {%- if achados <= block.settings.limite -%}{%- assign esconde = false -%}{%- if achados > block.settings.visiveis -%}{%- assign esconde = true -%}{%- endif -%}{% render 'dz-card', produto: produto, escondido: esconde, pagamento: section.settings.pagamento_cartao %}{%- endif -%}
             {%- endfor -%}
           {%- elsif block.settings.colecao != blank -%}
             {%- comment -%} 2) Produtos de uma coleção {%- endcomment -%}
             {%- for produto in block.settings.colecao.products -%}
               {%- if produto.available -%}
                 {%- assign achados = achados | plus: 1 -%}
-                {%- if achados <= block.settings.limite -%}{%- assign esconde = false -%}{%- if achados > block.settings.visiveis -%}{%- assign esconde = true -%}{%- endif -%}{% render 'dz-card', produto: produto, escondido: esconde %}{%- endif -%}
+                {%- if achados <= block.settings.limite -%}{%- assign esconde = false -%}{%- if achados > block.settings.visiveis -%}{%- assign esconde = true -%}{%- endif -%}{% render 'dz-card', produto: produto, escondido: esconde, pagamento: section.settings.pagamento_cartao %}{%- endif -%}
               {%- endif -%}
             {%- endfor -%}
           {%- elsif colecao_precos != blank -%}
@@ -55,7 +55,7 @@
             {%- for produto in ordenados -%}
               {%- if produto.available and produto.price_min >= minimo and produto.price_min < maximo -%}
                 {%- assign achados = achados | plus: 1 -%}
-                {%- if achados <= block.settings.limite -%}{%- assign esconde = false -%}{%- if achados > block.settings.visiveis -%}{%- assign esconde = true -%}{%- endif -%}{% render 'dz-card', produto: produto, escondido: esconde %}{%- endif -%}
+                {%- if achados <= block.settings.limite -%}{%- assign esconde = false -%}{%- if achados > block.settings.visiveis -%}{%- assign esconde = true -%}{%- endif -%}{% render 'dz-card', produto: produto, escondido: esconde, pagamento: section.settings.pagamento_cartao %}{%- endif -%}
               {%- endif -%}
             {%- endfor -%}
           {%- endif -%}
@@ -122,6 +122,7 @@
   "tag": "div",
   "class": "section-dz-valor",
   "settings": [
+    { "type": "select", "id": "pagamento_cartao", "label": "Condições de pagamento no cartão", "options": [ { "value": "", "label": "Padrão do tema" }, { "value": "completo", "label": "Completas (Pix, cartão, parcelas e cashback)" }, { "value": "resumido", "label": "Só o preço inicial (\"a partir de\")" } ], "default": "" },
     { "type": "text", "id": "olho", "label": "Linha acima do título", "default": "Guia por valor" },
     { "type": "text", "id": "titulo", "label": "Título", "default": "Escolha o presente" },
     { "type": "text", "id": "titulo_destaque", "label": "Título — parte em itálico", "default": "pelo valor" },

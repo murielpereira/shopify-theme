@@ -90,7 +90,7 @@
           {%- endif -%}
           {%- assign fp_count = fp_count | plus: 1 -%}
           <div class="ame-fp__item">
-            {%- render 'product-card', card_product: p, card_btn_label: section.settings.card_btn_label -%}
+            {%- render 'product-card', card_product: p, card_btn_label: section.settings.card_btn_label, card_pagamento: section.settings.pagamento_cartao -%}
           </div>
         {%- endfor -%}
 
@@ -310,6 +310,7 @@
   "name": "Vitrine · Produtos por tag (cartão padrão)",
   "tag": "section",
   "settings": [
+    { "type": "select", "id": "pagamento_cartao", "label": "Condições de pagamento no cartão", "options": [ { "value": "", "label": "Padrão do tema" }, { "value": "completo", "label": "Completas (Pix, cartão, parcelas e cashback)" }, { "value": "resumido", "label": "Só o preço inicial (\"a partir de\")" } ], "default": "" },
     {
       "type": "header",
       "content": "Conteúdo"
