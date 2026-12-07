@@ -3082,7 +3082,14 @@ shopify-account {
 }
 
 /* ── Search overlay (mobile apenas) ── */
+/* O fundo da busca (celular) é o do CABEÇALHO; os textos usavam as cores da página (escuras) e,
+   com cabeçalho verde (Natal) ou escuro, sumiam. Aqui os tokens passam a seguir o cabeçalho. */
 .ame-search-overlay {
+  --color-on-background: var(--color-header-link);
+  --color-on-surface: var(--color-header-link);
+  --color-on-surface-variant: color-mix(in srgb, var(--color-header-link) 85%, transparent);
+  --color-on-surface-muted: color-mix(in srgb, var(--color-header-link) 72%, transparent);
+  --color-primary: var(--color-header-icons, var(--color-header-link));
   position: fixed;
   left: 0;
   right: 0;
@@ -3110,6 +3117,11 @@ shopify-account {
   .ame-search-overlay {
     display: none;
   }
+}
+
+/* Resultado sob o dedo/mouse: o realce usava o creme da página (texto claro sobre creme). */
+.ame-search-overlay .ame-predictive__item:hover {
+  background: color-mix(in srgb, var(--color-header-link) 12%, transparent);
 }
 
 .ame-search-form {
