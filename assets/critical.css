@@ -612,8 +612,11 @@ body::after {
 }
 
 /* Em devices touch, a imagem secundária nem é renderizada — evita qualquer
-     sobreposição com a primária e economiza memória. */
-.ame-card__img--secondary {
+     sobreposição com a primária e economiza memória.
+     O seletor tem 2 classes de propósito: seções como a Home de Natal e a Black têm `.dz img` / `.bn img`
+     { display: block } (1 classe + 1 tag), que ganhavam deste `display: none` e deixavam a foto secundária
+     visível por baixo da primária (que tem 90 % de opacidade) — o "fantasma" no celular. */
+.ame-card .ame-card__img--secondary {
   display: none;
 }
 
@@ -629,7 +632,7 @@ body::after {
      resíduos de mix-blend-mode em alguns browsers); o delay no transition mantém
      o crossfade suave ao sair do hover. */
 @media (hover: hover) and (pointer: fine) and (min-width: 990px) {
-  .ame-card__img--secondary {
+  .ame-card .ame-card__img--secondary {
     display: block;
     opacity: 0;
     visibility: hidden;
