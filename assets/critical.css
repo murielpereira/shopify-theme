@@ -621,11 +621,14 @@ body::after {
   transform: scale(1.05);
 }
 
+/* Hover-swap só com mouse real E tela larga (a partir de 990 px): em celular, tablet e janela estreita a
+     imagem secundária ficava translúcida por cima da primeira (:hover "grudado" no toque, ou o cruzamento
+     das duas durante a transição). */
 /* Hover-swap só em devices com mouse real (desktop).
      visibility: hidden garante que a secundária não renderize no idle (evita
      resíduos de mix-blend-mode em alguns browsers); o delay no transition mantém
      o crossfade suave ao sair do hover. */
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (min-width: 990px) {
   .ame-card__img--secondary {
     display: block;
     opacity: 0;
