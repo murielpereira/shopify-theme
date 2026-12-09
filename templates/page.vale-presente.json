@@ -45,7 +45,10 @@
         "titulo": "Vale-presente",
         "titulo_destaque": "Âme",
         "botao": "Comprar vale-presente",
-        "passos_titulo": "Como funciona"
+        "passos_titulo": "Como funciona",
+        "texto": "O presente que deixa a escolha com quem você ama. Quem recebe escolhe livremente entre coleiras, peitorais, guias, bolsas, kits e acessórios em couro legítimo, feitos à mão — com a liberdade de montar o look perfeito.",
+        "nota": "Este produto é um cupom exclusivamente digital: não é enviado nenhum item físico.",
+        "legenda_foto": "Imagem meramente ilustrativa."
       }
     }
   },
