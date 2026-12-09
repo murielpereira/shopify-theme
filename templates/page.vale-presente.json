@@ -1,0 +1,55 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "vale-presente",
+      "blocks": {
+        "p1": {
+          "type": "passo",
+          "settings": {
+            "titulo": "Escolha o valor",
+            "texto": "Selecione o valor do vale-presente."
+          }
+        },
+        "p2": {
+          "type": "passo",
+          "settings": {
+            "titulo": "Diga para quem enviar",
+            "texto": "Informe quem vai receber e, se quiser, a data do envio."
+          }
+        },
+        "p3": {
+          "type": "passo",
+          "settings": {
+            "titulo": "A pessoa escolhe o presente",
+            "texto": "Quem recebe usa o código no checkout para comprar o que quiser na loja."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {
+        "produto": "vale-presente-ame",
+        "olho": "Presenteie quem você ama",
+        "titulo": "Vale-presente",
+        "titulo_destaque": "Âme",
+        "botao": "Comprar vale-presente",
+        "passos_titulo": "Como funciona"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

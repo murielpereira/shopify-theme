@@ -1,0 +1,84 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "compre-por-valor",
+      "blocks": {
+        "f1": {
+          "type": "faixa",
+          "settings": {
+            "rotulo": "Até R$ 120",
+            "titulo": "O mimo certeiro",
+            "texto": "",
+            "minimo": 0,
+            "maximo": 120,
+            "limite": 24
+          }
+        },
+        "f2": {
+          "type": "faixa",
+          "settings": {
+            "rotulo": "De R$ 120 a R$ 250",
+            "titulo": "O presente do dia a dia",
+            "texto": "",
+            "minimo": 120,
+            "maximo": 250,
+            "limite": 24
+          }
+        },
+        "f3": {
+          "type": "faixa",
+          "settings": {
+            "rotulo": "De R$ 250 a R$ 400",
+            "titulo": "O presente que se nota",
+            "texto": "",
+            "minimo": 250,
+            "maximo": 400,
+            "limite": 24
+          }
+        },
+        "f4": {
+          "type": "faixa",
+          "settings": {
+            "rotulo": "Acima de R$ 400",
+            "titulo": "O grande presente",
+            "texto": "Kits completos e peças especiais.",
+            "minimo": 400,
+            "maximo": 0,
+            "limite": 24
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "settings": {
+        "olho": "Guia por valor",
+        "titulo": "Compre",
+        "titulo_destaque": "por valor",
+        "texto": "Escolha o valor que cabe no presente e veja as peças dessa faixa.",
+        "origem": "todos",
+        "mostrar_esgotados": false,
+        "estilo_cartao": "",
+        "pagamento_cartao": "",
+        "botao_cartao": "Comprar",
+        "visiveis": 8,
+        "mostrar_abas": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

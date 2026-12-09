@@ -1,0 +1,123 @@
+{%- comment -%}
+  Página "Compre por valor": faixas de preço com os produtos de cada uma (mesmo comportamento do "Guia por valor" da Home).
+  De onde vêm os produtos (configuração "Produtos da página"):
+    · Todos os produtos da loja — a coleção "Todos os produtos" (até 250), separados pelas faixas de valor;
+    · Só os selecionados — os produtos escolhidos aqui (ou, se nenhum, os de uma coleção), separados pelas faixas.
+  A página só conta o MENOR preço de cada produto. O cartão é o cartão padrão do tema (snippets/product-card).
+{%- endcomment -%}
+<section class="cpv" data-cpv>
+  <div class="cpv__larg">
+    <header class="cpv__cabeca">
+      {%- if section.settings.olho != blank -%}<p class="cpv-olho">{{ section.settings.olho }}</p>{%- endif -%}
+      <h1 class="cpv__titulo">{{ section.settings.titulo }}{% if section.settings.titulo_destaque != blank %} <em>{{ section.settings.titulo_destaque }}</em>{% endif %}</h1>
+      {%- if section.settings.texto != blank -%}<p class="cpv__texto">{{ section.settings.texto }}</p>{%- endif -%}
+    </header>
+
+    {%- if section.settings.origem == 'todos' -%}
+      {%- paginate collections.all.products by 250 -%}
+        {%- render 'cpv-faixas', lista: collections.all.products, section: section -%}
+      {%- endpaginate -%}
+    {%- else -%}
+      {%- liquid
+        assign selecionados = section.settings.produtos
+        if selecionados == blank
+          assign selecionados = section.settings.colecao.products
+        endif
+      -%}
+      {%- if selecionados == blank -%}
+        <p class="cpv-vazio">Escolha os produtos (ou uma coleção) nas configurações da seção, ou mude para "Todos os produtos da loja".</p>
+      {%- else -%}
+        {%- render 'cpv-faixas', lista: selecionados, section: section -%}
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .cpv { padding: clamp(32px, 5vw, 72px) 0; background: var(--color-background); color: var(--color-on-background); }
+  .cpv__larg { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; }
+  .cpv__cabeca { max-width: 760px; margin: 0 0 clamp(24px, 3vw, 40px); }
+  .cpv-olho { margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--color-primary); }
+  .cpv__titulo { margin: 0 0 14px; font-family: var(--font-heading-family, Georgia, serif); font-weight: 400; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.06; color: var(--color-on-background); }
+  .cpv__titulo em { font-style: italic; color: var(--color-primary); }
+  .cpv__texto { margin: 0; font-size: 16px; line-height: 1.6; color: var(--color-on-surface-variant); }
+  .cpv-abas { display: flex; gap: 8px; margin: 0 0 8px; padding: 6px 0 10px; overflow-x: auto; scrollbar-width: none; }
+  .cpv-abas::-webkit-scrollbar { display: none; }
+  .cpv-aba { flex: none; padding: 11px 20px; border: 1px solid var(--color-outline-variant); background: transparent; color: var(--color-on-background); font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+  .cpv-aba:hover, .cpv-aba:focus-visible { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); outline: none; }
+  .cpv-faixa { padding: 40px 0 16px; scroll-margin-top: 120px; }
+  .cpv-faixa + .cpv-faixa { border-top: 1px solid var(--color-outline-variant); }
+  .cpv-faixa__cabeca { display: grid; gap: 10px 32px; align-items: end; margin-bottom: 26px; }
+  @media (min-width: 750px) { .cpv-faixa__cabeca { grid-template-columns: 1fr minmax(0, 420px); } }
+  .cpv-faixa__titulo { margin: 0; font-family: var(--font-heading-family, Georgia, serif); font-weight: 400; font-size: clamp(26px, 3vw, 34px); color: var(--color-on-background); }
+  .cpv-faixa__texto { margin: 0; font-size: 14px; color: var(--color-on-surface-variant); }
+  .cpv-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
+  @media (min-width: 750px) { .cpv-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 22px; } }
+  @media (min-width: 1100px) { .cpv-grade { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; } }
+  .cpv-extra[hidden] { display: none; }
+  .cpv-faixa__mais { margin-top: 28px; text-align: center; }
+  .cpv-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 28px; border: 1px solid var(--color-primary); background: transparent; color: var(--color-primary); font: inherit; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; cursor: pointer; transition: background .2s ease, color .2s ease; }
+  .cpv-btn:hover, .cpv-btn:focus-visible { background: var(--color-primary); color: var(--color-on-primary); outline: none; }
+  .cpv-vazio { margin: 24px 0; font-size: 15px; color: var(--color-on-surface-variant); }
+</style>
+<script>
+  (function () {
+    document.querySelectorAll('[data-cpv] [data-cpv-mais]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var faixa = b.closest('.cpv-faixa');
+        var abre = b.getAttribute('aria-expanded') !== 'true';
+        faixa.querySelectorAll('[data-cpv-extra]').forEach(function (e) { e.hidden = !abre; });
+        b.setAttribute('aria-expanded', abre ? 'true' : 'false');
+        b.textContent = abre ? 'Ver menos' : b.getAttribute('data-rotulo');
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Página · Compre por valor",
+  "tag": "div",
+  "class": "section-compre-por-valor",
+  "settings": [
+    { "type": "header", "content": "Textos" },
+    { "type": "text", "id": "olho", "label": "Linha acima do título", "default": "Guia por valor" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Compre" },
+    { "type": "text", "id": "titulo_destaque", "label": "Título — parte em itálico", "default": "por valor" },
+    { "type": "textarea", "id": "texto", "label": "Texto", "default": "Escolha o valor que cabe no presente e veja as peças dessa faixa." },
+    { "type": "header", "content": "Produtos da página" },
+    { "type": "select", "id": "origem", "label": "Quais produtos filtrar", "default": "todos", "options": [
+      { "value": "todos", "label": "Todos os produtos da loja" },
+      { "value": "selecionados", "label": "Só os selecionados abaixo" }
+    ], "info": "\"Todos\" usa a coleção Todos os produtos (até 250) e separa pelas faixas de valor." },
+    { "type": "product_list", "id": "produtos", "label": "Produtos selecionados", "limit": 50, "info": "Só vale com \"Só os selecionados\"." },
+    { "type": "collection", "id": "colecao", "label": "Ou uma coleção", "info": "Só vale com \"Só os selecionados\" e sem produtos escolhidos acima." },
+    { "type": "checkbox", "id": "mostrar_esgotados", "label": "Mostrar produtos esgotados", "default": false },
+    { "type": "header", "content": "Aparência dos cartões" },
+    { "type": "select", "id": "estilo_cartao", "label": "Estilo do cartão", "default": "", "options": [
+      { "value": "", "label": "Padrão do tema" },
+      { "value": "natal", "label": "Natal" },
+      { "value": "black", "label": "Black" }
+    ] },
+    { "type": "select", "id": "pagamento_cartao", "label": "Condições de pagamento no cartão", "default": "", "options": [
+      { "value": "", "label": "Padrão do tema" },
+      { "value": "completo", "label": "Completas (Pix, cartão, parcelas e cashback)" },
+      { "value": "resumido", "label": "Só o preço inicial (\"a partir de\")" }
+    ] },
+    { "type": "text", "id": "botao_cartao", "label": "Texto do botão do cartão", "default": "Comprar" },
+    { "type": "range", "id": "visiveis", "label": "Mostrar de início em cada faixa", "min": 4, "max": 24, "step": 4, "default": 8, "info": "O resto abre em \"Ver mais\"." },
+    { "type": "checkbox", "id": "mostrar_abas", "label": "Mostrar a barra de faixas no topo", "default": true }
+  ],
+  "blocks": [
+    { "type": "faixa", "name": "Faixa de valor", "limit": 8, "settings": [
+      { "type": "text", "id": "rotulo", "label": "Nome da faixa", "default": "Até R$ 120" },
+      { "type": "text", "id": "titulo", "label": "Título", "default": "O mimo certeiro" },
+      { "type": "textarea", "id": "texto", "label": "Texto" },
+      { "type": "number", "id": "minimo", "label": "Preço mínimo (R$)", "default": 0, "info": "Vale o menor preço do produto, a partir deste valor." },
+      { "type": "number", "id": "maximo", "label": "Preço máximo (R$, 0 = sem limite)", "default": 120, "info": "Até este valor, sem incluí-lo." },
+      { "type": "range", "id": "limite", "label": "Máximo de produtos da faixa", "min": 4, "max": 60, "step": 4, "default": 24 }
+    ] }
+  ],
+  "presets": [ { "name": "Página · Compre por valor", "blocks": [ { "type": "faixa" } ] } ]
+}
+{% endschema %}

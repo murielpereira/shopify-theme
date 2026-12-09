@@ -1,0 +1,76 @@
+{%- comment -%}
+  Faixas de valor da página "Compre por valor" (sections/compre-por-valor.liquid).
+  Parâmetros:
+    lista   — produtos de onde sair (a loja inteira, uma seleção ou uma coleção)
+    section — a seção (configurações e blocos)
+  Cada bloco "Faixa de valor" mostra os produtos cujo MENOR preço está entre o mínimo (inclusive) e o máximo
+  (exclusivo; 0 = sem limite), do mais barato para o mais caro. Faixa sem produto não aparece (nem na barra de abas).
+{%- endcomment -%}
+{%- liquid
+  assign ordenados = lista | sort: 'price'
+  assign abas_html = ''
+  assign visiveis = section.settings.visiveis | default: 8
+  assign estilo = section.settings.estilo_cartao
+  assign pagamento = section.settings.pagamento_cartao
+  assign botao = section.settings.botao_cartao | default: 'Comprar'
+  assign total_exibido = 0
+-%}
+{%- capture faixas_html -%}
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign minimo = block.settings.minimo | default: 0 | times: 100
+      assign maximo = block.settings.maximo | default: 0 | times: 100
+      if maximo == 0
+        assign maximo = 999999999
+      endif
+      assign limite = block.settings.limite | default: 24
+      assign achados = 0
+    -%}
+    {%- capture grade_html -%}
+      {%- for produto in ordenados -%}
+        {%- if produto.available or section.settings.mostrar_esgotados -%}
+          {%- if produto.price_min >= minimo and produto.price_min < maximo -%}
+            {%- assign achados = achados | plus: 1 -%}
+            {%- if achados <= limite -%}
+              {%- if achados > visiveis -%}<div class="cpv-extra" data-cpv-extra hidden>{%- endif -%}
+              {%- render 'product-card', card_product: produto, card_estilo: estilo, card_pagamento: pagamento, card_btn_label: botao -%}
+              {%- if achados > visiveis -%}</div>{%- endif -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if achados > 0 -%}
+      {%- assign total_exibido = total_exibido | plus: 1 -%}
+      {%- assign mostrados = achados -%}
+      {%- if achados > limite -%}{%- assign mostrados = limite -%}{%- endif -%}
+      {%- assign extras = mostrados | minus: visiveis -%}
+      {%- capture aba -%}<a class="cpv-aba" href="#cpv-faixa-{{ forloop.index }}">{{ block.settings.rotulo | escape }}</a>{%- endcapture -%}
+      {%- assign abas_html = abas_html | append: aba -%}
+      <div class="cpv-faixa" id="cpv-faixa-{{ forloop.index }}" {{ block.shopify_attributes }}>
+        <div class="cpv-faixa__cabeca">
+          <div>
+            <p class="cpv-olho">{{ block.settings.rotulo }}</p>
+            {%- if block.settings.titulo != blank -%}<h2 class="cpv-faixa__titulo">{{ block.settings.titulo }}</h2>{%- endif -%}
+          </div>
+          {%- if block.settings.texto != blank -%}<p class="cpv-faixa__texto">{{ block.settings.texto }}</p>{%- endif -%}
+        </div>
+        <div class="cpv-grade">{{ grade_html }}</div>
+        {%- if extras > 0 -%}
+          <div class="cpv-faixa__mais">
+            <button type="button" class="cpv-btn" data-cpv-mais aria-expanded="false" data-rotulo="Ver mais {{ extras }} {% if extras == 1 %}peça{% else %}peças{% endif %}">Ver mais {{ extras }} {% if extras == 1 %}peça{% else %}peças{% endif %}</button>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if total_exibido > 0 -%}
+  {%- if section.settings.mostrar_abas and total_exibido > 1 -%}
+    <nav class="cpv-abas" aria-label="Faixas de valor">{{ abas_html }}</nav>
+  {%- endif -%}
+  {{ faixas_html }}
+{%- else -%}
+  <p class="cpv-vazio">Nenhum produto encontrado para as faixas de valor desta página.</p>
+{%- endif -%}
