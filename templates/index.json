@@ -12,6 +12,7 @@
     "dz_topo": {
       "type": "dz-topo",
       "settings": {
+        "imagem": "shopify://shop_images/desktop_banner3.webp",
         "escurecer": 35,
         "altura": 60,
         "alinhamento": "centro",
@@ -172,16 +173,17 @@
         "v4"
       ],
       "settings": {
-        "cor_fundo": "#0F3B2E",
-        "cor_texto": "#F6F2EC",
-        "cor_subtexto": "#D5DDD8",
-        "cor_icone": "#C5A35A",
-        "cor_divisor": "#3B6354"
+        "cor_fundo": "#0f3b2e",
+        "cor_texto": "#f6f2ec",
+        "cor_subtexto": "#d5ddd8",
+        "cor_icone": "#c5a35a",
+        "cor_divisor": "#3b6354"
       }
     },
     "dz_mais_vendidos": {
       "type": "dz-vitrine",
       "settings": {
+        "pagamento_cartao": "resumido",
         "olho": "Mais vendidos",
         "titulo": "Os favoritos",
         "titulo_destaque": "da casa",
@@ -191,8 +193,7 @@
         "botao": "Ver todos os mais vendidos",
         "link": "/collections/mais-vendidos",
         "fundo_creme": false,
-        "ancora": "dz-vitrine",
-        "pagamento_cartao": "resumido"
+        "ancora": "dz-vitrine"
       }
     },
     "dz_valor": {
@@ -221,6 +222,7 @@
               "acessorio-de-couro-para-coleira-skin-classic",
               "acessorio-de-couro-para-coleira-skin-love"
             ],
+            "visiveis": 4,
             "limite": 8,
             "botao": "",
             "link": "",
@@ -255,6 +257,7 @@
               "cinto-de-seguranca-duplo-de-couro-para-pets",
               "cinto-de-seguranca-de-couro-para-pet"
             ],
+            "visiveis": 4,
             "limite": 8,
             "botao": "",
             "link": "",
@@ -280,6 +283,7 @@
               "peitoral-de-couro-lili",
               "coleira-de-couro-lili"
             ],
+            "visiveis": 4,
             "limite": 8,
             "botao": "",
             "link": "",
@@ -305,6 +309,7 @@
               "kit-tereza",
               "bolsa-de-couro-para-transporte-pet-ollie"
             ],
+            "visiveis": 4,
             "limite": 8,
             "botao": "",
             "link": "",
@@ -321,17 +326,18 @@
         "f3"
       ],
       "settings": {
+        "pagamento_cartao": "resumido",
         "olho": "Guia por valor",
         "titulo": "Escolha o presente",
         "titulo_destaque": "pelo valor",
         "texto": "",
-        "colecao": "",
-        "pagamento_cartao": "resumido"
+        "colecao": ""
       }
     },
     "dz_aumigo": {
       "type": "dz-aumigo",
       "settings": {
+        "pagamento_cartao": "resumido",
         "olho": "Presente aumigo",
         "titulo": "Vai passar o Natal",
         "titulo_destaque": "na casa de quem?",
@@ -349,8 +355,7 @@
         "vale_botao": "Comprar vale-presente",
         "vale_link": "https://www.ameacessoriospet.com.br/products/vale-presente-ame?utm_source=copyToPasteBoard&utm_medium=product-links&utm_content=web",
         "colecao": "",
-        "quantidade": 4,
-        "pagamento_cartao": "resumido"
+        "quantidade": 4
       }
     },
     "dz_passos": {
@@ -553,6 +558,7 @@
       "type": "bn-vitrine",
       "disabled": true,
       "settings": {
+        "pagamento_cartao": "",
         "colecao": "black-november",
         "titulo": "Black November",
         "texto": "<p>Itens selecionados com desconto da Black November🔥</p>",
@@ -663,6 +669,7 @@
       "disabled": true,
       "name": "BN · Vitrine de produtos",
       "settings": {
+        "pagamento_cartao": "",
         "colecao": "coleiras-black",
         "titulo": "Black November",
         "texto": "<p>Coleiras com <strong>20%OFF</strong></p>",
