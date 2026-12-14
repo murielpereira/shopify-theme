@@ -164,7 +164,8 @@ mais vendidos…) e chama endpoints dele (`/api/tm/widget`, `/api/public/kit/<ha
 ## 11. Antes de pedir o push
 
 1. `git pull --rebase` (a loja pode ter commitado).
-2. Todo JSON válido: `node -e "JSON.parse(require('fs').readFileSync('arquivo.json','utf8'))"` (modelos têm um comentário
+2. **`node scripts/validar-tema.js`** (o CI roda o mesmo e marca o commit como reprovado; ele avisa, mas não impede a Shopify de sincronizar — por isso rode antes): JSON válido, nome de seção/preset ≤ 25 caracteres,
+   ids e `range` do schema, tipos de seção dos modelos. Se preferir conferir à mão: todo JSON válido: `node -e "JSON.parse(require('fs').readFileSync('arquivo.json','utf8'))"` (modelos têm um comentário
    `/* … */` no topo — remova antes de parsear). Schemas de seção: confira também o **limite de 25 caracteres**.
 3. Liquid sem erro de sintaxe; `shopify theme check` (o CI roda o mesmo).
 4. Cores mexidas? Scripts de contraste (seção 6).

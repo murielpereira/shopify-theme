@@ -1,5 +1,7 @@
 name: CI
-on: [push]
+on:
+  push:
+  pull_request:
 jobs:
   theme-check:
     name: Theme Check
@@ -10,3 +12,13 @@ jobs:
         uses: shopify/theme-check-action@v2
         with:
           token: ${{ github.token }}
+  validar-tema:
+    name: Validar tema (nomes de seção, JSON e schemas)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validar
+        run: node scripts/validar-tema.js
