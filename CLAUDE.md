@@ -1,5 +1,9 @@
 # CLAUDE.md
 
+> **Leia primeiro: [docs/PADROES-DO-TEMA.md](docs/PADROES-DO-TEMA.md)** — regras de organização, nomes (seção ≤ 25 caracteres), cores/tokens, cartão de produto único,
+> contraste/PageSpeed e checklist antes do push. Vale para qualquer pessoa ou IA que edite este tema. O restante deste arquivo
+> descreve a arquitetura (em inglês).
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## Project
