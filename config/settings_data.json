@@ -45,6 +45,7 @@
     "color_gold": "#b78a62",
     "color_gold_light": "#d8b995",
     "atl_terracota": "#B78A62",
+    "tema_natal_todo_o_site": false,
     "header_sticky": true,
     "checkout_yampi_ativo": false,
     "pix_discount": 5,

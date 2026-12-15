@@ -131,6 +131,15 @@
     "dz_vantagens": {
       "type": "home-ad-bar",
       "blocks": {
+        "item_fRxFLX": {
+          "type": "item",
+          "settings": {
+            "icon": "warranty",
+            "label": "Garantia",
+            "sublabel": "de 6 meses",
+            "link": ""
+          }
+        },
         "v1": {
           "type": "item",
           "settings": {
@@ -169,6 +178,7 @@
         }
       },
       "block_order": [
+        "item_fRxFLX",
         "v1",
         "v2",
         "v3",
@@ -182,8 +192,68 @@
         "cor_divisor": "#a89b83"
       }
     },
+    "1797334717d31e67dc": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_72a9f04_GhAjpP": {
+          "type": "ai_gen_block_72a9f04",
+          "settings": {
+            "heading": "Mais vendidos",
+            "collection": "mais-vendidos",
+            "product_limit": 4,
+            "columns_desktop": "4",
+            "columns_mobile": "2",
+            "alignment": "left",
+            "heading_size": 28,
+            "desktop_width_percent": 100
+          },
+          "blocks": {}
+        },
+        "ai_gen_block_cbd3f16_bxCCkh": {
+          "type": "ai_gen_block_cbd3f16",
+          "name": "Banners duplos",
+          "settings": {
+            "desktop_width_percent": 100,
+            "gap": 20,
+            "border_radius": 8,
+            "desktop_aspect_ratio": "16 / 9",
+            "mobile_aspect_ratio": "9 / 16",
+            "show_overlay": true,
+            "overlay_color": "#000000",
+            "overlay_opacity": 0.3,
+            "text_alignment": "center",
+            "title_font": "assistant_n4",
+            "title_size": 32,
+            "title_color": "#ffffff",
+            "button_font": "assistant_n4",
+            "button_font_size": 16,
+            "button_bg_color": "",
+            "button_hover_bg_color": "",
+            "button_text_color": "",
+            "button_border_radius": 4,
+            "banner_1_image_desktop": "shopify://shop_images/IMG_9711.jpg",
+            "banner_1_image_mobile": "shopify://shop_images/IMG_9711.jpg",
+            "banner_1_title": "Cachorros",
+            "banner_1_button_text": "",
+            "banner_1_button_link": "shopify://collections/cachorros",
+            "banner_2_image_desktop": "shopify://shop_images/cachorrousandolacoflyborboletadecouronopeitorallucky.jpg",
+            "banner_2_image_mobile": "shopify://shop_images/IMG_9711.jpg",
+            "banner_2_title": "Gatos",
+            "banner_2_button_text": "",
+            "banner_2_button_link": "shopify://collections/gatos"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_72a9f04_GhAjpP",
+        "ai_gen_block_cbd3f16_bxCCkh"
+      ],
+      "settings": {}
+    },
     "dz_mais_vendidos": {
       "type": "dz-vitrine",
+      "disabled": true,
       "settings": {
         "pagamento_cartao": "resumido",
         "olho": "Mais vendidos",
@@ -824,6 +894,7 @@
     "dz_topo",
     "dz_looks",
     "dz_vantagens",
+    "1797334717d31e67dc",
     "dz_mais_vendidos",
     "dz_valor",
     "dz_aumigo",

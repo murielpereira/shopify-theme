@@ -14,7 +14,7 @@
     "countdown-bar": {
       "type": "countdown-bar",
       "custom_css": [
-        ".ame-countdown__message, .ame-countdown__val {color: white;}"
+        ".ame-countdown__message,.ame-countdown__val {color: white;}"
       ],
       "settings": {
         "enabled": true,
