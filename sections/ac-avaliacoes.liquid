@@ -1,0 +1,64 @@
+{{ 'ac-craft.css' | asset_url | stylesheet_tag }}
+<section class="ac ac-secao" id="avaliacoes">
+  <div class="ac-larg ac-aval">
+    <div class="ac-aval__foto">
+      {%- if section.settings.imagem != blank -%}
+        {{ section.settings.imagem | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200', alt: section.settings.titulo }}
+      {%- elsif section.settings.imagem_url != blank -%}
+        <img src="{{ section.settings.imagem_url }}" alt="" loading="lazy" width="1200" height="900">
+      {%- endif -%}
+    </div>
+    <div>
+      {%- if section.settings.olho != blank -%}<p class="ac-olho">{{ section.settings.olho }}</p>{%- endif -%}
+      <h2 class="ac-titulo">{{ section.settings.titulo }}</h2>
+      <div class="ac-aval__nota">
+        <span class="ac-aval__numero">{{ section.settings.nota }}</span>
+        <div><span class="ac-aval__estrelas" aria-hidden="true">★★★★★</span><p>{{ section.settings.resumo }}</p></div>
+      </div>
+      <dl class="ac-aval__lista">
+        {%- for block in section.blocks -%}
+          <div {{ block.shopify_attributes }}><dt>{{ block.settings.titulo }}</dt><dd>{{ block.settings.texto }}</dd></div>
+        {%- endfor -%}
+      </dl>
+      {%- if section.settings.botao != blank and section.settings.link != blank -%}<a class="ac-link ac-aval__link" href="{{ section.settings.link }}">{{ section.settings.botao }} <span aria-hidden="true">→</span></a>{%- endif -%}
+    </div>
+  </div>
+</section>
+<style>
+  .ac-aval { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .ac-aval__foto img { width: 100%; aspect-ratio: 4 / 3.2; object-fit: cover; }
+  .ac-aval__nota { display: flex; align-items: center; gap: 18px; margin: 28px 0 8px; }
+  .ac-aval__numero { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 58px; line-height: 1; color: var(--ac-tinta); }
+  .ac-aval__estrelas { color: var(--ac-couro); letter-spacing: 3px; font-size: 14px; }
+  .ac-aval__nota p { margin: 2px 0 0; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--ac-suave); }
+  .ac-aval__lista { margin: 24px 0 0; }
+  .ac-aval__lista > div { padding: 16px 0; border-top: 1px solid var(--ac-linha); }
+  .ac-aval__lista dt { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; color: var(--ac-tinta); }
+  .ac-aval__lista dd { margin: 2px 0 0; font-size: 14px; color: var(--ac-suave); }
+  .ac-aval__link { margin-top: 26px; }
+  @media (max-width: 749px) { .ac-aval { grid-template-columns: 1fr; gap: 32px; } }
+</style>
+{% schema %}
+{
+  "name": "Ateliê · Avaliações",
+  "tag": "div",
+  "class": "section-ac-avaliacoes",
+  "settings": [
+    { "type": "image_picker", "id": "imagem", "label": "Foto" },
+    { "type": "text", "id": "imagem_url", "label": "Foto por link (se não escolher acima)" },
+    { "type": "text", "id": "olho", "label": "Linha acima do título", "default": "Quem já tem" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Feito para durar. Usado todos os dias." },
+    { "type": "text", "id": "nota", "label": "Nota", "default": "4,9" },
+    { "type": "text", "id": "resumo", "label": "Resumo", "default": "1.331 avaliações · 98% recomendam" },
+    { "type": "text", "id": "botao", "label": "Link de texto (opcional)" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Atributo", "limit": 5, "settings": [
+      { "type": "text", "id": "titulo", "label": "Título", "default": "Aparência" },
+      { "type": "text", "id": "texto", "label": "Texto", "default": "Delicada, leve e fiel ao que aparece na foto." }
+    ] }
+  ],
+  "presets": [ { "name": "Ateliê · Avaliações", "blocks": [ { "type": "item" } ] } ]
+}
+{% endschema %}
