@@ -13,12 +13,17 @@
       "type": "ac-hero",
       "settings": {
         "imagem_url": "https://media.base44.com/images/public/user_696140e3e9bcf437e80c2110/4dbb0aea4c67ecd06e80728a4188171a_cb548923-cb76-4118-a71e-2732cf02fe59_00001.jpg",
+        "foco_link": "70% 50%",
+        "lado": "esquerda",
+        "altura": 86,
+        "veu": 85,
         "olho": "Ateliê Âme · feito à mão no Brasil",
         "titulo": "Couro legítimo, feito à mão para quem faz parte da família.",
         "texto": "Coleiras, peitorais e guias cortados, costurados e gravados um a um. Nada sai de estoque: cada peça começa quando o seu pedido chega.",
         "botao1": "Ver as peças",
-        "botao2": "Falar no ateliê",
-        "link2": "https://wa.me/5548996723567",
+        "link1": "shopify://collections/mais-vendidos",
+        "botao2": "",
+        "link2": "",
         "prova": "4,9 · 1.331 avaliações · 6 meses de garantia"
       }
     },
@@ -88,6 +93,7 @@
           "settings": {
             "produto": "coleira-de-couro-julie",
             "titulo": "Coleira Julie",
+            "selo": "",
             "desc": "Couro legítimo com corrente e pingente opcional."
           }
         },
@@ -96,6 +102,7 @@
           "settings": {
             "produto": "coleira-de-couro-kylie",
             "titulo": "Coleira Kylie",
+            "selo": "",
             "desc": "Flor de metal e strass sobre couro nobre."
           }
         },
@@ -104,6 +111,7 @@
           "settings": {
             "produto": "coleira-de-couro-para-gatos-luna",
             "titulo": "Coleira Luna",
+            "selo": "",
             "desc": "Para gatos, com fecho anti-pânico que abre sob pressão."
           }
         },
@@ -112,6 +120,7 @@
           "settings": {
             "produto": "capa-de-couro-lisa-para-airtag-apple",
             "titulo": "Capa para AirTag",
+            "selo": "",
             "desc": "A AirTag vestida de couro, presa na coleira."
           }
         }
@@ -128,6 +137,7 @@
         "olho": "A coleção",
         "titulo": "Os favoritos da casa",
         "texto": "As peças que mais saem do ateliê — e as escolhas certeiras de quem já presenteia alguém da família.",
+        "colecao": "",
         "botao": "Ver todas as peças na loja",
         "link": "/collections/mais-vendidos",
         "ancora": "pecas"
@@ -239,7 +249,9 @@
         "olho": "Quem já tem",
         "titulo": "Feito para durar. Usado todos os dias.",
         "nota": "4,9",
-        "resumo": "1.331 avaliações · 98% recomendam"
+        "resumo": "1.331 avaliações · 98% recomendam",
+        "botao": "",
+        "link": ""
       }
     },
     "ac_faq": {
@@ -311,6 +323,7 @@
     },
     "dz_topo": {
       "type": "dz-topo",
+      "disabled": true,
       "settings": {
         "imagem": "shopify://shop_images/cb548923-cb76-4118-a71e-2732cf02fe59_00001.jpg",
         "imagem_mobile": "shopify://shop_images/6a9004a9-e7d2-44d7-8233-6470a3e7083f_00001.jpg",
@@ -326,8 +339,7 @@
         "botao2": "",
         "link2": "shopify://collections/gatos",
         "nota": ""
-      },
-      "disabled": true
+      }
     },
     "dz_looks": {
       "type": "dz-looks",
@@ -337,6 +349,7 @@
           "settings": {
             "nome": "Natal Clássico",
             "imagem": "shopify://shop_images/cb548923-cb76-4118-a71e-2732cf02fe59_00001.jpg",
+            "link": "",
             "produto_1": "tricot-snow",
             "x_1": 32,
             "y_1": 58,
@@ -356,6 +369,7 @@
           "settings": {
             "nome": "Passeio Lucky",
             "imagem": "shopify://shop_images/0b70436f-8175-4913-bafa-a420f7d80575_00001.jpg",
+            "link": "",
             "produto_1": "kit-lucky",
             "x_1": 32,
             "y_1": 58,
@@ -375,6 +389,7 @@
           "settings": {
             "nome": "Com o nome dele",
             "imagem": "shopify://shop_images/4c06513c-d880-42c7-a1f6-6902f980fcca_00001.jpg",
+            "link": "",
             "produto_1": "coleira-de-couro-atena",
             "x_1": 32,
             "y_1": 50,
@@ -394,6 +409,7 @@
           "settings": {
             "nome": "Viagem de fim de ano",
             "imagem": "shopify://shop_images/0720bee3-6d0f-4e42-9064-8f50ff16e418_00001.jpg",
+            "link": "",
             "produto_1": "bolsa-de-couro-para-transporte-pet-ollie",
             "x_1": 32,
             "y_1": 58,
@@ -433,7 +449,8 @@
           "settings": {
             "icon": "warranty",
             "label": "Garantia",
-            "sublabel": "de 6 meses"
+            "sublabel": "de 6 meses",
+            "link": ""
           }
         },
         "v1": {
@@ -441,7 +458,8 @@
           "settings": {
             "icon": "leather",
             "label": "Couro legítimo",
-            "sublabel": "Peças feitas à mão"
+            "sublabel": "Peças feitas à mão",
+            "link": ""
           }
         },
         "v2": {
@@ -449,7 +467,8 @@
           "settings": {
             "icon": "handmade",
             "label": "Feito à mão",
-            "sublabel": "Produzido no Brasil"
+            "sublabel": "Produzido no Brasil",
+            "link": ""
           }
         },
         "v3": {
@@ -457,7 +476,8 @@
           "settings": {
             "icon": "warranty",
             "label": "6 meses de garantia",
-            "sublabel": "Em todos os itens"
+            "sublabel": "Em todos os itens",
+            "link": ""
           }
         },
         "v4": {
@@ -465,7 +485,8 @@
           "settings": {
             "icon": "cashback",
             "label": "10% de cashback",
-            "sublabel": "Em saldo na loja"
+            "sublabel": "Em saldo na loja",
+            "link": ""
           }
         }
       },
@@ -476,14 +497,14 @@
         "v3",
         "v4"
       ],
+      "disabled": true,
       "settings": {
         "cor_fundo": "#2b261f",
         "cor_texto": "#faf8f2",
         "cor_subtexto": "#efeadf",
         "cor_icone": "#a89b83",
         "cor_divisor": "#a89b83"
-      },
-      "disabled": true
+      }
     },
     "1797334717d31e67dc": {
       "type": "_blocks",
@@ -664,8 +685,8 @@
         "ai_gen_block_c7fcd1c_mT3aCa",
         "ai_gen_block_0a852b5_AjN4YQ"
       ],
-      "settings": {},
-      "disabled": true
+      "disabled": true,
+      "settings": {}
     },
     "dz_mais_vendidos": {
       "type": "dz-vitrine",
@@ -712,6 +733,8 @@
             ],
             "visiveis": 4,
             "limite": 8,
+            "botao": "",
+            "link": "",
             "minimo": 0,
             "maximo": 100,
             "colecao": ""
@@ -745,6 +768,8 @@
             ],
             "visiveis": 4,
             "limite": 8,
+            "botao": "",
+            "link": "",
             "minimo": 0,
             "maximo": 100,
             "colecao": ""
@@ -769,6 +794,8 @@
             ],
             "visiveis": 4,
             "limite": 8,
+            "botao": "",
+            "link": "",
             "minimo": 100,
             "maximo": 200,
             "colecao": ""
@@ -793,6 +820,8 @@
             ],
             "visiveis": 4,
             "limite": 8,
+            "botao": "",
+            "link": "",
             "minimo": 300,
             "maximo": 0,
             "colecao": ""
