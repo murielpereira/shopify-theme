@@ -1,0 +1,37 @@
+{{ 'ac-craft.css' | asset_url | stylesheet_tag }}
+<section class="ac ac-secao ac-cta">
+  <div class="ac-larg ac-cta__conteudo">
+    {%- if section.settings.olho != blank -%}<p class="ac-olho ac-cta__olho">{{ section.settings.olho }}</p>{%- endif -%}
+    <h2 class="ac-titulo">{{ section.settings.titulo }}{% if section.settings.titulo_destaque != blank %}<br><em>{{ section.settings.titulo_destaque }}</em>{% endif %}</h2>
+    {%- if section.settings.texto != blank -%}<p class="ac-texto">{{ section.settings.texto }}</p>{%- endif -%}
+    <div class="ac-cta__botoes">
+      {%- if section.settings.botao1 != blank and section.settings.link1 != blank -%}<a class="ac-btn ac-btn--couro" href="{{ section.settings.link1 }}">{{ section.settings.botao1 }}</a>{%- endif -%}
+      {%- if section.settings.botao2 != blank and section.settings.link2 != blank -%}<a class="ac-link" href="{{ section.settings.link2 }}" target="_blank" rel="noopener">{{ section.settings.botao2 }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+<style>
+  .ac-cta { text-align: center; border-top: 1px solid var(--ac-linha); }
+  .ac-cta__olho { justify-content: center; }
+  .ac-cta .ac-texto { margin-left: auto; margin-right: auto; }
+  .ac-cta__botoes { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 28px; margin-top: 34px; }
+  @media (max-width: 749px) { .ac-cta__botoes { flex-direction: column; } }
+</style>
+{% schema %}
+{
+  "name": "Ateliê · Chamada final",
+  "tag": "div",
+  "class": "section-ac-cta",
+  "settings": [
+    { "type": "text", "id": "olho", "label": "Linha acima do título", "default": "Pronta para criar a sua?" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Leva dois minutos." },
+    { "type": "text", "id": "titulo_destaque", "label": "Título — 2ª linha em itálico", "default": "A gente cuida do resto." },
+    { "type": "textarea", "id": "texto", "label": "Texto", "default": "Escolha o couro, o metal e o que vai gravado. Sua peça começa a ser feita assim que o pedido chega no ateliê." },
+    { "type": "text", "id": "botao1", "label": "Botão", "default": "Criar a coleira do meu pet" },
+    { "type": "url", "id": "link1", "label": "Link do botão" },
+    { "type": "text", "id": "botao2", "label": "Link de texto", "default": "Prefiro falar no WhatsApp" },
+    { "type": "url", "id": "link2", "label": "Link" }
+  ],
+  "presets": [ { "name": "Ateliê · Chamada final" } ]
+}
+{% endschema %}
