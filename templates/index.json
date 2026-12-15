@@ -9,6 +9,306 @@
  */
 {
   "sections": {
+    "ac_hero": {
+      "type": "ac-hero",
+      "settings": {
+        "imagem_url": "https://media.base44.com/images/public/user_696140e3e9bcf437e80c2110/4dbb0aea4c67ecd06e80728a4188171a_cb548923-cb76-4118-a71e-2732cf02fe59_00001.jpg",
+        "olho": "Ateliê Âme · feito à mão no Brasil",
+        "titulo": "Couro legítimo, feito à mão para quem faz parte da família.",
+        "texto": "Coleiras, peitorais e guias cortados, costurados e gravados um a um. Nada sai de estoque: cada peça começa quando o seu pedido chega.",
+        "botao1": "Ver as peças",
+        "botao2": "Falar no ateliê",
+        "link2": "https://wa.me/5548996723567",
+        "prova": "4,9 · 1.331 avaliações · 6 meses de garantia"
+      }
+    },
+    "ac_faixa": {
+      "type": "ac-faixa",
+      "blocks": {
+        "vant_1": {
+          "type": "item",
+          "settings": {
+            "titulo": "Couro bovino legítimo",
+            "texto": "Certificado, macio e durável"
+          }
+        },
+        "vant_2": {
+          "type": "item",
+          "settings": {
+            "titulo": "Feito à mão",
+            "texto": "Cada peça nasce do seu pedido"
+          }
+        },
+        "vant_3": {
+          "type": "item",
+          "settings": {
+            "titulo": "6 meses de garantia",
+            "texto": "Em todos os itens"
+          }
+        },
+        "vant_4": {
+          "type": "item",
+          "settings": {
+            "titulo": "10% de cashback",
+            "texto": "Em saldo na loja"
+          }
+        }
+      },
+      "block_order": [
+        "vant_1",
+        "vant_2",
+        "vant_3",
+        "vant_4"
+      ],
+      "settings": {}
+    },
+    "ac_vitrine": {
+      "type": "ac-vitrine",
+      "blocks": {
+        "prod_1": {
+          "type": "produto",
+          "settings": {
+            "produto": "coleira-de-couro-atena",
+            "titulo": "Coleira Atena",
+            "selo": "Mais vendida",
+            "desc": "Couro legítimo com o nome do seu pet gravado no pingente."
+          }
+        },
+        "prod_2": {
+          "type": "produto",
+          "settings": {
+            "produto": "kit-lucky",
+            "titulo": "Kit Lucky",
+            "selo": "Passeio",
+            "desc": "Para passeios longos, distribuindo a força sem apertar."
+          }
+        },
+        "prod_3": {
+          "type": "produto",
+          "settings": {
+            "produto": "coleira-de-couro-julie",
+            "titulo": "Coleira Julie",
+            "desc": "Couro legítimo com corrente e pingente opcional."
+          }
+        },
+        "prod_4": {
+          "type": "produto",
+          "settings": {
+            "produto": "coleira-de-couro-kylie",
+            "titulo": "Coleira Kylie",
+            "desc": "Flor de metal e strass sobre couro nobre."
+          }
+        },
+        "prod_5": {
+          "type": "produto",
+          "settings": {
+            "produto": "coleira-de-couro-para-gatos-luna",
+            "titulo": "Coleira Luna",
+            "desc": "Para gatos, com fecho anti-pânico que abre sob pressão."
+          }
+        },
+        "prod_6": {
+          "type": "produto",
+          "settings": {
+            "produto": "capa-de-couro-lisa-para-airtag-apple",
+            "titulo": "Capa para AirTag",
+            "desc": "A AirTag vestida de couro, presa na coleira."
+          }
+        }
+      },
+      "block_order": [
+        "prod_1",
+        "prod_2",
+        "prod_3",
+        "prod_4",
+        "prod_5",
+        "prod_6"
+      ],
+      "settings": {
+        "olho": "A coleção",
+        "titulo": "Os favoritos da casa",
+        "texto": "As peças que mais saem do ateliê — e as escolhas certeiras de quem já presenteia alguém da família.",
+        "botao": "Ver todas as peças na loja",
+        "link": "/collections/mais-vendidos",
+        "ancora": "pecas"
+      }
+    },
+    "ac_atelie": {
+      "type": "ac-atelie",
+      "blocks": {
+        "passo_1": {
+          "type": "passo",
+          "settings": {
+            "titulo": "Cortar",
+            "texto": "O couro é cortado no tamanho exato que você escolheu para o seu pet."
+          }
+        },
+        "passo_2": {
+          "type": "passo",
+          "settings": {
+            "titulo": "Dublar",
+            "texto": "As camadas de couro são unidas para dar firmeza sem perder a maciez."
+          }
+        },
+        "passo_3": {
+          "type": "passo",
+          "settings": {
+            "titulo": "Costurar",
+            "texto": "Costura reforçada, ponto a ponto, nos pontos que fazem mais força."
+          }
+        },
+        "passo_4": {
+          "type": "passo",
+          "settings": {
+            "titulo": "Personalizar",
+            "texto": "Gravamos o pingente e montamos fivela, argola e detalhes no metal escolhido."
+          }
+        },
+        "passo_5": {
+          "type": "passo",
+          "settings": {
+            "titulo": "Finalizar",
+            "texto": "Bordas tingidas e polidas, conferência final e embalagem para presente."
+          }
+        }
+      },
+      "block_order": [
+        "passo_1",
+        "passo_2",
+        "passo_3",
+        "passo_4",
+        "passo_5"
+      ],
+      "settings": {
+        "imagem_url": "https://media.base44.com/images/public/6b21341e7c1e563d08d59993/2ab2089369332b946c57eb7f6a54517b_generated_807cfd07.png",
+        "legenda": "Ateliê Âme · Santa Catarina",
+        "olho": "Feito à mão",
+        "titulo": "Ela não existia antes do seu pedido",
+        "texto": "As peças da Âme não são feitas em série. Cada pedido aprovado dá início a uma peça nova, feita do começo ao fim pela nossa equipe de artesãos.",
+        "nota": "Produção artesanal de 3 a 5 dias úteis antes do envio · cada peça que sai daqui é única"
+      }
+    },
+    "ac_personalizar": {
+      "type": "ac-personalizar",
+      "settings": {
+        "imagem_url": "https://www.ameacessoriospet.com.br/cdn/shop/files/allure-off-ouro.jpg",
+        "legenda": "Coleira Atena · Allure com Off White e metal ouro",
+        "olho": "Personalização",
+        "titulo": "Feita para um só pet.",
+        "titulo_destaque": "O seu.",
+        "texto": "Você escolhe o couro, o metal e o que vai gravado. A gente corta, costura e confere cada detalhe antes de colocar na caixa.",
+        "itens": "15 cores de couro bovino legítimo e 4 acabamentos de metal\nPingente gravado frente e verso: nome do pet, nome do tutor e telefone\nTamanho conferido pela nossa equipe antes de cortar o couro\nFivela e argola no mesmo acabamento, costuradas à mão",
+        "botao1": "Criar a coleira do meu pet",
+        "link1": "/products/coleira-de-couro-atena",
+        "botao2": "Ver todos os modelos",
+        "link2": "/collections/mais-vendidos"
+      }
+    },
+    "ac_avaliacoes": {
+      "type": "ac-avaliacoes",
+      "blocks": {
+        "attr_1": {
+          "type": "item",
+          "settings": {
+            "titulo": "Aparência",
+            "texto": "Delicada, leve e fiel ao que aparece na foto."
+          }
+        },
+        "attr_2": {
+          "type": "item",
+          "settings": {
+            "titulo": "Qualidade",
+            "texto": "Couro firme, acabamento bem-feito e costura caprichada."
+          }
+        },
+        "attr_3": {
+          "type": "item",
+          "settings": {
+            "titulo": "Conforto",
+            "texto": "Macia no pescoço, não machuca nem deixa marcas."
+          }
+        }
+      },
+      "block_order": [
+        "attr_1",
+        "attr_2",
+        "attr_3"
+      ],
+      "settings": {
+        "imagem_url": "https://media.base44.com/images/public/6b21341e7c1e563d08d59993/893e45284983dcd7e722dae24160baca_generated_a6eea58c.png",
+        "olho": "Quem já tem",
+        "titulo": "Feito para durar. Usado todos os dias.",
+        "nota": "4,9",
+        "resumo": "1.331 avaliações · 98% recomendam"
+      }
+    },
+    "ac_faq": {
+      "type": "ac-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "Como sei o tamanho certo?",
+            "resposta": "<p>Pegue uma fita métrica e meça o pescoço do seu pet bem justinho, como se fosse a coleira. No pedido também perguntamos raça, peso e idade: a nossa equipe confere o tamanho antes de produzir.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "E se não servir?",
+            "resposta": "<p>A gente troca. Em peças personalizadas ou feitas sob medida, o frete da troca fica por conta do cliente. Por isso conferimos tudo com você antes de cortar o couro.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "É couro legítimo mesmo?",
+            "resposta": "<p>Sim. Trabalhamos exclusivamente com couro bovino legítimo, com certificação de qualidade. É o que faz a peça ficar mais bonita com o tempo, ganhando pátina a cada passeio.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "O que vai gravado no pingente?",
+            "resposta": "<p>Na frente, o nome do pet. Atrás, o nome do tutor e um ou dois telefones de contato, gravados com alta precisão para continuarem legíveis por anos.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "Quanto tempo leva para chegar?",
+            "resposta": "<p>A produção artesanal leva de 3 a 5 dias úteis antes do envio, já contabilizados no prazo de entrega. Depois é só o tempo do transporte até a sua região.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5"
+      ],
+      "settings": {
+        "olho": "Antes de escolher",
+        "titulo": "Dúvidas de quem está escolhendo",
+        "texto": "Ficou alguma coisa de fora? Fale com a gente no WhatsApp — respondemos na hora.",
+        "botao": "Falar no WhatsApp",
+        "link": "https://wa.me/5548996723567"
+      }
+    },
+    "ac_cta": {
+      "type": "ac-cta",
+      "settings": {
+        "olho": "Pronta para criar a sua?",
+        "titulo": "Leva dois minutos.",
+        "titulo_destaque": "A gente cuida do resto.",
+        "texto": "Escolha o couro, o metal e o que vai gravado. Sua peça começa a ser feita assim que o pedido chega no ateliê.",
+        "botao1": "Criar a coleira do meu pet",
+        "link1": "/products/coleira-de-couro-atena",
+        "botao2": "Prefiro falar no WhatsApp",
+        "link2": "https://wa.me/5548996723567"
+      }
+    },
     "dz_topo": {
       "type": "dz-topo",
       "settings": {
@@ -26,7 +326,8 @@
         "botao2": "",
         "link2": "shopify://collections/gatos",
         "nota": ""
-      }
+      },
+      "disabled": true
     },
     "dz_looks": {
       "type": "dz-looks",
@@ -36,7 +337,6 @@
           "settings": {
             "nome": "Natal Clássico",
             "imagem": "shopify://shop_images/cb548923-cb76-4118-a71e-2732cf02fe59_00001.jpg",
-            "link": "",
             "produto_1": "tricot-snow",
             "x_1": 32,
             "y_1": 58,
@@ -56,7 +356,6 @@
           "settings": {
             "nome": "Passeio Lucky",
             "imagem": "shopify://shop_images/0b70436f-8175-4913-bafa-a420f7d80575_00001.jpg",
-            "link": "",
             "produto_1": "kit-lucky",
             "x_1": 32,
             "y_1": 58,
@@ -76,7 +375,6 @@
           "settings": {
             "nome": "Com o nome dele",
             "imagem": "shopify://shop_images/4c06513c-d880-42c7-a1f6-6902f980fcca_00001.jpg",
-            "link": "",
             "produto_1": "coleira-de-couro-atena",
             "x_1": 32,
             "y_1": 50,
@@ -96,7 +394,6 @@
           "settings": {
             "nome": "Viagem de fim de ano",
             "imagem": "shopify://shop_images/0720bee3-6d0f-4e42-9064-8f50ff16e418_00001.jpg",
-            "link": "",
             "produto_1": "bolsa-de-couro-para-transporte-pet-ollie",
             "x_1": 32,
             "y_1": 58,
@@ -136,8 +433,7 @@
           "settings": {
             "icon": "warranty",
             "label": "Garantia",
-            "sublabel": "de 6 meses",
-            "link": ""
+            "sublabel": "de 6 meses"
           }
         },
         "v1": {
@@ -145,8 +441,7 @@
           "settings": {
             "icon": "leather",
             "label": "Couro legítimo",
-            "sublabel": "Peças feitas à mão",
-            "link": ""
+            "sublabel": "Peças feitas à mão"
           }
         },
         "v2": {
@@ -154,8 +449,7 @@
           "settings": {
             "icon": "handmade",
             "label": "Feito à mão",
-            "sublabel": "Produzido no Brasil",
-            "link": ""
+            "sublabel": "Produzido no Brasil"
           }
         },
         "v3": {
@@ -163,8 +457,7 @@
           "settings": {
             "icon": "warranty",
             "label": "6 meses de garantia",
-            "sublabel": "Em todos os itens",
-            "link": ""
+            "sublabel": "Em todos os itens"
           }
         },
         "v4": {
@@ -172,8 +465,7 @@
           "settings": {
             "icon": "cashback",
             "label": "10% de cashback",
-            "sublabel": "Em saldo na loja",
-            "link": ""
+            "sublabel": "Em saldo na loja"
           }
         }
       },
@@ -190,7 +482,8 @@
         "cor_subtexto": "#efeadf",
         "cor_icone": "#a89b83",
         "cor_divisor": "#a89b83"
-      }
+      },
+      "disabled": true
     },
     "1797334717d31e67dc": {
       "type": "_blocks",
@@ -371,7 +664,8 @@
         "ai_gen_block_c7fcd1c_mT3aCa",
         "ai_gen_block_0a852b5_AjN4YQ"
       ],
-      "settings": {}
+      "settings": {},
+      "disabled": true
     },
     "dz_mais_vendidos": {
       "type": "dz-vitrine",
@@ -418,8 +712,6 @@
             ],
             "visiveis": 4,
             "limite": 8,
-            "botao": "",
-            "link": "",
             "minimo": 0,
             "maximo": 100,
             "colecao": ""
@@ -453,8 +745,6 @@
             ],
             "visiveis": 4,
             "limite": 8,
-            "botao": "",
-            "link": "",
             "minimo": 0,
             "maximo": 100,
             "colecao": ""
@@ -479,8 +769,6 @@
             ],
             "visiveis": 4,
             "limite": 8,
-            "botao": "",
-            "link": "",
             "minimo": 100,
             "maximo": 200,
             "colecao": ""
@@ -505,8 +793,6 @@
             ],
             "visiveis": 4,
             "limite": 8,
-            "botao": "",
-            "link": "",
             "minimo": 300,
             "maximo": 0,
             "colecao": ""
@@ -656,363 +942,17 @@
         "titulo_destaque": "presentear",
         "texto": "O que mais perguntam sobre as peças, o prazo e o envio para todo o Brasil."
       }
-    },
-    "bn_hero": {
-      "type": "bn-hero",
-      "blocks": {
-        "atalho_1": {
-          "type": "atalho",
-          "settings": {
-            "titulo": "Black November",
-            "detalhe": "Até 50%Off",
-            "link": "shopify://collections/black-november"
-          }
-        },
-        "atalho_2": {
-          "type": "atalho",
-          "settings": {
-            "titulo": "Coleiras",
-            "detalhe": "20% OFF",
-            "link": "shopify://collections/coleiras-black"
-          }
-        },
-        "atalho_3": {
-          "type": "atalho",
-          "settings": {
-            "titulo": "Kits",
-            "detalhe": "15% OFF",
-            "link": "shopify://collections/kits"
-          }
-        },
-        "atalho_4": {
-          "type": "atalho",
-          "settings": {
-            "titulo": "Mais vendidos",
-            "detalhe": "Favoritos da Black",
-            "link": "shopify://collections/mais-vendidos-black"
-          }
-        }
-      },
-      "block_order": [
-        "atalho_1",
-        "atalho_2",
-        "atalho_3",
-        "atalho_4"
-      ],
-      "disabled": true,
-      "settings": {
-        "imagem": "shopify://shop_images/a0c8904e-c0f1-4942-aa9b-06123c0d3358_00001.jpg",
-        "imagem_mobile": "shopify://shop_images/7ea1c15f-7e56-405d-817f-7ac7b7fc6947_00001.jpg",
-        "foco": "center",
-        "altura": 60,
-        "mostrar_conteudo": true,
-        "link_banner": "",
-        "selo": "",
-        "titulo_1": "Black",
-        "titulo_2": "November",
-        "texto": "<p><strong>Até 50% OFF </strong>em itens selecionados e <strong>Colar de Natal de brinde</strong> nas compras acima de R$ 390.</p>",
-        "rotulo_atalhos": ""
-      }
-    },
-    "bn_cores": {
-      "type": "bn-cores",
-      "disabled": true,
-      "settings": {
-        "cor_fundo": "#080808",
-        "cor_superficie": "#141414",
-        "cor_destaque": "#c8ff3d",
-        "cor_texto_destaque": "#0a0a0a",
-        "cor_texto": "#ffffff",
-        "cor_natal": "#8e1014",
-        "cor_natal_2": "#0e5b3a"
-      }
-    },
-    "bn_faixa": {
-      "type": "bn-faixa",
-      "blocks": {
-        "item_3": {
-          "type": "item",
-          "settings": {
-            "texto": "Colar de Natal de brinde acima de R$ 390"
-          }
-        },
-        "item_5": {
-          "type": "item",
-          "settings": {
-            "texto": "Feito à mão em couro legítimo"
-          }
-        }
-      },
-      "block_order": [
-        "item_3",
-        "item_5"
-      ],
-      "disabled": true,
-      "settings": {
-        "velocidade": 40
-      }
-    },
-    "bn_vitrine": {
-      "type": "bn-vitrine",
-      "disabled": true,
-      "settings": {
-        "pagamento_cartao": "",
-        "colecao": "black-november",
-        "titulo": "Black November",
-        "texto": "<p>Itens selecionados com desconto da Black November🔥</p>",
-        "limite": 4,
-        "colunas": 4,
-        "botao_card": "Comprar",
-        "cashback_pct": 10,
-        "mostrar_total": false,
-        "mostrar_ver_mais": true
-      }
-    },
-    "bn_categorias": {
-      "type": "bn-categorias",
-      "blocks": {
-        "cat_1": {
-          "type": "categoria",
-          "settings": {
-            "titulo": "Black November",
-            "selo": "Até 50%off",
-            "link": "shopify://collections/black-november",
-            "destaque": true
-          }
-        },
-        "cat_2": {
-          "type": "categoria",
-          "settings": {
-            "titulo": "Coleiras",
-            "selo": "20% OFF",
-            "link": "shopify://collections/coleiras-black",
-            "destaque": false
-          }
-        },
-        "cat_3": {
-          "type": "categoria",
-          "settings": {
-            "titulo": "Kits",
-            "selo": "15% OFF",
-            "link": "shopify://collections/kits",
-            "destaque": false
-          }
-        },
-        "cat_4": {
-          "type": "categoria",
-          "settings": {
-            "titulo": "Mais vendidos",
-            "selo": "Favoritos da Black",
-            "link": "shopify://collections/mais-vendidos",
-            "destaque": false
-          }
-        }
-      },
-      "block_order": [
-        "cat_1",
-        "cat_2",
-        "cat_3",
-        "cat_4"
-      ],
-      "disabled": true,
-      "settings": {
-        "sobretitulo": "Ofertas por categoria",
-        "titulo": "",
-        "botao": "",
-        "botao_link": ""
-      }
-    },
-    "bn_brinde": {
-      "type": "bn-brinde",
-      "blocks": {
-        "passo_1": {
-          "type": "passo",
-          "settings": {
-            "titulo": "Escolha seus modelos",
-            "texto": "Coleiras, peitorais, guias ou kits, todos com o desconto da Black November."
-          }
-        },
-        "passo_2": {
-          "type": "passo",
-          "settings": {
-            "titulo": "Some R$ 390 em compras",
-            "texto": "Vale o valor total dos produtos do seu pedido na loja."
-          }
-        },
-        "passo_3": {
-          "type": "passo",
-          "settings": {
-            "titulo": "Leve o Colar de Natal",
-            "texto": "O brinde é adicionado ao seu pedido sem custo, até 30 de novembro."
-          }
-        }
-      },
-      "block_order": [
-        "passo_1",
-        "passo_2",
-        "passo_3"
-      ],
-      "disabled": true,
-      "settings": {
-        "imagem": "shopify://shop_images/7415f698-b164-4e23-b54e-e71ba0767519_00001.jpg",
-        "sobretitulo": "Brinde exclusivo",
-        "titulo": "O Colar de Natal é por nossa conta",
-        "texto": "<p>Um mimo natalino para o seu pet: compras acima de R$ 390 durante a Black November levam o Colar de Natal junto ao pedido.</p>",
-        "botao": "Comprar e garantir o brinde",
-        "botao_link": "shopify://collections/black-november"
-      }
-    },
-    "bn_vitrine_ymf3gk": {
-      "type": "bn-vitrine",
-      "disabled": true,
-      "name": "BN · Vitrine de produtos",
-      "settings": {
-        "pagamento_cartao": "",
-        "colecao": "coleiras-black",
-        "titulo": "Black November",
-        "texto": "<p>Coleiras com <strong>20%OFF</strong></p>",
-        "limite": 4,
-        "colunas": 4,
-        "botao_card": "Comprar",
-        "cashback_pct": 10,
-        "mostrar_total": true,
-        "mostrar_ver_mais": true
-      }
-    },
-    "bn_natal": {
-      "type": "bn-natal",
-      "blocks": {
-        "card_4eJCyU": {
-          "type": "card",
-          "settings": {
-            "imagem": "shopify://shop_images/noel2.webp",
-            "tag": "Tricô Natalino",
-            "texto": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "card_4eJCyU"
-      ],
-      "disabled": true,
-      "settings": {
-        "selo": "Lançamentos de Natal",
-        "titulo": "A coleção de Natal da Âme está chegando",
-        "texto": "<p>Novidades em couro legítimo com clima natalino, reveladas durante a Black November no dia <strong>11/11</strong></p>",
-        "lancamento": "2026-11-11T00:00:00-03:00",
-        "legenda": "",
-        "botao": "",
-        "botao_link": "",
-        "botao_lancado": "Ver a coleção de Natal",
-        "botao_lancado_link": ""
-      }
-    },
-    "bn_diferenciais": {
-      "type": "bn-diferenciais",
-      "blocks": {
-        "dif_1": {
-          "type": "item",
-          "settings": {
-            "icone": "garantia",
-            "titulo": "Garantia de 6 meses",
-            "texto": "Em todos os acessórios de couro."
-          }
-        },
-        "dif_2": {
-          "type": "item",
-          "settings": {
-            "icone": "couro",
-            "titulo": "Couro legítimo",
-            "texto": "Material nobre que envelhece bonito."
-          }
-        },
-        "dif_3": {
-          "type": "item",
-          "settings": {
-            "icone": "mao",
-            "titulo": "Feito à mão",
-            "texto": "Cada peça é produzida com carinho, no Brasil."
-          }
-        },
-        "dif_4": {
-          "type": "item",
-          "settings": {
-            "icone": "frete",
-            "titulo": "Todo o Brasil",
-            "texto": "Frete grátis acima de R$ 190 no Sul e Sudeste e R$ 390 nas demais regiões."
-          }
-        },
-        "dif_5": {
-          "type": "item",
-          "settings": {
-            "icone": "parcelas",
-            "titulo": "Até 6x sem juros",
-            "texto": "Parcele a sua compra no cartão."
-          }
-        },
-        "dif_6": {
-          "type": "item",
-          "settings": {
-            "icone": "cashback",
-            "titulo": "Cashback de 10%",
-            "texto": "Volta em saldo para usar na loja."
-          }
-        }
-      },
-      "block_order": [
-        "dif_1",
-        "dif_2",
-        "dif_3",
-        "dif_4",
-        "dif_5",
-        "dif_6"
-      ],
-      "disabled": true,
-      "settings": {
-        "sobretitulo": "Por que comprar na Âme",
-        "titulo": "Acessórios que acompanham a vida do seu pet"
-      }
-    },
-    "bn_faq": {
-      "type": "bn-faq",
-      "blocks": {
-        "faq_1": {
-          "type": "pergunta",
-          "settings": {
-            "pergunta": "Até quando valem as ofertas da Black November?",
-            "resposta": "<p>As ofertas valem até 30 de novembro ou enquanto durarem os estoques.</p>"
-          }
-        },
-        "faq_2": {
-          "type": "pergunta",
-          "settings": {
-            "pergunta": "Como funciona o brinde do Colar de Natal?",
-            "resposta": "<p>Nas compras acima de R$ 390 durante a Black November, o Colar de Natal é adicionado ao seu pedido sem custo.</p>"
-          }
-        },
-        "faq_3": {
-          "type": "pergunta",
-          "settings": {
-            "pergunta": "Qual é o frete e o prazo de entrega?",
-            "resposta": "<p>Frete grátis acima de R$ 190 no Sul e Sudeste e acima de R$ 390 nas demais regiões. O prazo aparece no carrinho, depois que você informa o CEP.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "faq_1",
-        "faq_2",
-        "faq_3"
-      ],
-      "disabled": true,
-      "settings": {
-        "sobretitulo": "Dúvidas frequentes",
-        "titulo": "Tudo que você precisa saber antes de comprar",
-        "abrir_primeira": false
-      }
     }
   },
   "order": [
+    "ac_hero",
+    "ac_faixa",
+    "ac_vitrine",
+    "ac_atelie",
+    "ac_personalizar",
+    "ac_avaliacoes",
+    "ac_faq",
+    "ac_cta",
     "dz_topo",
     "dz_looks",
     "dz_vantagens",
@@ -1021,16 +961,6 @@
     "dz_valor",
     "dz_aumigo",
     "dz_passos",
-    "dz_duvidas",
-    "bn_hero",
-    "bn_cores",
-    "bn_faixa",
-    "bn_vitrine",
-    "bn_categorias",
-    "bn_brinde",
-    "bn_vitrine_ymf3gk",
-    "bn_natal",
-    "bn_diferenciais",
-    "bn_faq"
+    "dz_duvidas"
   ]
 }
