@@ -1,0 +1,1036 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "dz_topo": {
+      "type": "dz-topo",
+      "settings": {
+        "imagem": "shopify://shop_images/cb548923-cb76-4118-a71e-2732cf02fe59_00001.jpg",
+        "imagem_mobile": "shopify://shop_images/6a9004a9-e7d2-44d7-8233-6470a3e7083f_00001.jpg",
+        "escurecer": 0,
+        "altura": 60,
+        "alinhamento": "esquerda",
+        "olho": "Fabricacação artesanal",
+        "titulo": "Feito por mãos",
+        "titulo_destaque": "feito pra durar",
+        "texto": "Couro legítimo, feito à mão para quem faz parte da família",
+        "botao1": "",
+        "link1": "shopify://collections/cachorros",
+        "botao2": "",
+        "link2": "shopify://collections/gatos",
+        "nota": ""
+      }
+    },
+    "dz_looks": {
+      "type": "dz-looks",
+      "blocks": {
+        "look_1": {
+          "type": "look",
+          "settings": {
+            "nome": "Natal Clássico",
+            "imagem": "shopify://shop_images/cb548923-cb76-4118-a71e-2732cf02fe59_00001.jpg",
+            "link": "",
+            "produto_1": "tricot-snow",
+            "x_1": 32,
+            "y_1": 58,
+            "produto_2": "coleira-de-couro-alice",
+            "x_2": 62,
+            "y_2": 47,
+            "produto_3": "",
+            "x_3": 78,
+            "y_3": 72,
+            "produto_4": "",
+            "x_4": 80,
+            "y_4": 40
+          }
+        },
+        "look_2": {
+          "type": "look",
+          "settings": {
+            "nome": "Passeio Lucky",
+            "imagem": "shopify://shop_images/0b70436f-8175-4913-bafa-a420f7d80575_00001.jpg",
+            "link": "",
+            "produto_1": "kit-lucky",
+            "x_1": 32,
+            "y_1": 58,
+            "produto_2": "laco-maxi-de-couro-para-peitoral-lucky-minimalista",
+            "x_2": 47,
+            "y_2": 43,
+            "produto_3": "",
+            "x_3": 78,
+            "y_3": 72,
+            "produto_4": "",
+            "x_4": 80,
+            "y_4": 40
+          }
+        },
+        "look_4": {
+          "type": "look",
+          "settings": {
+            "nome": "Com o nome dele",
+            "imagem": "shopify://shop_images/4c06513c-d880-42c7-a1f6-6902f980fcca_00001.jpg",
+            "link": "",
+            "produto_1": "coleira-de-couro-atena",
+            "x_1": 32,
+            "y_1": 50,
+            "produto_2": "pingente-de-identificacao-para-pet-metal",
+            "x_2": 62,
+            "y_2": 66,
+            "produto_3": "",
+            "x_3": 70,
+            "y_3": 70,
+            "produto_4": "",
+            "x_4": 80,
+            "y_4": 40
+          }
+        },
+        "look_5": {
+          "type": "look",
+          "settings": {
+            "nome": "Viagem de fim de ano",
+            "imagem": "shopify://shop_images/0720bee3-6d0f-4e42-9064-8f50ff16e418_00001.jpg",
+            "link": "",
+            "produto_1": "bolsa-de-couro-para-transporte-pet-ollie",
+            "x_1": 32,
+            "y_1": 58,
+            "produto_2": "coleira-de-couro-stella",
+            "x_2": 62,
+            "y_2": 42,
+            "produto_3": "",
+            "x_3": 78,
+            "y_3": 72,
+            "produto_4": "",
+            "x_4": 80,
+            "y_4": 40
+          }
+        }
+      },
+      "block_order": [
+        "look_1",
+        "look_2",
+        "look_4",
+        "look_5"
+      ],
+      "disabled": true,
+      "settings": {
+        "olho": "Shop the look",
+        "titulo": "Monte o",
+        "titulo_destaque": "look",
+        "texto": "4 looks completos, para o seu pet. Toque nos pontos da foto para ver cada peça.",
+        "nota": "",
+        "botao": "Ver as peças na loja"
+      }
+    },
+    "dz_vantagens": {
+      "type": "home-ad-bar",
+      "blocks": {
+        "item_fRxFLX": {
+          "type": "item",
+          "settings": {
+            "icon": "warranty",
+            "label": "Garantia",
+            "sublabel": "de 6 meses",
+            "link": ""
+          }
+        },
+        "v1": {
+          "type": "item",
+          "settings": {
+            "icon": "leather",
+            "label": "Couro legítimo",
+            "sublabel": "Peças feitas à mão",
+            "link": ""
+          }
+        },
+        "v2": {
+          "type": "item",
+          "settings": {
+            "icon": "handmade",
+            "label": "Feito à mão",
+            "sublabel": "Produzido no Brasil",
+            "link": ""
+          }
+        },
+        "v3": {
+          "type": "item",
+          "settings": {
+            "icon": "warranty",
+            "label": "6 meses de garantia",
+            "sublabel": "Em todos os itens",
+            "link": ""
+          }
+        },
+        "v4": {
+          "type": "item",
+          "settings": {
+            "icon": "cashback",
+            "label": "10% de cashback",
+            "sublabel": "Em saldo na loja",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_fRxFLX",
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "settings": {
+        "cor_fundo": "#2b261f",
+        "cor_texto": "#faf8f2",
+        "cor_subtexto": "#efeadf",
+        "cor_icone": "#a89b83",
+        "cor_divisor": "#a89b83"
+      }
+    },
+    "1797334717d31e67dc": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_72a9f04_GhAjpP": {
+          "type": "ai_gen_block_72a9f04",
+          "settings": {
+            "heading": "Mais vendidos",
+            "collection": "mais-vendidos",
+            "product_limit": 4,
+            "columns_desktop": "4",
+            "columns_mobile": "2",
+            "alignment": "left",
+            "heading_size": 28,
+            "desktop_width_percent": 100
+          },
+          "blocks": {}
+        },
+        "ai_gen_block_c7fcd1c_RTiLUJ": {
+          "type": "ai_gen_block_c7fcd1c",
+          "name": "Grade de categorias",
+          "settings": {
+            "section_title": "Categorias em destaque",
+            "category_1": "cachorros",
+            "category_1_inicio": "",
+            "category_1_fim": "",
+            "category_2": "gatos",
+            "category_2_inicio": "",
+            "category_2_fim": "",
+            "category_3": "",
+            "category_3_inicio": "",
+            "category_3_fim": "",
+            "category_4": "",
+            "category_4_inicio": "",
+            "category_4_fim": "",
+            "category_5": "",
+            "category_5_inicio": "",
+            "category_5_fim": "",
+            "category_6": "",
+            "category_6_inicio": "",
+            "category_6_fim": "",
+            "category_7": "",
+            "category_7_inicio": "",
+            "category_7_fim": "",
+            "category_8": "",
+            "category_8_inicio": "",
+            "category_8_fim": "",
+            "desktop_width_percent": 100,
+            "section_padding": 40,
+            "grid_gap": 16,
+            "title_alignment": "center",
+            "title_size": 28,
+            "title_color": "",
+            "title_spacing": 24,
+            "card_border_radius": 8,
+            "card_padding": 16,
+            "card_bg_color": "",
+            "image_bg_color": "",
+            "category_name_size": 16,
+            "category_name_color": ""
+          },
+          "blocks": {}
+        },
+        "ai_gen_block_24bb258_nyJafd": {
+          "type": "ai_gen_block_24bb258",
+          "name": "Grade de produtos",
+          "settings": {
+            "title": "Nossos produtos",
+            "subtitle": "Descubra nossa seleção especial",
+            "collection": "acessorios",
+            "layout": "carousel",
+            "products_per_row": 4,
+            "products_per_row_mobile": "2",
+            "initial_rows": 2,
+            "grid_gap": 24,
+            "desktop_width_percent": 100,
+            "button_text": "Ver mais produtos",
+            "button_bg_color": "",
+            "button_hover_bg_color": "",
+            "button_text_color": "",
+            "button_border_radius": 4,
+            "title_size": 32,
+            "title_color": "",
+            "subtitle_size": 16,
+            "subtitle_color": ""
+          },
+          "blocks": {}
+        },
+        "ai_gen_block_c7fcd1c_mT3aCa": {
+          "type": "ai_gen_block_c7fcd1c",
+          "name": "Grade de categorias",
+          "settings": {
+            "section_title": "Categorias em destaque",
+            "category_1": "bolsas",
+            "category_1_inicio": "",
+            "category_1_fim": "",
+            "category_2": "pingente-de-identificacao",
+            "category_2_inicio": "",
+            "category_2_fim": "",
+            "category_3": "acessorios",
+            "category_3_inicio": "",
+            "category_3_fim": "",
+            "category_4": "coleiras",
+            "category_4_inicio": "",
+            "category_4_fim": "",
+            "category_5": "",
+            "category_5_inicio": "",
+            "category_5_fim": "",
+            "category_6": "",
+            "category_6_inicio": "",
+            "category_6_fim": "",
+            "category_7": "",
+            "category_7_inicio": "",
+            "category_7_fim": "",
+            "category_8": "",
+            "category_8_inicio": "",
+            "category_8_fim": "",
+            "desktop_width_percent": 100,
+            "section_padding": 40,
+            "grid_gap": 16,
+            "title_alignment": "center",
+            "title_size": 28,
+            "title_color": "",
+            "title_spacing": 24,
+            "card_border_radius": 8,
+            "card_padding": 16,
+            "card_bg_color": "",
+            "image_bg_color": "",
+            "category_name_size": 16,
+            "category_name_color": ""
+          },
+          "blocks": {}
+        },
+        "ai_gen_block_0a852b5_AjN4YQ": {
+          "type": "ai_gen_block_0a852b5",
+          "name": "Layout editorial",
+          "settings": {
+            "feature_image": "shopify://shop_images/6a9004a9-e7d2-44d7-8233-6470a3e7083f_00001.jpg",
+            "feature_category": "",
+            "feature_title": "Um peitoral, várias possibilidades.",
+            "feature_excerpt": "Conheça os acessórios que vão transformar o peitoral do seu pet.",
+            "feature_link": "",
+            "card_1_image": "shopify://shop_images/eb8f6aab-3d0a-4ced-9fa2-0c72d6109897_00001.jpg",
+            "card_1_category": "Laço Maxi",
+            "card_1_title": "Um laço para chamar atenção nos passeios",
+            "card_1_link": "",
+            "card_2_image": "shopify://shop_images/20757f11-7076-44e7-8427-993e040ee258_00001.jpg",
+            "card_2_category": "Laço Fly",
+            "card_2_title": "Transformando o look em uma verdadeira borboleta",
+            "card_2_link": "",
+            "card_3_image": "shopify://shop_images/061496a1-920c-492c-afbd-af5eb782bc7b_00001.jpg",
+            "card_3_category": "Charm Estrela",
+            "card_3_title": "Para seu pet brilhar ainda mais",
+            "card_3_link": "",
+            "desktop_width_percent": 80,
+            "background_color": "",
+            "card_background": "",
+            "feature_text_color": "#ffffff",
+            "category_color": "",
+            "card_text_color": "",
+            "section_padding": 40,
+            "grid_gap": 50,
+            "border_radius": 8,
+            "content_padding": 35,
+            "feature_title_size": 42,
+            "category_size": 12,
+            "excerpt_size": 15,
+            "card_title_size": 15,
+            "card_category_size": 11
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_72a9f04_GhAjpP",
+        "ai_gen_block_c7fcd1c_RTiLUJ",
+        "ai_gen_block_24bb258_nyJafd",
+        "ai_gen_block_c7fcd1c_mT3aCa",
+        "ai_gen_block_0a852b5_AjN4YQ"
+      ],
+      "settings": {}
+    },
+    "dz_mais_vendidos": {
+      "type": "dz-vitrine",
+      "disabled": true,
+      "settings": {
+        "pagamento_cartao": "resumido",
+        "olho": "Mais vendidos",
+        "titulo": "Os mais",
+        "titulo_destaque": "vendidos",
+        "texto": "As peças que mais saem na Âme",
+        "colecao": "mais-vendidos",
+        "quantidade": 4,
+        "botao": "Ver todos os mais vendidos",
+        "link": "/collections/mais-vendidos",
+        "fundo_creme": false,
+        "ancora": "dz-vitrine"
+      }
+    },
+    "dz_valor": {
+      "type": "dz-valor",
+      "blocks": {
+        "faixa_c6NM6c": {
+          "type": "faixa",
+          "settings": {
+            "numeral": "I",
+            "rotulo": "Até R$ 120",
+            "titulo": "O mimo certeiro",
+            "texto": "",
+            "produtos": [
+              "coleira-de-couro-atena",
+              "pingente-de-metal-com-couro-para-identificacao-pet-off-white",
+              "coleira-de-couro-para-gatos-luna",
+              "laco-maxi-de-couro-para-peitoral-lucky-minimalista",
+              "capa-de-couro-lisa-para-airtag-apple",
+              "laco-fly-de-couro-para-peitoral-lucky-borboleta",
+              "acessorio-de-couro-para-coleira-skin-leaf",
+              "adesivo-pet-tictac-30un",
+              "laco-pet-de-couro-cacau",
+              "laco-pet-de-couro-tradicional",
+              "adesivo-pet-laco-10-un",
+              "acessorio-de-couro-para-coleira-skin-queen",
+              "acessorio-de-couro-para-coleira-skin-classic",
+              "acessorio-de-couro-para-coleira-skin-love"
+            ],
+            "visiveis": 4,
+            "limite": 8,
+            "botao": "",
+            "link": "",
+            "minimo": 0,
+            "maximo": 100,
+            "colecao": ""
+          }
+        },
+        "f1": {
+          "type": "faixa",
+          "settings": {
+            "numeral": "I",
+            "rotulo": "Até R$ 250",
+            "titulo": "O mimo certeiro",
+            "texto": "",
+            "produtos": [
+              "manta-termica-pet",
+              "tricot-noel",
+              "jogo-americano-pet-de-couro-osso",
+              "chaveiro-coracao-de-couro-com-cata-caca-cherie",
+              "porta-carteira-de-vacinacao-pet-de-couro-allure-com-off-white",
+              "coleira-de-couro-catarina",
+              "porta-passaporte-de-couro",
+              "chaveiro-de-couro-bia",
+              "porta-cartao-de-couro",
+              "coleira-de-couro-kylie",
+              "chaveiro-de-couro-memorias",
+              "tricot-cedro",
+              "tricot-frost",
+              "tricot-snow",
+              "poop-bag-de-couro-porta-saquinhos-higienicos",
+              "cinto-de-seguranca-duplo-de-couro-para-pets",
+              "cinto-de-seguranca-de-couro-para-pet"
+            ],
+            "visiveis": 4,
+            "limite": 8,
+            "botao": "",
+            "link": "",
+            "minimo": 0,
+            "maximo": 100,
+            "colecao": ""
+          }
+        },
+        "f2": {
+          "type": "faixa",
+          "settings": {
+            "numeral": "II",
+            "rotulo": "Até R$ 350",
+            "titulo": "O presente que se nota",
+            "texto": "",
+            "produtos": [
+              "peitoral-de-couro-para-cachorro-lucky",
+              "coleira-de-couro-primula",
+              "coleira-de-couro-catarina",
+              "peitoral-de-couro-cookie",
+              "coleira-de-couro-ruby",
+              "peitoral-de-couro-meg",
+              "peitoral-de-couro-lili",
+              "coleira-de-couro-lili"
+            ],
+            "visiveis": 4,
+            "limite": 8,
+            "botao": "",
+            "link": "",
+            "minimo": 100,
+            "maximo": 200,
+            "colecao": ""
+          }
+        },
+        "f3": {
+          "type": "faixa",
+          "settings": {
+            "numeral": "III",
+            "rotulo": "Acima de R$ 400",
+            "titulo": "O grande presente",
+            "texto": "Kits completos e peças especiais, produzidos para o seu pet. O presente que fica para a vida toda.",
+            "produtos": [
+              "kit-rhaenyra",
+              "bolsa-de-couro-para-passeio-lis",
+              "kit-lucky",
+              "kit-primula",
+              "necessaire-de-couro-ame",
+              "kit-simon",
+              "kit-tereza",
+              "bolsa-de-couro-para-transporte-pet-ollie"
+            ],
+            "visiveis": 4,
+            "limite": 8,
+            "botao": "",
+            "link": "",
+            "minimo": 300,
+            "maximo": 0,
+            "colecao": ""
+          }
+        }
+      },
+      "block_order": [
+        "faixa_c6NM6c",
+        "f1",
+        "f2",
+        "f3"
+      ],
+      "disabled": true,
+      "settings": {
+        "pagamento_cartao": "resumido",
+        "olho": "Guia por valor",
+        "titulo": "Escolha o presente",
+        "titulo_destaque": "pelo valor",
+        "texto": "",
+        "colecao": ""
+      }
+    },
+    "dz_aumigo": {
+      "type": "dz-aumigo",
+      "disabled": true,
+      "settings": {
+        "pagamento_cartao": "resumido",
+        "olho": "Presente aumigo",
+        "titulo": "Vai passar o Natal",
+        "titulo_destaque": "na casa de quem?",
+        "texto": "Lá tem um aumigo de quatro patas te esperando. Comece pelas peças que não dependem de medidas: o acerto é garantido.",
+        "botao": "Ver todos os acessórios",
+        "link": "/collections/acessorios",
+        "ponto1_titulo": "Sem medida, sem erro",
+        "ponto1_texto": "Jogo americano, capa de AirTag, porta saquinhos e pingentes servem em qualquer porte.",
+        "ponto2_titulo": "Nome gravado no couro",
+        "ponto2_texto": "Pingentes e coleiras personalizadas levam o nome do aumigo direto na peça.",
+        "ponto3_titulo": "Recado no pedido",
+        "ponto3_texto": "Escreva a mensagem no campo de observação do carrinho — a equipe escreve com muito amor para seu AUMIGO antes de embalar.",
+        "vale_olho": "Vale-presente Âme",
+        "vale_texto": "Não sabe o tamanho? Dê o Vale-Presente: o tutor escolhe a peça certinha.",
+        "vale_botao": "Comprar vale-presente",
+        "vale_link": "https://www.ameacessoriospet.com.br/products/vale-presente-ame?utm_source=copyToPasteBoard&utm_medium=product-links&utm_content=web",
+        "colecao": "",
+        "quantidade": 4
+      }
+    },
+    "dz_passos": {
+      "type": "dz-passos",
+      "blocks": {
+        "p1": {
+          "type": "passo",
+          "settings": {
+            "titulo": "Escolha a faixa",
+            "texto": "Comece pelo valor que cabe no bolso. São quatro faixas, do mimo ao grande presente."
+          }
+        },
+        "p2": {
+          "type": "passo",
+          "settings": {
+            "titulo": "Personalize",
+            "texto": "Nome gravado no couro e cor do metal à escolha. A peça só é produzida depois do pedido."
+          }
+        },
+        "p3": {
+          "type": "passo",
+          "settings": {
+            "titulo": "Escreva o recado",
+            "texto": "Use o campo de observação do pedido. Produção de 3 a 5 dias úteis antes do envio."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "disabled": true,
+      "settings": {
+        "olho": "Como presentear",
+        "titulo": "Do carrinho",
+        "titulo_destaque": "ao Natal",
+        "cta_titulo": "Ainda em dúvida entre duas peças?",
+        "cta_texto": "A coleção completa da Âme está na loja, com todas as cores e tamanhos.",
+        "cta_botao": "Ver a loja",
+        "cta_link": "/collections/all"
+      }
+    },
+    "dz_duvidas": {
+      "type": "dz-faq",
+      "blocks": {
+        "q1": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "As peças são de couro legítimo?",
+            "resposta": "<p>Sim. Todas as peças da Âme são feitas à mão em couro legítimo.</p>"
+          }
+        },
+        "q2": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "Qual é a garantia?",
+            "resposta": "<p>Todas as peças têm 6 meses de garantia.</p>"
+          }
+        },
+        "q3": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "Como funciona o frete grátis?",
+            "resposta": "<p>Frete grátis para Sul e Sudeste a partir de R$ 190 e para as demais regiões a partir de R$ 390.</p>"
+          }
+        },
+        "q4": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "Quanto tempo leva para a peça ficar pronta?",
+            "resposta": "<p>A produção leva de 3 a 5 dias úteis antes do envio.</p>"
+          }
+        },
+        "q5": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "Posso gravar o nome do pet?",
+            "resposta": "<p>Sim. Coleiras personalizadas e pingentes levam o nome do pet gravado.</p>"
+          }
+        },
+        "q6": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "Vou presentear o pet de um amigo. Como acertar o tamanho?",
+            "resposta": "<p>Prefira as peças sem medida (pingentes, jogo americano, porta saquinhos, capa de AirTag) ou chame a gente no WhatsApp para ajudar no tamanho.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "disabled": true,
+      "settings": {
+        "olho": "Dúvidas",
+        "titulo": "Antes de",
+        "titulo_destaque": "presentear",
+        "texto": "O que mais perguntam sobre as peças, o prazo e o envio para todo o Brasil."
+      }
+    },
+    "bn_hero": {
+      "type": "bn-hero",
+      "blocks": {
+        "atalho_1": {
+          "type": "atalho",
+          "settings": {
+            "titulo": "Black November",
+            "detalhe": "Até 50%Off",
+            "link": "shopify://collections/black-november"
+          }
+        },
+        "atalho_2": {
+          "type": "atalho",
+          "settings": {
+            "titulo": "Coleiras",
+            "detalhe": "20% OFF",
+            "link": "shopify://collections/coleiras-black"
+          }
+        },
+        "atalho_3": {
+          "type": "atalho",
+          "settings": {
+            "titulo": "Kits",
+            "detalhe": "15% OFF",
+            "link": "shopify://collections/kits"
+          }
+        },
+        "atalho_4": {
+          "type": "atalho",
+          "settings": {
+            "titulo": "Mais vendidos",
+            "detalhe": "Favoritos da Black",
+            "link": "shopify://collections/mais-vendidos-black"
+          }
+        }
+      },
+      "block_order": [
+        "atalho_1",
+        "atalho_2",
+        "atalho_3",
+        "atalho_4"
+      ],
+      "disabled": true,
+      "settings": {
+        "imagem": "shopify://shop_images/a0c8904e-c0f1-4942-aa9b-06123c0d3358_00001.jpg",
+        "imagem_mobile": "shopify://shop_images/7ea1c15f-7e56-405d-817f-7ac7b7fc6947_00001.jpg",
+        "foco": "center",
+        "altura": 60,
+        "mostrar_conteudo": true,
+        "link_banner": "",
+        "selo": "",
+        "titulo_1": "Black",
+        "titulo_2": "November",
+        "texto": "<p><strong>Até 50% OFF </strong>em itens selecionados e <strong>Colar de Natal de brinde</strong> nas compras acima de R$ 390.</p>",
+        "rotulo_atalhos": ""
+      }
+    },
+    "bn_cores": {
+      "type": "bn-cores",
+      "disabled": true,
+      "settings": {
+        "cor_fundo": "#080808",
+        "cor_superficie": "#141414",
+        "cor_destaque": "#c8ff3d",
+        "cor_texto_destaque": "#0a0a0a",
+        "cor_texto": "#ffffff",
+        "cor_natal": "#8e1014",
+        "cor_natal_2": "#0e5b3a"
+      }
+    },
+    "bn_faixa": {
+      "type": "bn-faixa",
+      "blocks": {
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "texto": "Colar de Natal de brinde acima de R$ 390"
+          }
+        },
+        "item_5": {
+          "type": "item",
+          "settings": {
+            "texto": "Feito à mão em couro legítimo"
+          }
+        }
+      },
+      "block_order": [
+        "item_3",
+        "item_5"
+      ],
+      "disabled": true,
+      "settings": {
+        "velocidade": 40
+      }
+    },
+    "bn_vitrine": {
+      "type": "bn-vitrine",
+      "disabled": true,
+      "settings": {
+        "pagamento_cartao": "",
+        "colecao": "black-november",
+        "titulo": "Black November",
+        "texto": "<p>Itens selecionados com desconto da Black November🔥</p>",
+        "limite": 4,
+        "colunas": 4,
+        "botao_card": "Comprar",
+        "cashback_pct": 10,
+        "mostrar_total": false,
+        "mostrar_ver_mais": true
+      }
+    },
+    "bn_categorias": {
+      "type": "bn-categorias",
+      "blocks": {
+        "cat_1": {
+          "type": "categoria",
+          "settings": {
+            "titulo": "Black November",
+            "selo": "Até 50%off",
+            "link": "shopify://collections/black-november",
+            "destaque": true
+          }
+        },
+        "cat_2": {
+          "type": "categoria",
+          "settings": {
+            "titulo": "Coleiras",
+            "selo": "20% OFF",
+            "link": "shopify://collections/coleiras-black",
+            "destaque": false
+          }
+        },
+        "cat_3": {
+          "type": "categoria",
+          "settings": {
+            "titulo": "Kits",
+            "selo": "15% OFF",
+            "link": "shopify://collections/kits",
+            "destaque": false
+          }
+        },
+        "cat_4": {
+          "type": "categoria",
+          "settings": {
+            "titulo": "Mais vendidos",
+            "selo": "Favoritos da Black",
+            "link": "shopify://collections/mais-vendidos",
+            "destaque": false
+          }
+        }
+      },
+      "block_order": [
+        "cat_1",
+        "cat_2",
+        "cat_3",
+        "cat_4"
+      ],
+      "disabled": true,
+      "settings": {
+        "sobretitulo": "Ofertas por categoria",
+        "titulo": "",
+        "botao": "",
+        "botao_link": ""
+      }
+    },
+    "bn_brinde": {
+      "type": "bn-brinde",
+      "blocks": {
+        "passo_1": {
+          "type": "passo",
+          "settings": {
+            "titulo": "Escolha seus modelos",
+            "texto": "Coleiras, peitorais, guias ou kits, todos com o desconto da Black November."
+          }
+        },
+        "passo_2": {
+          "type": "passo",
+          "settings": {
+            "titulo": "Some R$ 390 em compras",
+            "texto": "Vale o valor total dos produtos do seu pedido na loja."
+          }
+        },
+        "passo_3": {
+          "type": "passo",
+          "settings": {
+            "titulo": "Leve o Colar de Natal",
+            "texto": "O brinde é adicionado ao seu pedido sem custo, até 30 de novembro."
+          }
+        }
+      },
+      "block_order": [
+        "passo_1",
+        "passo_2",
+        "passo_3"
+      ],
+      "disabled": true,
+      "settings": {
+        "imagem": "shopify://shop_images/7415f698-b164-4e23-b54e-e71ba0767519_00001.jpg",
+        "sobretitulo": "Brinde exclusivo",
+        "titulo": "O Colar de Natal é por nossa conta",
+        "texto": "<p>Um mimo natalino para o seu pet: compras acima de R$ 390 durante a Black November levam o Colar de Natal junto ao pedido.</p>",
+        "botao": "Comprar e garantir o brinde",
+        "botao_link": "shopify://collections/black-november"
+      }
+    },
+    "bn_vitrine_ymf3gk": {
+      "type": "bn-vitrine",
+      "disabled": true,
+      "name": "BN · Vitrine de produtos",
+      "settings": {
+        "pagamento_cartao": "",
+        "colecao": "coleiras-black",
+        "titulo": "Black November",
+        "texto": "<p>Coleiras com <strong>20%OFF</strong></p>",
+        "limite": 4,
+        "colunas": 4,
+        "botao_card": "Comprar",
+        "cashback_pct": 10,
+        "mostrar_total": true,
+        "mostrar_ver_mais": true
+      }
+    },
+    "bn_natal": {
+      "type": "bn-natal",
+      "blocks": {
+        "card_4eJCyU": {
+          "type": "card",
+          "settings": {
+            "imagem": "shopify://shop_images/noel2.webp",
+            "tag": "Tricô Natalino",
+            "texto": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_4eJCyU"
+      ],
+      "disabled": true,
+      "settings": {
+        "selo": "Lançamentos de Natal",
+        "titulo": "A coleção de Natal da Âme está chegando",
+        "texto": "<p>Novidades em couro legítimo com clima natalino, reveladas durante a Black November no dia <strong>11/11</strong></p>",
+        "lancamento": "2026-11-11T00:00:00-03:00",
+        "legenda": "",
+        "botao": "",
+        "botao_link": "",
+        "botao_lancado": "Ver a coleção de Natal",
+        "botao_lancado_link": ""
+      }
+    },
+    "bn_diferenciais": {
+      "type": "bn-diferenciais",
+      "blocks": {
+        "dif_1": {
+          "type": "item",
+          "settings": {
+            "icone": "garantia",
+            "titulo": "Garantia de 6 meses",
+            "texto": "Em todos os acessórios de couro."
+          }
+        },
+        "dif_2": {
+          "type": "item",
+          "settings": {
+            "icone": "couro",
+            "titulo": "Couro legítimo",
+            "texto": "Material nobre que envelhece bonito."
+          }
+        },
+        "dif_3": {
+          "type": "item",
+          "settings": {
+            "icone": "mao",
+            "titulo": "Feito à mão",
+            "texto": "Cada peça é produzida com carinho, no Brasil."
+          }
+        },
+        "dif_4": {
+          "type": "item",
+          "settings": {
+            "icone": "frete",
+            "titulo": "Todo o Brasil",
+            "texto": "Frete grátis acima de R$ 190 no Sul e Sudeste e R$ 390 nas demais regiões."
+          }
+        },
+        "dif_5": {
+          "type": "item",
+          "settings": {
+            "icone": "parcelas",
+            "titulo": "Até 6x sem juros",
+            "texto": "Parcele a sua compra no cartão."
+          }
+        },
+        "dif_6": {
+          "type": "item",
+          "settings": {
+            "icone": "cashback",
+            "titulo": "Cashback de 10%",
+            "texto": "Volta em saldo para usar na loja."
+          }
+        }
+      },
+      "block_order": [
+        "dif_1",
+        "dif_2",
+        "dif_3",
+        "dif_4",
+        "dif_5",
+        "dif_6"
+      ],
+      "disabled": true,
+      "settings": {
+        "sobretitulo": "Por que comprar na Âme",
+        "titulo": "Acessórios que acompanham a vida do seu pet"
+      }
+    },
+    "bn_faq": {
+      "type": "bn-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "Até quando valem as ofertas da Black November?",
+            "resposta": "<p>As ofertas valem até 30 de novembro ou enquanto durarem os estoques.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "Como funciona o brinde do Colar de Natal?",
+            "resposta": "<p>Nas compras acima de R$ 390 durante a Black November, o Colar de Natal é adicionado ao seu pedido sem custo.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "Qual é o frete e o prazo de entrega?",
+            "resposta": "<p>Frete grátis acima de R$ 190 no Sul e Sudeste e acima de R$ 390 nas demais regiões. O prazo aparece no carrinho, depois que você informa o CEP.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3"
+      ],
+      "disabled": true,
+      "settings": {
+        "sobretitulo": "Dúvidas frequentes",
+        "titulo": "Tudo que você precisa saber antes de comprar",
+        "abrir_primeira": false
+      }
+    }
+  },
+  "order": [
+    "dz_topo",
+    "dz_looks",
+    "dz_vantagens",
+    "1797334717d31e67dc",
+    "dz_mais_vendidos",
+    "dz_valor",
+    "dz_aumigo",
+    "dz_passos",
+    "dz_duvidas",
+    "bn_hero",
+    "bn_cores",
+    "bn_faixa",
+    "bn_vitrine",
+    "bn_categorias",
+    "bn_brinde",
+    "bn_vitrine_ymf3gk",
+    "bn_natal",
+    "bn_diferenciais",
+    "bn_faq"
+  ]
+}
