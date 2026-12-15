@@ -1,28 +1,50 @@
 {{ 'ac-craft.css' | asset_url | stylesheet_tag }}
-<section class="ac ac--creme ac-faixa">
-  <div class="ac-larg ac-faixa__grade">
-    {%- for block in section.blocks -%}
-      <div class="ac-faixa__item" {{ block.shopify_attributes }}>
-        <p class="ac-faixa__titulo">{{ block.settings.titulo }}</p>
-        {%- if block.settings.texto != blank -%}<p class="ac-faixa__texto">{{ block.settings.texto }}</p>{%- endif -%}
-      </div>
-    {%- endfor -%}
+{%- liquid
+  assign padrao = 'couro,mao,garantia,cashback,frete,presente' | split: ','
+-%}
+<section class="ac ac-faixa">
+  <div class="ac-larg">
+    <ul class="ac-faixa__lista">
+      {%- for block in section.blocks -%}
+        {%- assign icone = block.settings.icone | default: padrao[forloop.index0] -%}
+        <li class="ac-faixa__item" {{ block.shopify_attributes }}>
+          <span class="ac-faixa__icone" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              {%- case icone -%}
+                {%- when 'couro' -%}<path d="M7 3c1.5 1 3.5 1 5 0s3.5-1 5 0c.5 2 2 3 3 3-1 3-1 6 0 9-1 0-2.5 1-3 3-1.5-1-3.5-1-5 0s-3.5 1-5 0c-.5-2-2-3-3-3 1-3 1-6 0-9 1 0 2.5-1 3-3z"/><path d="M9 9.5h6M9 12.5h6" opacity=".55"/>
+                {%- when 'mao' -%}<path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+                {%- when 'garantia' -%}<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>
+                {%- when 'cashback' -%}<circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/>
+                {%- when 'frete' -%}<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>
+                {%- when 'presente' -%}<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>
+                {%- when 'pingente' -%}<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1.2"/>
+                {%- else -%}<path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.5-4 6-.6z"/>
+              {%- endcase -%}
+            </svg>
+          </span>
+          <span class="ac-faixa__txt">
+            <strong>{{ block.settings.titulo }}</strong>
+            {%- if block.settings.texto != blank -%}<small>{{ block.settings.texto }}</small>{%- endif -%}
+          </span>
+        </li>
+      {%- endfor -%}
+    </ul>
   </div>
 </section>
 <style>
-  .ac-faixa { border-top: 1px solid var(--ac-linha); border-bottom: 1px solid var(--ac-linha); }
-  .ac-faixa__grade { display: grid; grid-template-columns: repeat(4, 1fr); padding-top: 34px; padding-bottom: 34px; }
-  .ac-faixa__item { padding: 0 24px; }
-  .ac-faixa__item:first-child { padding-left: 0; }
-  .ac-faixa__item + .ac-faixa__item { border-left: 1px solid var(--ac-linha); }
-  .ac-faixa__titulo { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; line-height: 1.25; color: var(--ac-tinta); }
-  .ac-faixa__texto { margin: 4px 0 0; font-size: 9.5px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--ac-suave); }
+  .ac-faixa { border-top: 1px solid var(--ac-linha); border-bottom: 1px solid var(--ac-linha); background: var(--ac-fundo); }
+  .ac-faixa__lista { display: flex; justify-content: space-between; gap: 24px; margin: 0; padding: 18px 0; list-style: none; }
+  .ac-faixa__item { display: flex; align-items: center; gap: 12px; }
+  .ac-faixa__icone { display: inline-flex; flex: none; color: var(--ac-couro); }
+  .ac-faixa__txt { display: flex; flex-direction: column; line-height: 1.3; }
+  .ac-faixa__txt strong { font-size: 12.5px; font-weight: 600; letter-spacing: .02em; color: var(--ac-tinta); }
+  .ac-faixa__txt small { font-size: 11.5px; color: var(--ac-suave); }
   @media (max-width: 749px) {
-    .ac-faixa__grade { display: flex; overflow-x: auto; scrollbar-width: none; padding-top: 14px; padding-bottom: 14px; }
-    .ac-faixa__grade::-webkit-scrollbar { display: none; }
-    .ac-faixa__item { flex: 0 0 auto; padding: 0 16px; white-space: nowrap; }
-    .ac-faixa__titulo { font-size: 16px; }
-    .ac-faixa__texto { font-size: 8.5px; letter-spacing: .14em; }
+    .ac-faixa__lista { gap: 6px; padding: 12px 0; }
+    .ac-faixa__item { flex: 1 1 0; flex-direction: column; gap: 6px; text-align: center; }
+    .ac-faixa__icone svg { width: 20px; height: 20px; }
+    .ac-faixa__txt strong { font-size: 10.5px; font-weight: 500; letter-spacing: 0; line-height: 1.25; }
+    .ac-faixa__txt small { display: none; }
   }
 </style>
 {% schema %}
@@ -31,9 +53,19 @@
   "tag": "div",
   "class": "section-ac-faixa",
   "blocks": [
-    { "type": "item", "name": "Vantagem", "limit": 4, "settings": [
-      { "type": "text", "id": "titulo", "label": "Título", "default": "Couro bovino legítimo" },
-      { "type": "text", "id": "texto", "label": "Linha pequena", "default": "Certificado, macio e durável" }
+    { "type": "item", "name": "Vantagem", "limit": 5, "settings": [
+      { "type": "select", "id": "icone", "label": "Ícone", "default": "couro", "options": [
+        { "value": "couro", "label": "Couro" },
+        { "value": "mao", "label": "Feito à mão" },
+        { "value": "garantia", "label": "Garantia" },
+        { "value": "cashback", "label": "Cashback" },
+        { "value": "frete", "label": "Frete" },
+        { "value": "presente", "label": "Presente" },
+        { "value": "pingente", "label": "Pingente / gravação" },
+        { "value": "estrela", "label": "Estrela" }
+      ] },
+      { "type": "text", "id": "titulo", "label": "Título", "default": "Couro legítimo" },
+      { "type": "text", "id": "texto", "label": "Linha pequena (só no computador)", "default": "Bovino, certificado" }
     ] }
   ],
   "presets": [ { "name": "Ateliê · Vantagens", "blocks": [ { "type": "item" }, { "type": "item" }, { "type": "item" }, { "type": "item" } ] } ]
