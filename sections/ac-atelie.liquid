@@ -1,0 +1,71 @@
+{{ 'ac-craft.css' | asset_url | stylesheet_tag }}
+<section class="ac ac--creme ac-secao" id="atelie">
+  <div class="ac-larg ac-atelie">
+    <div class="ac-atelie__foto">
+      {%- if section.settings.imagem != blank -%}
+        {{ section.settings.imagem | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 45vw, 100vw', widths: '600, 900, 1200', alt: section.settings.titulo }}
+      {%- elsif section.settings.imagem_url != blank -%}
+        <img src="{{ section.settings.imagem_url }}" alt="" loading="lazy" width="1000" height="1250">
+      {%- endif -%}
+      {%- if section.settings.legenda != blank -%}<p class="ac-atelie__legenda">{{ section.settings.legenda }}</p>{%- endif -%}
+    </div>
+    <div>
+      {%- if section.settings.olho != blank -%}<p class="ac-olho">{{ section.settings.olho }}</p>{%- endif -%}
+      <h2 class="ac-titulo">{{ section.settings.titulo }}</h2>
+      {%- if section.settings.texto != blank -%}<p class="ac-texto">{{ section.settings.texto }}</p>{%- endif -%}
+      <ol class="ac-passos">
+        {%- for block in section.blocks -%}
+          <li class="ac-passo" {{ block.shopify_attributes }}>
+            <span class="ac-passo__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+            <div>
+              <p class="ac-passo__titulo">{{ block.settings.titulo }}</p>
+              <p class="ac-passo__texto">{{ block.settings.texto }}</p>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ol>
+      {%- if section.settings.nota != blank -%}<p class="ac-atelie__nota">{{ section.settings.nota }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+<style>
+  .ac-atelie { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .ac-atelie__foto { position: sticky; top: 100px; }
+  .ac-atelie__foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .ac-atelie__legenda { margin: 14px 0 0; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--ac-suave); }
+  .ac-passos { margin: 36px 0 0; padding: 0; list-style: none; }
+  .ac-passo { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 22px 0; border-top: 1px solid var(--ac-linha); }
+  .ac-passo:last-child { border-bottom: 1px solid var(--ac-linha); }
+  .ac-passo__num { padding-top: 4px; font-size: 11px; font-weight: 500; letter-spacing: .14em; color: var(--ac-couro); }
+  .ac-passo__titulo { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 23px; line-height: 1.2; color: var(--ac-tinta); }
+  .ac-passo__texto { margin: 4px 0 0; font-size: 14px; color: var(--ac-suave); }
+  .ac-atelie__nota { margin: 28px 0 0; font-size: 10px; letter-spacing: .2em; line-height: 1.8; text-transform: uppercase; color: var(--ac-suave); }
+  @media (max-width: 749px) {
+    .ac-atelie { grid-template-columns: 1fr; gap: 32px; }
+    .ac-atelie__foto { position: static; }
+    .ac-passo__titulo { font-size: 20px; }
+  }
+</style>
+{% schema %}
+{
+  "name": "Ateliê · Como é feito",
+  "tag": "div",
+  "class": "section-ac-atelie",
+  "settings": [
+    { "type": "image_picker", "id": "imagem", "label": "Foto" },
+    { "type": "text", "id": "imagem_url", "label": "Foto por link (se não escolher acima)" },
+    { "type": "text", "id": "legenda", "label": "Legenda da foto", "default": "Ateliê Âme · Santa Catarina" },
+    { "type": "text", "id": "olho", "label": "Linha acima do título", "default": "Feito à mão" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Ela não existia antes do seu pedido" },
+    { "type": "textarea", "id": "texto", "label": "Texto", "default": "As peças da Âme não são feitas em série. Cada pedido aprovado dá início a uma peça nova, feita do começo ao fim pela nossa equipe de artesãos." },
+    { "type": "textarea", "id": "nota", "label": "Nota final", "default": "Produção artesanal de 3 a 5 dias úteis antes do envio · cada peça que sai daqui é única" }
+  ],
+  "blocks": [
+    { "type": "passo", "name": "Passo", "limit": 8, "settings": [
+      { "type": "text", "id": "titulo", "label": "Título", "default": "Cortar" },
+      { "type": "textarea", "id": "texto", "label": "Texto", "default": "O couro é cortado no tamanho exato que você escolheu para o seu pet." }
+    ] }
+  ],
+  "presets": [ { "name": "Ateliê · Como é feito", "blocks": [ { "type": "passo" } ] } ]
+}
+{% endschema %}
