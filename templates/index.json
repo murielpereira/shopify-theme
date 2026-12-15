@@ -13,16 +13,17 @@
       "type": "dz-topo",
       "settings": {
         "imagem": "shopify://shop_images/cb548923-cb76-4118-a71e-2732cf02fe59_00001.jpg",
+        "imagem_mobile": "shopify://shop_images/6a9004a9-e7d2-44d7-8233-6470a3e7083f_00001.jpg",
         "escurecer": 35,
         "altura": 70,
         "alinhamento": "esquerda",
         "olho": "Fabricacação artesanal",
         "titulo": "Feito por mãos",
         "titulo_destaque": "feito pra durar",
-        "texto": "Couro legítimo, feito à mão paraquem faz parte da família",
-        "botao1": "Cachorros",
+        "texto": "Couro legítimo, feito à mão para quem faz parte da família",
+        "botao1": "",
         "link1": "shopify://collections/cachorros",
-        "botao2": "Gatos",
+        "botao2": "",
         "link2": "shopify://collections/gatos",
         "nota": ""
       }
