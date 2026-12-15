@@ -1,0 +1,41 @@
+{{ 'ac-craft.css' | asset_url | stylesheet_tag }}
+<section class="ac ac--creme ac-faixa">
+  <div class="ac-larg ac-faixa__grade">
+    {%- for block in section.blocks -%}
+      <div class="ac-faixa__item" {{ block.shopify_attributes }}>
+        <p class="ac-faixa__titulo">{{ block.settings.titulo }}</p>
+        {%- if block.settings.texto != blank -%}<p class="ac-faixa__texto">{{ block.settings.texto }}</p>{%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+<style>
+  .ac-faixa { border-top: 1px solid var(--ac-linha); border-bottom: 1px solid var(--ac-linha); }
+  .ac-faixa__grade { display: grid; grid-template-columns: repeat(4, 1fr); padding-top: 34px; padding-bottom: 34px; }
+  .ac-faixa__item { padding: 0 24px; }
+  .ac-faixa__item:first-child { padding-left: 0; }
+  .ac-faixa__item + .ac-faixa__item { border-left: 1px solid var(--ac-linha); }
+  .ac-faixa__titulo { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; line-height: 1.25; color: var(--ac-tinta); }
+  .ac-faixa__texto { margin: 4px 0 0; font-size: 9.5px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--ac-suave); }
+  @media (max-width: 749px) {
+    .ac-faixa__grade { grid-template-columns: 1fr 1fr; gap: 20px 0; padding-top: 24px; padding-bottom: 24px; }
+    .ac-faixa__item { padding: 0 14px; }
+    .ac-faixa__item:nth-child(odd) { padding-left: 0; border-left: 0; }
+    .ac-faixa__titulo { font-size: 17px; }
+    .ac-faixa__texto { font-size: 8.5px; letter-spacing: .14em; }
+  }
+</style>
+{% schema %}
+{
+  "name": "Ateliê · Vantagens",
+  "tag": "div",
+  "class": "section-ac-faixa",
+  "blocks": [
+    { "type": "item", "name": "Vantagem", "limit": 4, "settings": [
+      { "type": "text", "id": "titulo", "label": "Título", "default": "Couro bovino legítimo" },
+      { "type": "text", "id": "texto", "label": "Linha pequena", "default": "Certificado, macio e durável" }
+    ] }
+  ],
+  "presets": [ { "name": "Ateliê · Vantagens", "blocks": [ { "type": "item" }, { "type": "item" }, { "type": "item" }, { "type": "item" } ] } ]
+}
+{% endschema %}
