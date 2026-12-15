@@ -12,18 +12,18 @@
     "dz_topo": {
       "type": "dz-topo",
       "settings": {
-        "imagem": "shopify://shop_images/desktop_banner3.webp",
+        "imagem": "shopify://shop_images/cb548923-cb76-4118-a71e-2732cf02fe59_00001.jpg",
         "escurecer": 35,
-        "altura": 60,
-        "alinhamento": "centro",
-        "olho": "Guia de presentes · Natal",
-        "titulo": "Presentes de Natal",
-        "titulo_destaque": "para o seu aumigo",
-        "texto": "Couro legítimo, feito à mão para presentear o pet que faz parte da família — organizada por valor, ou vale presente",
-        "botao1": "Ver por valor",
-        "link1": "",
-        "botao2": "Vale presente  🐶😻",
-        "link2": "https://www.ameacessoriospet.com.br/products/vale-presente-ame?utm_source=copyToPasteBoard&utm_medium=product-links&utm_content=web",
+        "altura": 70,
+        "alinhamento": "esquerda",
+        "olho": "Fabricacação artesanal",
+        "titulo": "Feito por mãos",
+        "titulo_destaque": "feito pra durar",
+        "texto": "Couro legítimo, feito à mão paraquem faz parte da família",
+        "botao1": "Cachorros",
+        "link1": "shopify://collections/cachorros",
+        "botao2": "Gatos",
+        "link2": "shopify://collections/gatos",
         "nota": ""
       }
     },
@@ -34,7 +34,7 @@
           "type": "look",
           "settings": {
             "nome": "Natal Clássico",
-            "imagem": "shopify://shop_images/a77f58ea-8b3b-40cf-831b-67c71725b194_00001.jpg",
+            "imagem": "shopify://shop_images/cb548923-cb76-4118-a71e-2732cf02fe59_00001.jpg",
             "link": "",
             "produto_1": "tricot-snow",
             "x_1": 32,
