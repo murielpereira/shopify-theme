@@ -61,3 +61,8 @@
   .ac-card__nome { font-size: 20px; }
   .ac-btn { width: 100%; }
 }
+
+/* Botão Comprar no cartão */
+.ac-card__comprar { display: flex; align-items: center; justify-content: center; min-height: 42px; margin-top: 14px; border: 1px solid var(--ac-tinta); font: 600 10px/1 Manrope, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--ac-tinta); transition: background .25s ease, color .25s ease, border-color .25s ease; }
+.ac-card:hover .ac-card__comprar { background: var(--ac-couro); border-color: var(--ac-couro); color: #fff; }
+@media (max-width: 749px) { .ac-card__comprar { min-height: 38px; margin-top: 10px; background: var(--ac-tinta); color: #fff; } }
