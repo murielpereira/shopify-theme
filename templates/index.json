@@ -136,7 +136,7 @@
       "settings": {
         "olho": "A coleção",
         "titulo": "Os favoritos da casa",
-        "texto": "As peças que mais saem do ateliê — e as escolhas certeiras de quem já presenteia alguém da família.",
+        "texto": "As peças que mais saem por aqui.",
         "colecao": "",
         "botao": "Ver todas as peças na loja",
         "link": "/collections/mais-vendidos",
@@ -156,15 +156,15 @@
         "passo_2": {
           "type": "passo",
           "settings": {
-            "titulo": "Dublar",
-            "texto": "As camadas de couro são unidas para dar firmeza sem perder a maciez."
+            "titulo": "Pintura",
+            "texto": "Com pintura de borda italiana paraum acabamento de qualidade e conforto do pet."
           }
         },
         "passo_3": {
           "type": "passo",
           "settings": {
             "titulo": "Costurar",
-            "texto": "Costura reforçada, ponto a ponto, nos pontos que fazem mais força."
+            "texto": "Costura reforçada, ponto a ponto, garantindo segurança e qualidade."
           }
         },
         "passo_4": {
@@ -178,7 +178,7 @@
           "type": "passo",
           "settings": {
             "titulo": "Finalizar",
-            "texto": "Bordas tingidas e polidas, conferência final e embalagem para presente."
+            "texto": "Conferência final, com muita atenção a cada dado de cada pet e seu tutor, e finalizamos com embalagem para presente."
           }
         }
       },
@@ -190,7 +190,8 @@
         "passo_5"
       ],
       "settings": {
-        "imagem_url": "https://media.base44.com/images/public/6b21341e7c1e563d08d59993/2ab2089369332b946c57eb7f6a54517b_generated_807cfd07.png",
+        "imagem": "shopify://shop_images/IMG_7349.heic",
+        "imagem_url": "",
         "legenda": "Ateliê Âme · Santa Catarina",
         "olho": "Feito à mão",
         "titulo": "Ela não existia antes do seu pedido",
@@ -245,7 +246,8 @@
         "attr_3"
       ],
       "settings": {
-        "imagem_url": "https://media.base44.com/images/public/6b21341e7c1e563d08d59993/893e45284983dcd7e722dae24160baca_generated_a6eea58c.png",
+        "imagem": "shopify://shop_images/4c06513c-d880-42c7-a1f6-6902f980fcca_00001.jpg",
+        "imagem_url": "",
         "olho": "Quem já tem",
         "titulo": "Feito para durar. Usado todos os dias.",
         "nota": "4,9",
@@ -282,7 +284,7 @@
           "type": "pergunta",
           "settings": {
             "pergunta": "O que vai gravado no pingente?",
-            "resposta": "<p>Na frente, o nome do pet. Atrás, o nome do tutor e um ou dois telefones de contato, gravados com alta precisão para continuarem legíveis por anos.</p>"
+            "resposta": "<p>Na frente, o nome do pet. Atrás, o nome do tutor e um &nbsp;telefones de contato, gravados com alta precisão para continuarem legíveis por anos.</p>"
           }
         },
         "faq_5": {
@@ -303,7 +305,7 @@
       "settings": {
         "olho": "Antes de escolher",
         "titulo": "Dúvidas de quem está escolhendo",
-        "texto": "Ficou alguma coisa de fora? Fale com a gente no WhatsApp — respondemos na hora.",
+        "texto": "Ficou alguma coisa de fora? Fale com a gente no WhatsApp",
         "botao": "Falar no WhatsApp",
         "link": "https://wa.me/5548996723567"
       }
