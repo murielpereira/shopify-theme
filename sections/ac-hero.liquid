@@ -49,13 +49,16 @@
   .ac-hero__prova { margin: 30px 0 0; font-size: 12px; letter-spacing: .04em; color: #4A423A; }
   .ac-hero__prova span { color: var(--ac-couro); letter-spacing: 2px; margin-right: 6px; }
   @media (max-width: 749px) {
-    .ac-hero { align-items: flex-end; min-height: 88svh; }
-    .ac-hero::after, .ac-hero--direita::after { background: linear-gradient(0deg, rgba(248,246,241,.97) 0%, rgba(248,246,241,.9) 38%, rgba(248,246,241,0) 66%); }
-    .ac-hero__conteudo { padding-top: 0; padding-bottom: 34px; }
-    .ac-hero__titulo { font-size: 36px; }
-    .ac-hero .ac-texto { font-size: 14px; margin-top: 12px; }
-    .ac-hero__botoes { flex-direction: column; margin-top: 22px; }
-    .ac-hero__prova { margin-top: 18px; }
+    .ac-hero { align-items: flex-start; min-height: 0; height: 64svh; max-height: 560px; }
+    .ac-hero::after, .ac-hero--direita::after { background: linear-gradient(180deg, rgba(248,246,241,.97) 0%, rgba(248,246,241,.9) 36%, rgba(248,246,241,0) 62%); }
+    .ac-hero__fundo img { object-position: 72% 50% !important; }
+    .ac-hero__conteudo { padding-top: 26px; padding-bottom: 0; }
+    .ac-hero .ac-olho { margin-bottom: 10px; font-size: 9.5px; }
+    .ac-hero__titulo { font-size: 30px; line-height: 1.08; }
+    .ac-hero .ac-texto { display: none; }
+    .ac-hero__botoes { flex-wrap: nowrap; gap: 8px; margin-top: 16px; }
+    .ac-hero .ac-btn { width: auto; flex: 1 1 0; min-height: 42px; padding: 0 12px; font-size: 9.5px; letter-spacing: .16em; }
+    .ac-hero__prova { margin-top: 12px; font-size: 11px; }
   }
 </style>
 {% schema %}
