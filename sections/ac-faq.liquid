@@ -1,0 +1,54 @@
+{{ 'ac-craft.css' | asset_url | stylesheet_tag }}
+<section class="ac ac--creme ac-secao" id="duvidas">
+  <div class="ac-larg ac-faq">
+    <div>
+      {%- if section.settings.olho != blank -%}<p class="ac-olho">{{ section.settings.olho }}</p>{%- endif -%}
+      <h2 class="ac-titulo">{{ section.settings.titulo }}</h2>
+      {%- if section.settings.texto != blank -%}<p class="ac-texto">{{ section.settings.texto }}</p>{%- endif -%}
+      {%- if section.settings.botao != blank and section.settings.link != blank -%}<a class="ac-link ac-faq__link" href="{{ section.settings.link }}" target="_blank" rel="noopener">{{ section.settings.botao }} <span aria-hidden="true">→</span></a>{%- endif -%}
+    </div>
+    <div class="ac-faq__lista">
+      {%- for block in section.blocks -%}
+        <details class="ac-faq__item" {{ block.shopify_attributes }} {% if forloop.first %}open{% endif %}>
+          <summary>{{ block.settings.pergunta }}<span aria-hidden="true"></span></summary>
+          <div class="ac-faq__resp">{{ block.settings.resposta }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+<style>
+  .ac-faq { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .ac-faq__link { margin-top: 28px; }
+  .ac-faq__item { border-bottom: 1px solid var(--ac-linha); }
+  .ac-faq__item:first-child { border-top: 1px solid var(--ac-linha); }
+  .ac-faq__item summary { position: relative; display: block; padding: 24px 40px 24px 0; list-style: none; cursor: pointer; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; line-height: 1.3; color: var(--ac-tinta); }
+  .ac-faq__item summary::-webkit-details-marker { display: none; }
+  .ac-faq__item summary span::before, .ac-faq__item summary span::after { content: ""; position: absolute; right: 4px; top: 50%; width: 14px; height: 1px; background: var(--ac-couro); transition: transform .25s ease; }
+  .ac-faq__item summary span::after { transform: rotate(90deg); }
+  .ac-faq__item[open] summary span::after { transform: rotate(0); }
+  .ac-faq__resp { padding: 0 40px 24px 0; font-size: 14.5px; color: var(--ac-suave); }
+  .ac-faq__resp p { margin: 0 0 8px; }
+  @media (max-width: 749px) { .ac-faq { grid-template-columns: 1fr; gap: 28px; } .ac-faq__item summary { font-size: 19px; } }
+</style>
+{% schema %}
+{
+  "name": "Ateliê · Dúvidas",
+  "tag": "div",
+  "class": "section-ac-faq",
+  "settings": [
+    { "type": "text", "id": "olho", "label": "Linha acima do título", "default": "Antes de escolher" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Dúvidas de quem está escolhendo" },
+    { "type": "textarea", "id": "texto", "label": "Texto", "default": "Ficou alguma coisa de fora? Fale com a gente no WhatsApp — respondemos na hora." },
+    { "type": "text", "id": "botao", "label": "Link de texto", "default": "Falar no WhatsApp" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "blocks": [
+    { "type": "pergunta", "name": "Pergunta", "settings": [
+      { "type": "text", "id": "pergunta", "label": "Pergunta", "default": "É couro legítimo mesmo?" },
+      { "type": "richtext", "id": "resposta", "label": "Resposta", "default": "<p>Sim.</p>" }
+    ] }
+  ],
+  "presets": [ { "name": "Ateliê · Dúvidas", "blocks": [ { "type": "pergunta" } ] } ]
+}
+{% endschema %}
