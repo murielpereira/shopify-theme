@@ -1,0 +1,63 @@
+/* Âme · Home "Ateliê" (referência ame-couro-pet.base44.app). Seções ac-*. */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap');
+
+:where(.ac) {
+  --ac-fundo: #F8F6F1; --ac-creme: #F3EEE4; --ac-areia: #E9DCC7; --ac-linha: #E4DDD1;
+  --ac-escuro: #1A1A1A; --ac-escuro-2: #2A2622; --ac-tinta: #1A1A1A; --ac-suave: #6A6158;
+  --ac-couro: #8D633A; --ac-couro-2: #76522F; --ac-mel: #C4A484; --ac-claro: #EFE9DF;
+  position: relative; width: 100vw; max-width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+  background: var(--ac-fundo); color: var(--ac-tinta); font-family: Manrope, system-ui, sans-serif; font-size: 15px; line-height: 1.65;
+  scroll-margin-top: 90px;
+}
+.ac * { box-sizing: border-box; }
+.ac [hidden] { display: none !important; }
+.ac a { color: inherit; text-decoration: none; }
+.ac img { display: block; max-width: 100%; }
+.ac-larg { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 60px); }
+.ac-secao { padding: clamp(64px, 8vw, 120px) 0; }
+.ac--creme { background: var(--ac-creme); }
+.ac--escuro { background: var(--ac-escuro); color: var(--ac-claro); }
+
+.ac-olho { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; font-size: 10.5px; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; color: var(--ac-couro); }
+.ac-olho--linha::before { content: ""; width: 34px; height: 1px; background: currentColor; opacity: .7; }
+.ac--escuro .ac-olho { color: var(--ac-mel); }
+.ac-titulo { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.1; letter-spacing: -.005em; color: var(--ac-tinta); }
+.ac-titulo em { font-style: italic; color: var(--ac-couro); }
+.ac--escuro .ac-titulo { color: var(--ac-claro); }
+.ac--escuro .ac-titulo em { color: var(--ac-mel); }
+.ac-texto { margin: 18px 0 0; max-width: 520px; color: var(--ac-suave); font-size: 15px; }
+.ac--escuro .ac-texto { color: rgba(239,233,223,.7); }
+
+.ac-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 28px; border: 1px solid transparent; border-radius: 0; font: 600 10.5px/1 Manrope, sans-serif; letter-spacing: .24em; text-transform: uppercase; cursor: pointer; transition: background .25s ease, color .25s ease, border-color .25s ease; }
+.ac-btn--couro { background: var(--ac-couro); color: #fff !important; }
+.ac-btn--couro:hover { background: var(--ac-couro-2); }
+.ac-btn--contorno { border-color: var(--ac-linha); background: transparent; color: var(--ac-tinta) !important; }
+.ac-btn--contorno:hover { border-color: var(--ac-tinta); }
+.ac--escuro .ac-btn--contorno { border-color: rgba(239,233,223,.3); color: var(--ac-claro) !important; }
+.ac--escuro .ac-btn--contorno:hover { border-color: var(--ac-claro); }
+.ac-link { display: inline-flex; align-items: center; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid currentColor; font-size: 10.5px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--ac-tinta) !important; }
+
+/* Cartão de produto */
+.ac-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 32px; }
+.ac-card { display: block; }
+.ac-card__foto { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--ac-creme); }
+.ac-card__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .6s ease, transform 1.2s ease; }
+.ac-card__foto img + img { opacity: 0; }
+.ac-card:hover .ac-card__foto img:first-child { transform: scale(1.03); }
+.ac-card:hover .ac-card__foto img + img { opacity: 1; }
+.ac-card__selo { position: absolute; top: 16px; left: 16px; z-index: 1; padding: 6px 10px; background: rgba(248,246,241,.92); font-size: 9.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--ac-tinta); }
+.ac-card__topo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 20px; }
+.ac-card__nome { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 23px; line-height: 1.2; color: var(--ac-tinta); }
+.ac-card__seta { flex: none; color: var(--ac-couro); transition: transform .25s ease; }
+.ac-card:hover .ac-card__seta { transform: translate(2px, -2px); }
+.ac-card__desc { margin: 6px 0 0; font-size: 13.5px; color: var(--ac-suave); }
+.ac-card__preco { margin: 10px 0 0; font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--ac-tinta); }
+
+@media (max-width: 989px) { .ac-grade { grid-template-columns: repeat(2, 1fr); gap: 40px 20px; } }
+@media (max-width: 749px) {
+  .ac-grade { display: flex; gap: 14px; margin: 0 calc(-1 * clamp(20px, 4vw, 60px)); padding: 0 clamp(20px, 4vw, 60px) 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; }
+  .ac-grade::-webkit-scrollbar { display: none; }
+  .ac-grade > * { flex: 0 0 74%; scroll-snap-align: start; }
+  .ac-card__nome { font-size: 20px; }
+  .ac-btn { width: 100%; }
+}
