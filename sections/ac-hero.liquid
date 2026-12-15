@@ -8,8 +8,18 @@
   endif
   assign estilo_foco = 'object-position: ' | append: foco
 -%}
-<section class="ac ac-hero" id="topo">
-  <div class="ac-larg ac-hero__grade">
+<section class="ac ac-hero ac-hero--{{ section.settings.lado }}" id="topo" style="--ac-hero-alt: {{ section.settings.altura }}vh; --ac-hero-veu: {{ section.settings.veu | divided_by: 100.0 }};">
+  <div class="ac-hero__fundo">
+    {%- if img != blank -%}
+      <picture>
+        {%- if section.settings.imagem_mobile != blank -%}<source media="(max-width: 749px)" srcset="{{ img_m | image_url: width: 1100 }}">{%- endif -%}
+        {{ img | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '750, 1100, 1500, 1920, 2400', alt: section.settings.titulo, style: estilo_foco }}
+      </picture>
+    {%- elsif section.settings.imagem_url != blank -%}
+      <img src="{{ section.settings.imagem_url }}" alt="" loading="eager" fetchpriority="high" width="2400" height="1350" style="object-position: {{ section.settings.foco_link }};">
+    {%- endif -%}
+  </div>
+  <div class="ac-larg ac-hero__conteudo">
     <div class="ac-hero__texto">
       {%- if section.settings.olho != blank -%}<p class="ac-olho ac-olho--linha">{{ section.settings.olho }}</p>{%- endif -%}
       <h1 class="ac-hero__titulo">{{ section.settings.titulo }}</h1>
@@ -20,31 +30,32 @@
       </div>
       {%- if section.settings.prova != blank -%}<p class="ac-hero__prova"><span aria-hidden="true">★★★★★</span> {{ section.settings.prova }}</p>{%- endif -%}
     </div>
-    <div class="ac-hero__foto">
-      {%- if img != blank -%}
-        <picture>
-          {%- if section.settings.imagem_mobile != blank -%}<source media="(max-width: 749px)" srcset="{{ img_m | image_url: width: 900 }}">{%- endif -%}
-          {{ img | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1600', alt: section.settings.titulo, style: estilo_foco }}
-        </picture>
-      {%- elsif section.settings.imagem_url != blank -%}
-        <img src="{{ section.settings.imagem_url }}" alt="" loading="eager" width="1200" height="1500">
-      {%- endif -%}
-    </div>
   </div>
 </section>
 <style>
-  .ac-hero { padding: clamp(40px, 6vw, 84px) 0 clamp(48px, 6vw, 90px); background: radial-gradient(ellipse at 0% 0%, #EFE6D8 0%, rgba(248,246,241,0) 55%), var(--ac-fundo); }
-  .ac-hero__grade { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
-  .ac-hero__titulo { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(40px, 5vw, 66px); line-height: 1.08; color: var(--ac-tinta); }
+  .ac-hero { display: flex; align-items: center; min-height: min(var(--ac-hero-alt, 86vh), 900px); overflow: hidden; background: var(--ac-creme); }
+  .ac-hero__fundo { position: absolute; inset: 0; z-index: 0; }
+  .ac-hero__fundo picture, .ac-hero__fundo img { display: block; width: 100%; height: 100%; }
+  .ac-hero__fundo img { object-fit: cover; }
+  .ac-hero::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: var(--ac-hero-veu, .85); background: linear-gradient(90deg, rgba(248,246,241,.96) 0%, rgba(248,246,241,.78) 32%, rgba(248,246,241,0) 62%); }
+  .ac-hero--direita::after { background: linear-gradient(270deg, rgba(248,246,241,.96) 0%, rgba(248,246,241,.78) 32%, rgba(248,246,241,0) 62%); }
+  .ac-hero__conteudo { position: relative; z-index: 1; padding-top: clamp(48px, 7vw, 100px); padding-bottom: clamp(48px, 7vw, 100px); }
+  .ac-hero__texto { max-width: 560px; }
+  .ac-hero--direita .ac-hero__texto { margin-left: auto; }
+  .ac-hero__titulo { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(40px, 5vw, 68px); line-height: 1.06; color: var(--ac-tinta); }
+  .ac-hero .ac-texto { color: #4A423A; }
   .ac-hero__botoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-  .ac-hero__prova { margin: 30px 0 0; font-size: 12px; letter-spacing: .04em; color: var(--ac-suave); }
+  .ac-hero .ac-btn--contorno { border-color: rgba(26,26,26,.35); background: rgba(248,246,241,.55); }
+  .ac-hero__prova { margin: 30px 0 0; font-size: 12px; letter-spacing: .04em; color: #4A423A; }
   .ac-hero__prova span { color: var(--ac-couro); letter-spacing: 2px; margin-right: 6px; }
-  .ac-hero__foto { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--ac-creme); }
-  .ac-hero__foto img { width: 100%; height: 100%; object-fit: cover; }
   @media (max-width: 749px) {
-    .ac-hero__grade { grid-template-columns: 1fr; gap: 28px; }
-    .ac-hero__foto { order: -1; aspect-ratio: 4 / 4.2; margin: 0 calc(-1 * clamp(20px, 4vw, 60px)); }
-    .ac-hero__botoes { flex-direction: column; }
+    .ac-hero { align-items: flex-end; min-height: 88svh; }
+    .ac-hero::after, .ac-hero--direita::after { background: linear-gradient(0deg, rgba(248,246,241,.97) 0%, rgba(248,246,241,.9) 38%, rgba(248,246,241,0) 66%); }
+    .ac-hero__conteudo { padding-top: 0; padding-bottom: 34px; }
+    .ac-hero__titulo { font-size: 36px; }
+    .ac-hero .ac-texto { font-size: 14px; margin-top: 12px; }
+    .ac-hero__botoes { flex-direction: column; margin-top: 22px; }
+    .ac-hero__prova { margin-top: 18px; }
   }
 </style>
 {% schema %}
@@ -56,6 +67,10 @@
     { "type": "image_picker", "id": "imagem", "label": "Foto (computador)", "info": "Marque o ponto de foco na foto para ela não cortar o pet." },
     { "type": "image_picker", "id": "imagem_mobile", "label": "Foto (celular)", "info": "Vazio = usa a do computador." },
     { "type": "text", "id": "imagem_url", "label": "Foto por link (se não escolher acima)" },
+    { "type": "text", "id": "foco_link", "label": "Foco da foto por link", "default": "70% 50%", "info": "Horizontal e vertical, ex.: 70% 50%" },
+    { "type": "select", "id": "lado", "label": "Lado do texto", "default": "esquerda", "options": [ { "value": "esquerda", "label": "Esquerda" }, { "value": "direita", "label": "Direita" } ] },
+    { "type": "range", "id": "altura", "label": "Altura do banner", "min": 60, "max": 100, "step": 2, "unit": "vh", "default": 86 },
+    { "type": "range", "id": "veu", "label": "Clareamento atrás do texto", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 85 },
     { "type": "text", "id": "olho", "label": "Linha acima do título", "default": "Ateliê Âme · feito à mão no Brasil" },
     { "type": "textarea", "id": "titulo", "label": "Título", "default": "Couro legítimo, feito à mão para quem faz parte da família." },
     { "type": "textarea", "id": "texto", "label": "Texto", "default": "Coleiras, peitorais e guias cortados, costurados e gravados um a um. Nada sai de estoque: cada peça começa quando o seu pedido chega." },
