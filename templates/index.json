@@ -14,7 +14,7 @@
       "settings": {
         "imagem": "shopify://shop_images/cb548923-cb76-4118-a71e-2732cf02fe59_00001.jpg",
         "imagem_mobile": "shopify://shop_images/6a9004a9-e7d2-44d7-8233-6470a3e7083f_00001.jpg",
-        "escurecer": 35,
+        "escurecer": 0,
         "altura": 70,
         "alinhamento": "esquerda",
         "olho": "Fabricacação artesanal",
@@ -175,11 +175,11 @@
         "v4"
       ],
       "settings": {
-        "cor_fundo": "#0f3b2e",
-        "cor_texto": "#f6f2ec",
-        "cor_subtexto": "#d5ddd8",
-        "cor_icone": "#c5a35a",
-        "cor_divisor": "#3b6354"
+        "cor_fundo": "#2b261f",
+        "cor_texto": "#faf8f2",
+        "cor_subtexto": "#efeadf",
+        "cor_icone": "#a89b83",
+        "cor_divisor": "#a89b83"
       }
     },
     "dz_mais_vendidos": {
