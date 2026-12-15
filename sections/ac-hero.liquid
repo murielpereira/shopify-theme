@@ -1,0 +1,70 @@
+{{ 'ac-craft.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign img = section.settings.imagem
+  assign img_m = section.settings.imagem_mobile | default: img
+  assign foco = '50% 50%'
+  if img != blank
+    assign foco = img.presentation.focal_point | default: '50% 50%'
+  endif
+  assign estilo_foco = 'object-position: ' | append: foco
+-%}
+<section class="ac ac-hero" id="topo">
+  <div class="ac-larg ac-hero__grade">
+    <div class="ac-hero__texto">
+      {%- if section.settings.olho != blank -%}<p class="ac-olho ac-olho--linha">{{ section.settings.olho }}</p>{%- endif -%}
+      <h1 class="ac-hero__titulo">{{ section.settings.titulo }}</h1>
+      {%- if section.settings.texto != blank -%}<p class="ac-texto">{{ section.settings.texto }}</p>{%- endif -%}
+      <div class="ac-hero__botoes">
+        {%- if section.settings.botao1 != blank -%}<a class="ac-btn ac-btn--couro" href="{{ section.settings.link1 | default: '#pecas' }}">{{ section.settings.botao1 }}</a>{%- endif -%}
+        {%- if section.settings.botao2 != blank and section.settings.link2 != blank -%}<a class="ac-btn ac-btn--contorno" href="{{ section.settings.link2 }}" {% if section.settings.link2 contains 'wa.me' %}target="_blank" rel="noopener"{% endif %}>{{ section.settings.botao2 }}</a>{%- endif -%}
+      </div>
+      {%- if section.settings.prova != blank -%}<p class="ac-hero__prova"><span aria-hidden="true">★★★★★</span> {{ section.settings.prova }}</p>{%- endif -%}
+    </div>
+    <div class="ac-hero__foto">
+      {%- if img != blank -%}
+        <picture>
+          {%- if section.settings.imagem_mobile != blank -%}<source media="(max-width: 749px)" srcset="{{ img_m | image_url: width: 900 }}">{%- endif -%}
+          {{ img | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1600', alt: section.settings.titulo, style: estilo_foco }}
+        </picture>
+      {%- elsif section.settings.imagem_url != blank -%}
+        <img src="{{ section.settings.imagem_url }}" alt="" loading="eager" width="1200" height="1500">
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+<style>
+  .ac-hero { padding: clamp(40px, 6vw, 84px) 0 clamp(48px, 6vw, 90px); background: radial-gradient(ellipse at 0% 0%, #EFE6D8 0%, rgba(248,246,241,0) 55%), var(--ac-fundo); }
+  .ac-hero__grade { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .ac-hero__titulo { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(40px, 5vw, 66px); line-height: 1.08; color: var(--ac-tinta); }
+  .ac-hero__botoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .ac-hero__prova { margin: 30px 0 0; font-size: 12px; letter-spacing: .04em; color: var(--ac-suave); }
+  .ac-hero__prova span { color: var(--ac-couro); letter-spacing: 2px; margin-right: 6px; }
+  .ac-hero__foto { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--ac-creme); }
+  .ac-hero__foto img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 749px) {
+    .ac-hero__grade { grid-template-columns: 1fr; gap: 28px; }
+    .ac-hero__foto { order: -1; aspect-ratio: 4 / 4.2; margin: 0 calc(-1 * clamp(20px, 4vw, 60px)); }
+    .ac-hero__botoes { flex-direction: column; }
+  }
+</style>
+{% schema %}
+{
+  "name": "Ateliê · Topo",
+  "tag": "div",
+  "class": "section-ac-hero",
+  "settings": [
+    { "type": "image_picker", "id": "imagem", "label": "Foto (computador)", "info": "Marque o ponto de foco na foto para ela não cortar o pet." },
+    { "type": "image_picker", "id": "imagem_mobile", "label": "Foto (celular)", "info": "Vazio = usa a do computador." },
+    { "type": "text", "id": "imagem_url", "label": "Foto por link (se não escolher acima)" },
+    { "type": "text", "id": "olho", "label": "Linha acima do título", "default": "Ateliê Âme · feito à mão no Brasil" },
+    { "type": "textarea", "id": "titulo", "label": "Título", "default": "Couro legítimo, feito à mão para quem faz parte da família." },
+    { "type": "textarea", "id": "texto", "label": "Texto", "default": "Coleiras, peitorais e guias cortados, costurados e gravados um a um. Nada sai de estoque: cada peça começa quando o seu pedido chega." },
+    { "type": "text", "id": "botao1", "label": "Botão 1", "default": "Ver as peças" },
+    { "type": "url", "id": "link1", "label": "Link do botão 1", "info": "Vazio = desce até as peças." },
+    { "type": "text", "id": "botao2", "label": "Botão 2", "default": "Falar no ateliê" },
+    { "type": "url", "id": "link2", "label": "Link do botão 2" },
+    { "type": "text", "id": "prova", "label": "Linha de prova social", "default": "4,9 · 1.331 avaliações · 6 meses de garantia" }
+  ],
+  "presets": [ { "name": "Ateliê · Topo" } ]
+}
+{% endschema %}
