@@ -27,5 +27,6 @@
     </div>
     {%- if texto != blank -%}<p class="ac-card__desc">{{ texto }}</p>{%- endif -%}
     <p class="ac-card__preco">{% if produto.price_varies %}A partir de {% endif %}{{ produto.price_min | money_without_trailing_zeros }}</p>
+    <span class="ac-card__comprar">Comprar</span>
   </a>
 {%- endif -%}
