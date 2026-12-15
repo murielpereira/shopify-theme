@@ -1,0 +1,59 @@
+{{ 'ac-craft.css' | asset_url | stylesheet_tag }}
+<section class="ac ac--escuro ac-secao" id="personalize">
+  <div class="ac-larg ac-perso">
+    <div>
+      {%- if section.settings.olho != blank -%}<p class="ac-olho">{{ section.settings.olho }}</p>{%- endif -%}
+      <h2 class="ac-titulo">{{ section.settings.titulo }}{% if section.settings.titulo_destaque != blank %}<br><em>{{ section.settings.titulo_destaque }}</em>{% endif %}</h2>
+      {%- if section.settings.texto != blank -%}<p class="ac-texto">{{ section.settings.texto }}</p>{%- endif -%}
+      {%- assign itens = section.settings.itens | newline_to_br | split: '<br />' -%}
+      <ul class="ac-perso__lista">
+        {%- for item in itens -%}{%- assign item = item | strip -%}{%- if item != blank -%}<li>{{ item }}</li>{%- endif -%}{%- endfor -%}
+      </ul>
+      <div class="ac-perso__botoes">
+        {%- if section.settings.botao1 != blank and section.settings.link1 != blank -%}<a class="ac-btn ac-btn--couro" href="{{ section.settings.link1 }}">{{ section.settings.botao1 }}</a>{%- endif -%}
+        {%- if section.settings.botao2 != blank and section.settings.link2 != blank -%}<a class="ac-btn ac-btn--contorno" href="{{ section.settings.link2 }}">{{ section.settings.botao2 }}</a>{%- endif -%}
+      </div>
+    </div>
+    <figure class="ac-perso__foto">
+      {%- if section.settings.imagem != blank -%}
+        {{ section.settings.imagem | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 45vw, 100vw', widths: '600, 900, 1200', alt: section.settings.legenda }}
+      {%- elsif section.settings.imagem_url != blank -%}
+        <img src="{{ section.settings.imagem_url }}" alt="" loading="lazy" width="1000" height="1000">
+      {%- endif -%}
+      {%- if section.settings.legenda != blank -%}<figcaption>{{ section.settings.legenda }}</figcaption>{%- endif -%}
+    </figure>
+  </div>
+</section>
+<style>
+  .ac-perso { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .ac-perso__lista { display: grid; gap: 14px; margin: 32px 0 0; padding: 0; list-style: none; }
+  .ac-perso__lista li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; font-size: 14px; color: rgba(239,233,223,.85); }
+  .ac-perso__lista li::before { content: "✓"; color: var(--ac-mel); }
+  .ac-perso__botoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 38px; }
+  .ac-perso__foto { margin: 0; }
+  .ac-perso__foto img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #fff; }
+  .ac-perso__foto figcaption { margin-top: 14px; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: rgba(239,233,223,.45); }
+  @media (max-width: 749px) { .ac-perso { grid-template-columns: 1fr; gap: 36px; } .ac-perso__foto { order: -1; } .ac-perso__botoes { flex-direction: column; } }
+</style>
+{% schema %}
+{
+  "name": "Ateliê · Personalização",
+  "tag": "div",
+  "class": "section-ac-personalizar",
+  "settings": [
+    { "type": "image_picker", "id": "imagem", "label": "Foto" },
+    { "type": "text", "id": "imagem_url", "label": "Foto por link (se não escolher acima)" },
+    { "type": "text", "id": "legenda", "label": "Legenda da foto", "default": "Coleira Atena · Allure com Off White e metal ouro" },
+    { "type": "text", "id": "olho", "label": "Linha acima do título", "default": "Personalização" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Feita para um só pet." },
+    { "type": "text", "id": "titulo_destaque", "label": "Título — 2ª linha em itálico", "default": "O seu." },
+    { "type": "textarea", "id": "texto", "label": "Texto", "default": "Você escolhe o couro, o metal e o que vai gravado. A gente corta, costura e confere cada detalhe antes de colocar na caixa." },
+    { "type": "textarea", "id": "itens", "label": "Lista (um por linha)", "default": "15 cores de couro bovino legítimo e 4 acabamentos de metal\nPingente gravado frente e verso: nome do pet, nome do tutor e telefone\nTamanho conferido pela nossa equipe antes de cortar o couro\nFivela e argola no mesmo acabamento, costuradas à mão" },
+    { "type": "text", "id": "botao1", "label": "Botão 1", "default": "Criar a coleira do meu pet" },
+    { "type": "url", "id": "link1", "label": "Link do botão 1" },
+    { "type": "text", "id": "botao2", "label": "Botão 2", "default": "Ver todos os modelos" },
+    { "type": "url", "id": "link2", "label": "Link do botão 2" }
+  ],
+  "presets": [ { "name": "Ateliê · Personalização" } ]
+}
+{% endschema %}
