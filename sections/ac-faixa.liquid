@@ -18,10 +18,10 @@
   .ac-faixa__titulo { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; line-height: 1.25; color: var(--ac-tinta); }
   .ac-faixa__texto { margin: 4px 0 0; font-size: 9.5px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--ac-suave); }
   @media (max-width: 749px) {
-    .ac-faixa__grade { grid-template-columns: 1fr 1fr; gap: 20px 0; padding-top: 24px; padding-bottom: 24px; }
-    .ac-faixa__item { padding: 0 14px; }
-    .ac-faixa__item:nth-child(odd) { padding-left: 0; border-left: 0; }
-    .ac-faixa__titulo { font-size: 17px; }
+    .ac-faixa__grade { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-top: 14px; padding-bottom: 14px; }
+    .ac-faixa__grade::-webkit-scrollbar { display: none; }
+    .ac-faixa__item { flex: 0 0 auto; padding: 0 16px; scroll-snap-align: start; white-space: nowrap; }
+    .ac-faixa__titulo { font-size: 16px; }
     .ac-faixa__texto { font-size: 8.5px; letter-spacing: .14em; }
   }
 </style>
