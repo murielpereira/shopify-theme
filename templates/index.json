@@ -33,20 +33,23 @@
         "vant_1": {
           "type": "item",
           "settings": {
-            "titulo": "Couro bovino legítimo",
-            "texto": "Certificado, macio e durável"
+            "icone": "couro",
+            "titulo": "Couro legítimo",
+            "texto": "Bovino, certificado"
           }
         },
         "vant_2": {
           "type": "item",
           "settings": {
+            "icone": "mao",
             "titulo": "Feito à mão",
-            "texto": "Cada peça nasce do seu pedido"
+            "texto": "Cada peça sob pedido"
           }
         },
         "vant_3": {
           "type": "item",
           "settings": {
+            "icone": "garantia",
             "titulo": "6 meses de garantia",
             "texto": "Em todos os itens"
           }
@@ -54,6 +57,7 @@
         "vant_4": {
           "type": "item",
           "settings": {
+            "icone": "cashback",
             "titulo": "10% de cashback",
             "texto": "Em saldo na loja"
           }
@@ -973,12 +977,28 @@
         "titulo_destaque": "presentear",
         "texto": "O que mais perguntam sobre as peças, o prazo e o envio para todo o Brasil."
       }
+    },
+    "ac_lancamentos": {
+      "type": "ac-vitrine",
+      "settings": {
+        "olho": "Acabou de sair do ateliê",
+        "titulo": "Lançamentos",
+        "texto": "As peças mais novas da Âme, feitas à mão como todas as outras.",
+        "colecao": "lancamentos",
+        "quantidade": 4,
+        "selo_padrao": "Novo",
+        "colunas": "4",
+        "botao": "Ver todos os lançamentos",
+        "link": "/collections/lancamentos",
+        "ancora": "lancamentos"
+      }
     }
   },
   "order": [
     "ac_hero",
     "ac_faixa",
     "ac_vitrine",
+    "ac_lancamentos",
     "ac_atelie",
     "ac_personalizar",
     "ac_avaliacoes",
