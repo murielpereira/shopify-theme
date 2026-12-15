@@ -221,7 +221,8 @@
         "titulo": "Ela não existia antes do seu pedido",
         "texto": "As peças da Âme não são feitas em série. Cada pedido aprovado dá início a uma peça nova, feita do começo ao fim pela nossa equipe de artesãos.",
         "nota": "Produção artesanal de 3 a 5 dias úteis antes do envio · cada peça que sai daqui é única"
-      }
+      },
+      "disabled": true
     },
     "ac_personalizar": {
       "type": "ac-personalizar",
@@ -236,8 +237,53 @@
         "botao1": "Criar a coleira do meu pet",
         "link1": "/products/coleira-de-couro-atena",
         "botao2": "Ver todos os modelos",
-        "link2": "/collections/mais-vendidos"
-      }
+        "link2": "/collections/mais-vendidos",
+        "passos_titulo": "Como é feita · do couro à caixa"
+      },
+      "blocks": {
+        "passo_1": {
+          "type": "passo",
+          "settings": {
+            "titulo": "Cortar",
+            "texto": "O couro é cortado no tamanho exato que você escolheu para o seu pet."
+          }
+        },
+        "passo_2": {
+          "type": "passo",
+          "settings": {
+            "titulo": "Pintura",
+            "texto": "Com pintura de borda italiana paraum acabamento de qualidade e conforto do pet."
+          }
+        },
+        "passo_3": {
+          "type": "passo",
+          "settings": {
+            "titulo": "Costurar",
+            "texto": "Costura reforçada, ponto a ponto, garantindo segurança e qualidade."
+          }
+        },
+        "passo_4": {
+          "type": "passo",
+          "settings": {
+            "titulo": "Personalizar",
+            "texto": "Gravamos o pingente e montamos fivela, argola e detalhes no metal escolhido."
+          }
+        },
+        "passo_5": {
+          "type": "passo",
+          "settings": {
+            "titulo": "Finalizar",
+            "texto": "Conferência final, com muita atenção a cada dado de cada pet e seu tutor, e finalizamos com embalagem para presente."
+          }
+        }
+      },
+      "block_order": [
+        "passo_1",
+        "passo_2",
+        "passo_3",
+        "passo_4",
+        "passo_5"
+      ]
     },
     "ac_avaliacoes": {
       "type": "ac-avaliacoes",
@@ -1004,9 +1050,9 @@
     "ac_faixa",
     "ac_vitrine",
     "ac_lancamentos",
+    "ac_avaliacoes",
     "ac_atelie",
     "ac_personalizar",
-    "ac_avaliacoes",
     "ac_faq",
     "ac_cta",
     "dz_topo",
