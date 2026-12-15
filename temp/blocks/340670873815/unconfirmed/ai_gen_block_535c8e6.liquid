@@ -1,6 +1,125 @@
+{% doc %}
+  @prompt
+    Uma linha do tempo vertical interativa que se destaca conforme o usuário rola a página
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-timeline-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    padding: 32px 20px;
+    color: {{ block.settings.text_color }};
+    background: {{ block.settings.background_color }};
+  }
+  .ai-timeline-{{ ai_gen_id }}__inner { max-width: 760px; margin: 0 auto; }
+  .ai-timeline-{{ ai_gen_id }}__heading { margin: 0 0 32px; color: inherit; font-size: clamp(24px, 4vw, 36px); line-height: 1.2; }
+  .ai-timeline-{{ ai_gen_id }}__list { position: relative; margin: 0; padding: 0; list-style: none; }
+  .ai-timeline-{{ ai_gen_id }}__list::before,
+  .ai-timeline-{{ ai_gen_id }}__progress { position: absolute; top: 12px; bottom: 12px; left: 11px; width: 2px; border-radius: 2px; }
+  .ai-timeline-{{ ai_gen_id }}__list::before { content: ''; background: {{ block.settings.track_color }}; }
+  .ai-timeline-{{ ai_gen_id }}__progress { bottom: auto; height: var(--timeline-progress, 0%); max-height: calc(100% - 24px); background: {{ block.settings.accent_color }}; transition: height 120ms linear; }
+  .ai-timeline-{{ ai_gen_id }}__item { position: relative; padding: 0 0 34px 42px; opacity: .58; transition: opacity 180ms ease; }
+  .ai-timeline-{{ ai_gen_id }}__item:last-child { padding-bottom: 0; }
+  .ai-timeline-{{ ai_gen_id }}__item.is-active { opacity: 1; }
+  .ai-timeline-{{ ai_gen_id }}__marker { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border: 2px solid {{ block.settings.track_color }}; border-radius: 50%; background: {{ block.settings.background_color }}; box-sizing: border-box; }
+  .ai-timeline-{{ ai_gen_id }}__item.is-active .ai-timeline-{{ ai_gen_id }}__marker { border-color: {{ block.settings.accent_color }}; background: {{ block.settings.accent_color }}; box-shadow: 0 0 0 4px {{ block.settings.background_color }}; }
+  .ai-timeline-{{ ai_gen_id }}__title { margin: 0 0 8px; color: inherit; font-size: 19px; line-height: 1.35; }
+  .ai-timeline-{{ ai_gen_id }}__text { color: inherit; font-size: 15px; line-height: 1.65; }
+  .ai-timeline-{{ ai_gen_id }}__text p { margin: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .ai-timeline-{{ ai_gen_id }}__item, .ai-timeline-{{ ai_gen_id }}__progress { transition: none; }
+  }
+{% endstyle %}
+
+<scroll-timeline-{{ ai_gen_id }} class="ai-timeline-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-timeline-{{ ai_gen_id }}__inner">
+    {% if block.settings.heading != blank %}<h2 class="ai-timeline-{{ ai_gen_id }}__heading">{{ block.settings.heading | escape }}</h2>{% endif %}
+    <ol class="ai-timeline-{{ ai_gen_id }}__list">
+      <span class="ai-timeline-{{ ai_gen_id }}__progress" aria-hidden="true"></span>
+      {% for i in (1..5) %}
+        {% liquid
+          assign title_key = 'step_' | append: i | append: '_title'
+          assign text_key = 'step_' | append: i | append: '_text'
+          assign step_title = block.settings[title_key]
+          assign step_text = block.settings[text_key]
+        %}
+        {% if step_title != blank or step_text != blank %}
+          <li class="ai-timeline-{{ ai_gen_id }}__item" data-timeline-item>
+            <span class="ai-timeline-{{ ai_gen_id }}__marker" aria-hidden="true"></span>
+            {% if step_title != blank %}<h3 class="ai-timeline-{{ ai_gen_id }}__title">{{ step_title | escape }}</h3>{% endif %}
+            {% if step_text != blank %}<div class="ai-timeline-{{ ai_gen_id }}__text">{{ step_text }}</div>{% endif %}
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ol>
+  </div>
+</scroll-timeline-{{ ai_gen_id }}>
+
+<script>
+  (() => {
+    const tagName = 'scroll-timeline-{{ ai_gen_id }}';
+    if (customElements.get(tagName)) return;
+    class ScrollTimeline extends HTMLElement {
+      connectedCallback() {
+        this.items = Array.from(this.querySelectorAll('[data-timeline-item]'));
+        this.progress = this.querySelector('.ai-timeline-{{ ai_gen_id }}__progress');
+        if (!this.items.length || !this.progress) return;
+        this.onScroll = () => this.updateProgress();
+        window.addEventListener('scroll', this.onScroll, { passive: true });
+        window.addEventListener('resize', this.onScroll);
+        this.updateProgress();
+      }
+      disconnectedCallback() {
+        window.removeEventListener('scroll', this.onScroll);
+        window.removeEventListener('resize', this.onScroll);
+      }
+      updateProgress() {
+        const rect = this.getBoundingClientRect();
+        const travel = rect.height - 24;
+        const progress = travel > 0 ? Math.max(0, Math.min(1, (window.innerHeight * 0.62 - rect.top - 12) / travel)) : 0;
+        this.style.setProperty('--timeline-progress', `${progress * 100}%`);
+        const activationLine = window.innerHeight * 0.62;
+        this.items.forEach((item) => {
+          const itemRect = item.getBoundingClientRect();
+          item.classList.toggle('is-active', itemRect.top <= activationLine && itemRect.bottom >= activationLine);
+        });
+        if (rect.bottom < activationLine && this.items.length) this.items[this.items.length - 1].classList.add('is-active');
+      }
+    }
+    customElements.define(tagName, ScrollTimeline);
+  })();
+</script>
+
 {% schema %}
- {
-   "name": "AI_Block",
-   "tag": "shopify-ai-generated-block"
- }
+{
+  "name": "Linha do tempo",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Título", "default": "Nossa jornada" },
+    { "type": "range", "id": "desktop_width_percent", "label": "Largura no desktop", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "color", "id": "background_color", "label": "Fundo", "default": "#faf8f2" },
+    { "type": "color", "id": "text_color", "label": "Texto", "default": "#2b261f" },
+    { "type": "color", "id": "accent_color", "label": "Destaque", "default": "#5a4742" },
+    { "type": "color", "id": "track_color", "label": "Trilho inativo", "default": "#d8d1c4" },
+    { "type": "header", "content": "Etapa 1" },
+    { "type": "text", "id": "step_1_title", "label": "Título", "default": "A ideia" },
+    { "type": "richtext", "id": "step_1_text", "label": "Descrição", "default": "<p>Tudo começa com uma ideia feita para celebrar a conexão entre pets e tutores.</p>" },
+    { "type": "header", "content": "Etapa 2" },
+    { "type": "text", "id": "step_2_title", "label": "Título", "default": "Escolha dos materiais" },
+    { "type": "richtext", "id": "step_2_text", "label": "Descrição", "default": "<p>Selecionamos materiais e acabamentos com atenção aos detalhes.</p>" },
+    { "type": "header", "content": "Etapa 3" },
+    { "type": "text", "id": "step_3_title", "label": "Título", "default": "Feito sob medida" },
+    { "type": "richtext", "id": "step_3_text", "label": "Descrição", "default": "<p>Cada peça é preparada com cuidado para acompanhar a rotina do seu pet.</p>" },
+    { "type": "header", "content": "Etapa 4" },
+    { "type": "text", "id": "step_4_title", "label": "Título", "default": "Acabamento artesanal" },
+    { "type": "richtext", "id": "step_4_text", "label": "Descrição", "default": "<p>Conferimos os detalhes e o acabamento antes de finalizar cada peça.</p>" },
+    { "type": "header", "content": "Etapa 5" },
+    { "type": "text", "id": "step_5_title", "label": "Título", "default": "Pronta para acompanhar" },
+    { "type": "richtext", "id": "step_5_text", "label": "Descrição", "default": "<p>Uma peça especial, pronta para fazer parte de novas aventuras.</p>" }
+  ],
+  "presets": [{ "name": "Linha do tempo" }],
+  "tag": null,
+  "class": "timeline-block"
+}
 {% endschema %}
