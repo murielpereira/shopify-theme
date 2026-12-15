@@ -117,6 +117,7 @@
         "look_4",
         "look_5"
       ],
+      "disabled": true,
       "settings": {
         "olho": "Shop the look",
         "titulo": "Monte o",
@@ -185,9 +186,9 @@
       "settings": {
         "pagamento_cartao": "resumido",
         "olho": "Mais vendidos",
-        "titulo": "Os favoritos",
-        "titulo_destaque": "da casa",
-        "texto": "As peças que mais saem na Âme — as escolhas certeiras de quem já presenteia.",
+        "titulo": "Os mais",
+        "titulo_destaque": "vendidos",
+        "texto": "As peças que mais saem na Âme",
         "colecao": "mais-vendidos",
         "quantidade": 4,
         "botao": "Ver todos os mais vendidos",
@@ -325,6 +326,7 @@
         "f2",
         "f3"
       ],
+      "disabled": true,
       "settings": {
         "pagamento_cartao": "resumido",
         "olho": "Guia por valor",
@@ -336,6 +338,7 @@
     },
     "dz_aumigo": {
       "type": "dz-aumigo",
+      "disabled": true,
       "settings": {
         "pagamento_cartao": "resumido",
         "olho": "Presente aumigo",
@@ -388,6 +391,7 @@
         "p2",
         "p3"
       ],
+      "disabled": true,
       "settings": {
         "olho": "Como presentear",
         "titulo": "Do carrinho",
@@ -452,6 +456,7 @@
         "q5",
         "q6"
       ],
+      "disabled": true,
       "settings": {
         "olho": "Dúvidas",
         "titulo": "Antes de",
