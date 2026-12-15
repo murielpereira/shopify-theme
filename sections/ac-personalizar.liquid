@@ -23,6 +23,22 @@
       {%- if section.settings.legenda != blank -%}<figcaption>{{ section.settings.legenda }}</figcaption>{%- endif -%}
     </figure>
   </div>
+  {%- if section.blocks.size > 0 -%}
+    <div class="ac-larg">
+      <div class="ac-perso__como">
+        {%- if section.settings.passos_titulo != blank -%}<p class="ac-olho">{{ section.settings.passos_titulo }}</p>{%- endif -%}
+        <ol class="ac-perso__passos">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}>
+              <span class="ac-perso__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+              <strong>{{ block.settings.titulo }}</strong>
+              {%- if block.settings.texto != blank -%}<small>{{ block.settings.texto }}</small>{%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ol>
+      </div>
+    </div>
+  {%- endif -%}
 </section>
 <style>
   .ac-perso { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
@@ -33,6 +49,17 @@
   .ac-perso__foto { margin: 0; }
   .ac-perso__foto img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #fff; }
   .ac-perso__foto figcaption { margin-top: 14px; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: rgba(239,233,223,.45); }
+  .ac-perso__como { margin-top: clamp(48px, 6vw, 80px); padding-top: 36px; border-top: 1px solid rgba(239,233,223,.14); }
+  .ac-perso__passos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; margin: 8px 0 0; padding: 0; list-style: none; }
+  .ac-perso__passos li { display: flex; flex-direction: column; gap: 6px; }
+  .ac-perso__num { font-size: 11px; letter-spacing: .16em; color: var(--ac-mel); }
+  .ac-perso__passos strong { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: 22px; line-height: 1.15; color: var(--ac-claro); }
+  .ac-perso__passos small { font-size: 12.5px; line-height: 1.55; color: rgba(239,233,223,.6); }
+  @media (max-width: 749px) {
+    .ac-perso__passos { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * clamp(20px, 4vw, 60px)); padding-right: 20px; }
+    .ac-perso__passos::-webkit-scrollbar { display: none; }
+    .ac-perso__passos li { flex: 0 0 62%; }
+  }
   @media (max-width: 749px) { .ac-perso { grid-template-columns: 1fr; gap: 36px; } .ac-perso__foto { order: -1; } .ac-perso__botoes { flex-direction: column; } }
 </style>
 {% schema %}
@@ -52,7 +79,14 @@
     { "type": "text", "id": "botao1", "label": "Botão 1", "default": "Criar a coleira do meu pet" },
     { "type": "url", "id": "link1", "label": "Link do botão 1" },
     { "type": "text", "id": "botao2", "label": "Botão 2", "default": "Ver todos os modelos" },
-    { "type": "url", "id": "link2", "label": "Link do botão 2" }
+    { "type": "url", "id": "link2", "label": "Link do botão 2" },
+    { "type": "text", "id": "passos_titulo", "label": "Título das etapas", "default": "Como é feita · do couro à caixa" }
+  ],
+  "blocks": [
+    { "type": "passo", "name": "Etapa", "limit": 6, "settings": [
+      { "type": "text", "id": "titulo", "label": "Título", "default": "Cortar" },
+      { "type": "textarea", "id": "texto", "label": "Texto" }
+    ] }
   ],
   "presets": [ { "name": "Ateliê · Personalização" } ]
 }
