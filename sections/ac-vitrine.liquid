@@ -1,0 +1,56 @@
+{{ 'ac-craft.css' | asset_url | stylesheet_tag }}
+<section class="ac ac-secao" id="{{ section.settings.ancora | default: 'pecas' }}">
+  <div class="ac-larg">
+    <div class="ac-vitrine__cabeca">
+      <div>
+        {%- if section.settings.olho != blank -%}<p class="ac-olho">{{ section.settings.olho }}</p>{%- endif -%}
+        <h2 class="ac-titulo">{{ section.settings.titulo }}</h2>
+      </div>
+      {%- if section.settings.texto != blank -%}<p class="ac-texto ac-vitrine__texto">{{ section.settings.texto }}</p>{%- endif -%}
+    </div>
+    <div class="ac-grade">
+      {%- for block in section.blocks -%}
+        {%- if block.settings.produto != blank -%}
+          <div {{ block.shopify_attributes }}>{% render 'ac-card', produto: block.settings.produto, titulo: block.settings.titulo, selo: block.settings.selo, desc: block.settings.desc %}</div>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if section.blocks.size == 0 and section.settings.colecao != blank -%}
+        {%- for p in section.settings.colecao.products limit: 6 -%}<div>{% render 'ac-card', produto: p %}</div>{%- endfor -%}
+      {%- endif -%}
+    </div>
+    {%- if section.settings.botao != blank and section.settings.link != blank -%}
+      <div class="ac-vitrine__mais"><a class="ac-btn ac-btn--contorno" href="{{ section.settings.link }}">{{ section.settings.botao }}</a></div>
+    {%- endif -%}
+  </div>
+</section>
+<style>
+  .ac-vitrine__cabeca { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; padding-bottom: 36px; margin-bottom: 48px; border-bottom: 1px solid var(--ac-linha); }
+  .ac-vitrine__texto { max-width: 390px; margin: 0; }
+  .ac-vitrine__mais { margin-top: 64px; text-align: center; }
+  @media (max-width: 749px) { .ac-vitrine__cabeca { padding-bottom: 24px; margin-bottom: 28px; } .ac-vitrine__mais { margin-top: 36px; } }
+</style>
+{% schema %}
+{
+  "name": "Ateliê · Vitrine",
+  "tag": "div",
+  "class": "section-ac-vitrine",
+  "settings": [
+    { "type": "text", "id": "olho", "label": "Linha acima do título", "default": "A coleção" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Os favoritos da casa" },
+    { "type": "textarea", "id": "texto", "label": "Texto", "default": "As peças que mais saem do ateliê — e as escolhas certeiras de quem já presenteia alguém da família." },
+    { "type": "collection", "id": "colecao", "label": "Coleção (usada se não houver produtos escolhidos)" },
+    { "type": "text", "id": "botao", "label": "Botão", "default": "Ver todas as peças na loja" },
+    { "type": "url", "id": "link", "label": "Link do botão" },
+    { "type": "text", "id": "ancora", "label": "Âncora", "default": "pecas" }
+  ],
+  "blocks": [
+    { "type": "produto", "name": "Produto", "limit": 12, "settings": [
+      { "type": "product", "id": "produto", "label": "Produto" },
+      { "type": "text", "id": "titulo", "label": "Nome no cartão (vazio = nome do produto)" },
+      { "type": "text", "id": "selo", "label": "Selo (opcional)" },
+      { "type": "text", "id": "desc", "label": "Descrição curta" }
+    ] }
+  ],
+  "presets": [ { "name": "Ateliê · Vitrine" } ]
+}
+{% endschema %}
