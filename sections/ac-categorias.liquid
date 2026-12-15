@@ -1,0 +1,85 @@
+{{ 'ac-craft.css' | asset_url | stylesheet_tag }}
+<section class="ac ac-cat" id="{{ section.settings.ancora | default: 'categorias' }}">
+  <div class="ac-larg">
+    {%- if section.settings.olho != blank or section.settings.titulo != blank -%}
+      <div class="ac-cat__cabeca">
+        {%- if section.settings.olho != blank -%}<p class="ac-olho">{{ section.settings.olho }}</p>{%- endif -%}
+        {%- if section.settings.titulo != blank -%}<h2 class="ac-titulo ac-cat__titulo">{{ section.settings.titulo }}</h2>{%- endif -%}
+      </div>
+    {%- endif -%}
+    <div class="ac-cat__grade">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign col = block.settings.colecao
+          assign foto = block.settings.imagem
+          if foto == blank and col != blank
+            assign foto = col.image | default: col.products.first.featured_image
+          endif
+          assign destino = block.settings.link | default: col.url | default: '/collections/all'
+          assign nome = block.settings.titulo | default: col.title
+        -%}
+        <a class="ac-cat__item" href="{{ destino }}" {{ block.shopify_attributes }}>
+          <span class="ac-cat__foto">
+            {%- if foto != blank -%}
+              {{ foto | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 50vw, 50vw', widths: '400, 600, 900, 1200', alt: nome }}
+            {%- endif -%}
+          </span>
+          <span class="ac-cat__info">
+            <span class="ac-cat__nome">{{ nome }}</span>
+            {%- if block.settings.texto != blank -%}<span class="ac-cat__texto">{{ block.settings.texto }}</span>{%- endif -%}
+            <span class="ac-cat__link">{{ block.settings.botao | default: 'Ver peças' }} <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+<style>
+  .ac .ac-cat__cabeca, .ac-cat__cabeca { text-align: center; margin-bottom: 32px; }
+  .ac-cat__cabeca .ac-olho { justify-content: center; }
+  .ac-cat__titulo { font-size: clamp(30px, 3.4vw, 42px); }
+  .ac-cat { padding: clamp(48px, 6vw, 88px) 0 0; }
+  .ac-cat__grade { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .ac-cat__item { display: block; }
+  .ac-cat__foto { display: block; position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: var(--ac-creme); }
+  .ac-cat__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease; }
+  .ac-cat__item:hover .ac-cat__foto img { transform: scale(1.04); }
+  .ac-cat__info { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding-top: 18px; }
+  .ac-cat__nome { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; line-height: 1.1; color: var(--ac-tinta); }
+  .ac-cat__texto { flex: 1 1 auto; font-size: 13.5px; color: var(--ac-suave); }
+  .ac-cat__link { margin-left: auto; padding-bottom: 4px; border-bottom: 1px solid currentColor; font-size: 10px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--ac-couro); }
+  @media (max-width: 749px) {
+    .ac-cat { padding-top: 36px; }
+    .ac-cat__cabeca { margin-bottom: 18px; }
+    .ac-cat__titulo { font-size: 26px; }
+    .ac-cat__grade { gap: 12px; }
+    .ac-cat__foto { aspect-ratio: 5 / 4; }
+    .ac-cat__info { display: block; padding-top: 10px; }
+    .ac-cat__nome { display: block; font-size: 21px; }
+    .ac-cat__texto { display: none; }
+    .ac-cat__link { display: inline-block; margin-top: 6px; font-size: 9px; letter-spacing: .18em; }
+  }
+</style>
+{% schema %}
+{
+  "name": "Ateliê · Categorias",
+  "tag": "div",
+  "class": "section-ac-categorias",
+  "settings": [
+    { "type": "text", "id": "olho", "label": "Linha acima do título", "default": "Comece por aqui" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Para quem é a peça?" },
+    { "type": "text", "id": "ancora", "label": "Âncora", "default": "categorias" }
+  ],
+  "blocks": [
+    { "type": "categoria", "name": "Categoria", "limit": 4, "settings": [
+      { "type": "collection", "id": "colecao", "label": "Coleção" },
+      { "type": "image_picker", "id": "imagem", "label": "Foto", "info": "Vazio = usa a imagem da coleção." },
+      { "type": "text", "id": "titulo", "label": "Nome", "info": "Vazio = nome da coleção." },
+      { "type": "text", "id": "texto", "label": "Linha pequena (só no computador)" },
+      { "type": "text", "id": "botao", "label": "Texto do link", "default": "Ver peças" },
+      { "type": "url", "id": "link", "label": "Link (vazio = página da coleção)" }
+    ] }
+  ],
+  "presets": [ { "name": "Ateliê · Categorias", "blocks": [ { "type": "categoria" }, { "type": "categoria" } ] } ]
+}
+{% endschema %}
