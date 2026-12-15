@@ -8,14 +8,14 @@
       </div>
       {%- if section.settings.texto != blank -%}<p class="ac-texto ac-vitrine__texto">{{ section.settings.texto }}</p>{%- endif -%}
     </div>
-    <div class="ac-grade">
+    <div class="ac-grade ac-grade--{{ section.settings.colunas | default: 3 }}">
       {%- for block in section.blocks -%}
         {%- if block.settings.produto != blank -%}
           <div {{ block.shopify_attributes }}>{% render 'ac-card', produto: block.settings.produto, titulo: block.settings.titulo, selo: block.settings.selo, desc: block.settings.desc %}</div>
         {%- endif -%}
       {%- endfor -%}
       {%- if section.blocks.size == 0 and section.settings.colecao != blank -%}
-        {%- for p in section.settings.colecao.products limit: 6 -%}<div>{% render 'ac-card', produto: p %}</div>{%- endfor -%}
+        {%- for p in section.settings.colecao.products limit: section.settings.quantidade -%}<div>{% render 'ac-card', produto: p, selo: section.settings.selo_padrao %}</div>{%- endfor -%}
       {%- endif -%}
     </div>
     {%- if section.settings.botao != blank and section.settings.link != blank -%}
@@ -27,6 +27,10 @@
   .ac-vitrine__cabeca { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; padding-bottom: 36px; margin-bottom: 48px; border-bottom: 1px solid var(--ac-linha); }
   .ac-vitrine__texto { max-width: 390px; margin: 0; }
   .ac-vitrine__mais { margin-top: 64px; text-align: center; }
+  .ac-grade--4 { grid-template-columns: repeat(4, 1fr); gap: 48px 24px; }
+  .ac-grade--4 .ac-card__nome { font-size: 20px; }
+  .ac-grade .ac-card__nome { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  @media (max-width: 989px) { .ac-grade--4 { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 749px) { .ac-secao:has(.ac-vitrine__cabeca) { padding-top: 30px; } .ac-vitrine__cabeca { padding-bottom: 16px; margin-bottom: 20px; } .ac-vitrine__cabeca .ac-olho { margin-bottom: 8px; } .ac-vitrine__texto { display: none; } .ac-vitrine__mais { margin-top: 36px; } }
 </style>
 {% schema %}
@@ -39,6 +43,9 @@
     { "type": "text", "id": "titulo", "label": "Título", "default": "Os favoritos da casa" },
     { "type": "textarea", "id": "texto", "label": "Texto", "default": "As peças que mais saem do ateliê — e as escolhas certeiras de quem já presenteia alguém da família." },
     { "type": "collection", "id": "colecao", "label": "Coleção (usada se não houver produtos escolhidos)" },
+    { "type": "range", "id": "quantidade", "label": "Quantos produtos da coleção", "min": 2, "max": 12, "step": 1, "default": 6 },
+    { "type": "text", "id": "selo_padrao", "label": "Selo nos produtos da coleção (opcional)" },
+    { "type": "select", "id": "colunas", "label": "Colunas no computador", "default": "3", "options": [ { "value": "3", "label": "3" }, { "value": "4", "label": "4" } ] },
     { "type": "text", "id": "botao", "label": "Botão", "default": "Ver todas as peças na loja" },
     { "type": "url", "id": "link", "label": "Link do botão" },
     { "type": "text", "id": "ancora", "label": "Âncora", "default": "pecas" }
