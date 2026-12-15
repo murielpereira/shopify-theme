@@ -1043,11 +1043,44 @@
         "titulo_destaque": "presentear",
         "texto": "O que mais perguntam sobre as peças, o prazo e o envio para todo o Brasil."
       }
+    },
+    "ac_categorias": {
+      "type": "ac-categorias",
+      "blocks": {
+        "cat_cao": {
+          "type": "categoria",
+          "settings": {
+            "colecao": "cachorros",
+            "titulo": "Para cachorros",
+            "texto": "Coleiras, peitorais, guias e kits",
+            "botao": "Ver peças"
+          }
+        },
+        "cat_gato": {
+          "type": "categoria",
+          "settings": {
+            "colecao": "gatos",
+            "titulo": "Para gatos",
+            "texto": "Coleiras com fecho anti-pânico e kits",
+            "botao": "Ver peças"
+          }
+        }
+      },
+      "block_order": [
+        "cat_cao",
+        "cat_gato"
+      ],
+      "settings": {
+        "olho": "Comece por aqui",
+        "titulo": "Para quem é a peça?",
+        "ancora": "categorias"
+      }
     }
   },
   "order": [
     "ac_hero",
     "ac_faixa",
+    "ac_categorias",
     "ac_vitrine",
     "ac_lancamentos",
     "ac_avaliacoes",
