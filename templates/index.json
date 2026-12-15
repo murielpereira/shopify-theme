@@ -12,7 +12,9 @@
     "ac_hero": {
       "type": "ac-hero",
       "settings": {
-        "imagem_url": "https://media.base44.com/images/public/user_696140e3e9bcf437e80c2110/4dbb0aea4c67ecd06e80728a4188171a_cb548923-cb76-4118-a71e-2732cf02fe59_00001.jpg",
+        "imagem": "shopify://shop_images/cb548923-cb76-4118-a71e-2732cf02fe59_00001.jpg",
+        "imagem_mobile": "shopify://shop_images/6a9004a9-e7d2-44d7-8233-6470a3e7083f_00001.jpg",
+        "imagem_url": "",
         "foco_link": "70% 50%",
         "lado": "esquerda",
         "altura": 86,
@@ -142,9 +144,27 @@
         "titulo": "Os favoritos da casa",
         "texto": "As peças que mais saem por aqui.",
         "colecao": "",
+        "quantidade": 6,
+        "selo_padrao": "",
+        "colunas": "3",
         "botao": "Ver todas as peças na loja",
         "link": "/collections/mais-vendidos",
         "ancora": "pecas"
+      }
+    },
+    "ac_lancamentos": {
+      "type": "ac-vitrine",
+      "settings": {
+        "olho": "Acabou de sair do ateliê",
+        "titulo": "Lançamentos",
+        "texto": "As peças mais novas da Âme, feitas à mão como todas as outras.",
+        "colecao": "lancamentos",
+        "quantidade": 4,
+        "selo_padrao": "Novo",
+        "colunas": "4",
+        "botao": "Ver todos os lançamentos",
+        "link": "/collections/lancamentos",
+        "ancora": "lancamentos"
       }
     },
     "ac_atelie": {
@@ -976,21 +996,6 @@
         "titulo": "Antes de",
         "titulo_destaque": "presentear",
         "texto": "O que mais perguntam sobre as peças, o prazo e o envio para todo o Brasil."
-      }
-    },
-    "ac_lancamentos": {
-      "type": "ac-vitrine",
-      "settings": {
-        "olho": "Acabou de sair do ateliê",
-        "titulo": "Lançamentos",
-        "texto": "As peças mais novas da Âme, feitas à mão como todas as outras.",
-        "colecao": "lancamentos",
-        "quantidade": 4,
-        "selo_padrao": "Novo",
-        "colunas": "4",
-        "botao": "Ver todos os lançamentos",
-        "link": "/collections/lancamentos",
-        "ancora": "lancamentos"
       }
     }
   },
