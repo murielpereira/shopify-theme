@@ -73,6 +73,40 @@
       ],
       "settings": {}
     },
+    "ac_categorias": {
+      "type": "ac-categorias",
+      "blocks": {
+        "cat_cao": {
+          "type": "categoria",
+          "settings": {
+            "colecao": "cachorros",
+            "titulo": "Para cachorros",
+            "texto": "Coleiras, peitorais, guias e kits",
+            "botao": "Ver peças",
+            "link": ""
+          }
+        },
+        "cat_gato": {
+          "type": "categoria",
+          "settings": {
+            "colecao": "gatos",
+            "titulo": "Para gatos",
+            "texto": "Coleiras com fecho anti-pânico e kits",
+            "botao": "Ver peças",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "cat_cao",
+        "cat_gato"
+      ],
+      "settings": {
+        "olho": "Comece por aqui",
+        "titulo": "Para quem é a peça?",
+        "ancora": "categorias"
+      }
+    },
     "ac_vitrine": {
       "type": "ac-vitrine",
       "blocks": {
@@ -167,6 +201,55 @@
         "ancora": "lancamentos"
       }
     },
+    "ac_avaliacoes": {
+      "type": "ac-avaliacoes",
+      "blocks": {
+        "attr_1": {
+          "type": "item",
+          "settings": {
+            "titulo": "Aparência",
+            "texto": "Delicada, leve e fiel ao que aparece na foto."
+          }
+        },
+        "attr_2": {
+          "type": "item",
+          "settings": {
+            "titulo": "Qualidade",
+            "texto": "Couro firme, acabamento bem-feito e costura caprichada."
+          }
+        },
+        "attr_3": {
+          "type": "item",
+          "settings": {
+            "titulo": "Conforto",
+            "texto": "Macia no pescoço, não machuca nem deixa marcas."
+          }
+        }
+      },
+      "block_order": [
+        "attr_1",
+        "attr_2",
+        "attr_3"
+      ],
+      "settings": {
+        "imagem": "shopify://shop_images/4c06513c-d880-42c7-a1f6-6902f980fcca_00001.jpg",
+        "imagem_url": "",
+        "olho": "Quem já tem",
+        "titulo": "Feito para durar. Usado todos os dias.",
+        "nota": "4,9",
+        "resumo": "1.331 avaliações · 98% recomendam",
+        "botao": "",
+        "link": "",
+        "galeria_titulo": "Fotos de quem já tem",
+        "produto_1": "kit-lucky",
+        "produto_2": "coleira-de-couro-para-gatos-luna",
+        "produto_3": "coleira-de-couro-julie",
+        "produto_4": "coleira-de-couro-kylie",
+        "galeria_qtd": 8,
+        "ocultar": "",
+        "loja": "ameacessoriospet"
+      }
+    },
     "ac_atelie": {
       "type": "ac-atelie",
       "blocks": {
@@ -213,6 +296,7 @@
         "passo_4",
         "passo_5"
       ],
+      "disabled": true,
       "settings": {
         "imagem": "shopify://shop_images/IMG_7349.heic",
         "imagem_url": "",
@@ -221,25 +305,10 @@
         "titulo": "Ela não existia antes do seu pedido",
         "texto": "As peças da Âme não são feitas em série. Cada pedido aprovado dá início a uma peça nova, feita do começo ao fim pela nossa equipe de artesãos.",
         "nota": "Produção artesanal de 3 a 5 dias úteis antes do envio · cada peça que sai daqui é única"
-      },
-      "disabled": true
+      }
     },
     "ac_personalizar": {
       "type": "ac-personalizar",
-      "settings": {
-        "imagem_url": "https://www.ameacessoriospet.com.br/cdn/shop/files/allure-off-ouro.jpg",
-        "legenda": "Coleira Atena · Allure com Off White e metal ouro",
-        "olho": "Personalização",
-        "titulo": "Feita para um só pet.",
-        "titulo_destaque": "O seu.",
-        "texto": "Você escolhe o couro, o metal e o que vai gravado. A gente corta, costura e confere cada detalhe antes de colocar na caixa.",
-        "itens": "15 cores de couro bovino legítimo e 4 acabamentos de metal\nPingente gravado frente e verso: nome do pet, nome do tutor e telefone\nTamanho conferido pela nossa equipe antes de cortar o couro\nFivela e argola no mesmo acabamento, costuradas à mão",
-        "botao1": "Criar a coleira do meu pet",
-        "link1": "/products/coleira-de-couro-atena",
-        "botao2": "Ver todos os modelos",
-        "link2": "/collections/mais-vendidos",
-        "passos_titulo": "Como é feita · do couro à caixa"
-      },
       "blocks": {
         "passo_1": {
           "type": "passo",
@@ -283,53 +352,20 @@
         "passo_3",
         "passo_4",
         "passo_5"
-      ]
-    },
-    "ac_avaliacoes": {
-      "type": "ac-avaliacoes",
-      "blocks": {
-        "attr_1": {
-          "type": "item",
-          "settings": {
-            "titulo": "Aparência",
-            "texto": "Delicada, leve e fiel ao que aparece na foto."
-          }
-        },
-        "attr_2": {
-          "type": "item",
-          "settings": {
-            "titulo": "Qualidade",
-            "texto": "Couro firme, acabamento bem-feito e costura caprichada."
-          }
-        },
-        "attr_3": {
-          "type": "item",
-          "settings": {
-            "titulo": "Conforto",
-            "texto": "Macia no pescoço, não machuca nem deixa marcas."
-          }
-        }
-      },
-      "block_order": [
-        "attr_1",
-        "attr_2",
-        "attr_3"
       ],
       "settings": {
-        "imagem": "shopify://shop_images/4c06513c-d880-42c7-a1f6-6902f980fcca_00001.jpg",
-        "imagem_url": "",
-        "olho": "Quem já tem",
-        "titulo": "Feito para durar. Usado todos os dias.",
-        "nota": "4,9",
-        "resumo": "1.331 avaliações · 98% recomendam",
-        "botao": "",
-        "link": "",
-        "galeria_titulo": "Fotos de quem já tem",
-        "produto_1": "coleira-de-couro-atena",
-        "produto_2": "coleira-de-couro-para-gatos-luna",
-        "produto_3": "coleira-de-couro-julie",
-        "produto_4": "guia-de-couro-atena",
-        "galeria_qtd": 12
+        "imagem_url": "https://www.ameacessoriospet.com.br/cdn/shop/files/allure-off-ouro.jpg",
+        "legenda": "Coleira Atena · Allure com Off White e metal ouro",
+        "olho": "Personalização",
+        "titulo": "Feita para um só pet.",
+        "titulo_destaque": "O seu.",
+        "texto": "Você escolhe o couro, o metal e o que vai gravado. A gente corta, costura e confere cada detalhe antes de colocar na caixa.",
+        "itens": "15 cores de couro bovino legítimo e 4 acabamentos de metal\nPingente gravado frente e verso: nome do pet, nome do tutor e telefone\nTamanho conferido pela nossa equipe antes de cortar o couro\nFivela e argola no mesmo acabamento, costuradas à mão",
+        "botao1": "Criar a coleira do meu pet",
+        "link1": "/products/coleira-de-couro-atena",
+        "botao2": "Ver todos os modelos",
+        "link2": "/collections/mais-vendidos",
+        "passos_titulo": "Como é feita · do couro à caixa"
       }
     },
     "ac_faq": {
@@ -1048,38 +1084,6 @@
         "titulo": "Antes de",
         "titulo_destaque": "presentear",
         "texto": "O que mais perguntam sobre as peças, o prazo e o envio para todo o Brasil."
-      }
-    },
-    "ac_categorias": {
-      "type": "ac-categorias",
-      "blocks": {
-        "cat_cao": {
-          "type": "categoria",
-          "settings": {
-            "colecao": "cachorros",
-            "titulo": "Para cachorros",
-            "texto": "Coleiras, peitorais, guias e kits",
-            "botao": "Ver peças"
-          }
-        },
-        "cat_gato": {
-          "type": "categoria",
-          "settings": {
-            "colecao": "gatos",
-            "titulo": "Para gatos",
-            "texto": "Coleiras com fecho anti-pânico e kits",
-            "botao": "Ver peças"
-          }
-        }
-      },
-      "block_order": [
-        "cat_cao",
-        "cat_gato"
-      ],
-      "settings": {
-        "olho": "Comece por aqui",
-        "titulo": "Para quem é a peça?",
-        "ancora": "categorias"
       }
     }
   },
