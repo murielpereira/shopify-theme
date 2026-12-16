@@ -23,6 +23,78 @@
       {%- if section.settings.botao != blank and section.settings.link != blank -%}<a class="ac-link ac-aval__link" href="{{ section.settings.link }}">{{ section.settings.botao }} <span aria-hidden="true">→</span></a>{%- endif -%}
     </div>
   </div>
+  {%- liquid
+    assign ids = ''
+    for i in (1..4)
+      assign chave = 'produto_' | append: i
+      assign p = section.settings[chave]
+      if p != blank
+        assign ids = ids | append: p.id | append: ','
+      endif
+    endfor
+  -%}
+  {%- if ids != blank -%}
+    <div class="ac-larg ac-galeria" data-ac-galeria data-ids="{{ ids }}" data-loja="{{ section.settings.loja | default: 'ameacessoriospet' }}" data-qtd="{{ section.settings.galeria_qtd | default: 10 }}" hidden>
+      <div class="ac-galeria__cabeca">
+        <p class="ac-olho">{{ section.settings.galeria_titulo | default: 'Fotos de quem já tem' }}</p>
+        <p class="ac-galeria__dica">Fotos reais enviadas por clientes</p>
+      </div>
+      <div class="ac-galeria__lista" data-lista></div>
+    </div>
+    <script>
+      (function () {
+        var box = document.currentScript.previousElementSibling;
+        if (!box || !window.fetch) return;
+        var ids = box.getAttribute('data-ids').split(',').filter(Boolean);
+        var loja = box.getAttribute('data-loja');
+        var qtd = parseInt(box.getAttribute('data-qtd'), 10) || 10;
+        var api = 'https://reviews-api.konfidency.com.br/' + loja + '/';
+        function pega(id) {
+          return fetch(api + id + '/summary/helpfulScore,desc?pageSize=20&page=1&filterMedia=any')
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .catch(function () { return null; });
+        }
+        Promise.all(ids.map(pega)).then(function (res) {
+          var grupos = res.map(function (r) {
+            var lista = (r && r.reviews && r.reviews[0] && r.reviews[0].reviews) || [];
+            lista = lista.filter(function (v) { return v.rating >= 4 && v.pictures && v.pictures.length; });
+            lista.sort(function (a, b) { return (b.text ? 1 : 0) - (a.text ? 1 : 0); });
+            return lista;
+          });
+          var todas = [], i = 0, sobrou = true;
+          while (todas.length < qtd && sobrou) {
+            sobrou = false;
+            grupos.forEach(function (g) { if (g[i] && todas.length < qtd) { todas.push(g[i]); sobrou = true; } });
+            i++;
+          }
+          if (!todas.length) return;
+          var alvo = box.querySelector('[data-lista]');
+          todas.forEach(function (v) {
+            var foto = v.pictures[0];
+            var prod = v.productReviewed || {};
+            var a = document.createElement('a');
+            a.className = 'ac-galeria__item';
+            a.href = prod.url ? prod.url.replace(/^https?:\/\/[^\/]+/, '') : '#';
+            var fig = document.createElement('span');
+            fig.className = 'ac-galeria__foto';
+            var img = document.createElement('img');
+            img.src = foto.url; img.loading = 'lazy'; img.alt = 'Foto de cliente: ' + (prod.name || 'peça Âme');
+            img.onerror = function () { if (foto.thumb && img.src !== foto.thumb) img.src = foto.thumb; };
+            fig.appendChild(img);
+            if (v.pictures.length > 1) { var n = document.createElement('span'); n.className = 'ac-galeria__mais'; n.textContent = '+' + (v.pictures.length - 1); fig.appendChild(n); }
+            a.appendChild(fig);
+            var est = document.createElement('span'); est.className = 'ac-galeria__estrelas'; est.textContent = '★★★★★'.slice(0, v.rating); a.appendChild(est);
+            if (v.text) { var t = document.createElement('span'); t.className = 'ac-galeria__texto'; t.textContent = '“' + v.text.trim() + '”'; a.appendChild(t); }
+            var nome = document.createElement('span'); nome.className = 'ac-galeria__nome';
+            nome.textContent = (v.name || '').trim() + (prod.name ? ' · ' + prod.name.split('|').pop().trim() : '');
+            a.appendChild(nome);
+            alvo.appendChild(a);
+          });
+          box.hidden = false;
+        });
+      })();
+    </script>
+  {%- endif -%}
 </section>
 <style>
   .ac-aval { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
@@ -37,6 +109,26 @@
   .ac-aval__lista dd { margin: 2px 0 0; font-size: 14px; color: var(--ac-suave); }
   .ac-aval__link { margin-top: 26px; }
   @media (max-width: 749px) { .ac-aval { grid-template-columns: 1fr; gap: 32px; } }
+  .ac-galeria { margin-top: clamp(48px, 6vw, 80px); }
+  .ac-galeria__cabeca { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--ac-linha); }
+  .ac-galeria__cabeca .ac-olho { margin: 0; }
+  .ac-galeria__dica { margin: 0; font-size: 12px; color: var(--ac-suave); }
+  .ac-galeria__lista { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 4 * 18px) / 5); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 6px; }
+  .ac-galeria__lista::-webkit-scrollbar { display: none; }
+  .ac-galeria__item { display: flex; flex-direction: column; gap: 6px; scroll-snap-align: start; color: var(--ac-tinta); }
+  .ac-galeria__foto { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; background: var(--ac-creme); }
+  .ac-galeria__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s ease; }
+  .ac-galeria__item:hover .ac-galeria__foto img { transform: scale(1.04); }
+  .ac-galeria__mais { position: absolute; right: 10px; bottom: 10px; padding: 3px 8px; background: rgba(26,26,26,.7); color: #fff; font-size: 11px; }
+  .ac-galeria__estrelas { margin-top: 6px; color: var(--ac-couro); font-size: 12px; letter-spacing: 2px; }
+  .ac-galeria__texto { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 17px; line-height: 1.3; }
+  .ac-galeria__nome { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ac-suave); }
+  @media (max-width: 989px) { .ac-galeria__lista { grid-auto-columns: 38%; } }
+  @media (max-width: 749px) {
+    .ac-galeria__lista { grid-auto-columns: 62%; gap: 12px; margin-right: calc(-1 * clamp(20px, 4vw, 60px)); padding-right: 20px; }
+    .ac-galeria__dica { display: none; }
+    .ac-galeria__texto { font-size: 16px; }
+  }
 </style>
 {% schema %}
 {
@@ -51,7 +143,15 @@
     { "type": "text", "id": "nota", "label": "Nota", "default": "4,9" },
     { "type": "text", "id": "resumo", "label": "Resumo", "default": "1.331 avaliações · 98% recomendam" },
     { "type": "text", "id": "botao", "label": "Link de texto (opcional)" },
-    { "type": "url", "id": "link", "label": "Link" }
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "header", "content": "Fotos de clientes (Konfidency)" },
+    { "type": "text", "id": "galeria_titulo", "label": "Título da galeria", "default": "Fotos de quem já tem" },
+    { "type": "product", "id": "produto_1", "label": "Puxar fotos do produto 1" },
+    { "type": "product", "id": "produto_2", "label": "Produto 2" },
+    { "type": "product", "id": "produto_3", "label": "Produto 3" },
+    { "type": "product", "id": "produto_4", "label": "Produto 4" },
+    { "type": "range", "id": "galeria_qtd", "label": "Quantas fotos", "min": 4, "max": 20, "step": 1, "default": 10 },
+    { "type": "text", "id": "loja", "label": "Código da loja no Konfidency", "default": "ameacessoriospet" }
   ],
   "blocks": [
     { "type": "item", "name": "Atributo", "limit": 5, "settings": [
