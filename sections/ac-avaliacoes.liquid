@@ -34,7 +34,7 @@
     endfor
   -%}
   {%- if ids != blank -%}
-    <div class="ac-larg ac-galeria" data-ac-galeria data-ids="{{ ids }}" data-loja="{{ section.settings.loja | default: 'ameacessoriospet' }}" data-qtd="{{ section.settings.galeria_qtd | default: 10 }}" hidden>
+    <div class="ac-larg ac-galeria" data-ac-galeria data-ids="{{ ids }}" data-loja="{{ section.settings.loja | default: 'ameacessoriospet' }}" data-qtd="{{ section.settings.galeria_qtd | default: 10 }}" data-ocultar="{{ section.settings.ocultar | newline_to_br | split: '<br />' | join: '|' | strip_newlines | escape }}" hidden>
       <div class="ac-galeria__cabeca">
         <p class="ac-olho">{{ section.settings.galeria_titulo | default: 'Fotos de quem já tem' }}</p>
         <p class="ac-galeria__dica">Fotos reais enviadas por clientes</p>
@@ -44,53 +44,83 @@
     <script>
       (function () {
         var box = document.currentScript.previousElementSibling;
-        if (!box || !window.fetch) return;
+        if (!box || !window.fetch || !window.Promise) return;
         var ids = box.getAttribute('data-ids').split(',').filter(Boolean);
         var loja = box.getAttribute('data-loja');
         var qtd = parseInt(box.getAttribute('data-qtd'), 10) || 10;
+        var ocultar = (box.getAttribute('data-ocultar') || '').toLowerCase().split('|').map(function (x) { return x.trim(); }).filter(Boolean);
         var api = 'https://reviews-api.konfidency.com.br/' + loja + '/';
         function pega(id) {
-          return fetch(api + id + '/summary/helpfulScore,desc?pageSize=20&page=1&filterMedia=any')
+          return fetch(api + id + '/summary/helpfulScore,desc?pageSize=30&page=1&filterMedia=any')
             .then(function (r) { return r.ok ? r.json() : null; })
             .catch(function () { return null; });
+        }
+        function emPe(foto) {
+          return new Promise(function (ok) {
+            var t = new Image(), feito = false;
+            function fim(v) { if (!feito) { feito = true; ok(v); } }
+            t.onload = function () { fim(t.naturalWidth > 0 && t.naturalWidth <= t.naturalHeight * 1.2); };
+            t.onerror = function () { fim(false); };
+            setTimeout(function () { fim(false); }, 6000);
+            t.src = foto.thumb || foto.url;
+          });
+        }
+        function monta(v, foto, total) {
+          var prod = v.productReviewed || {};
+          var a = document.createElement('a');
+          a.className = 'ac-galeria__item';
+          a.href = prod.url ? prod.url.replace(/^https?:\/\/[^\/]+/, '') : '#';
+          var fig = document.createElement('span');
+          fig.className = 'ac-galeria__foto';
+          var img = document.createElement('img');
+          img.src = foto.url; img.loading = 'lazy'; img.decoding = 'async'; img.alt = 'Foto de cliente: ' + (prod.name || 'peça Âme');
+          fig.appendChild(img);
+          if (total > 1) { var n = document.createElement('span'); n.className = 'ac-galeria__mais'; n.textContent = '+' + (total - 1); fig.appendChild(n); }
+          a.appendChild(fig);
+          var est = document.createElement('span'); est.className = 'ac-galeria__estrelas'; est.textContent = '★★★★★'.slice(0, v.rating); a.appendChild(est);
+          if (v.text) { var t = document.createElement('span'); t.className = 'ac-galeria__texto'; t.textContent = '“' + v.text.trim() + '”'; a.appendChild(t); }
+          var nome = document.createElement('span'); nome.className = 'ac-galeria__nome';
+          nome.textContent = (v.name || '').trim() + (prod.name ? ' · ' + prod.name.split('|').pop().trim() : '');
+          a.appendChild(nome);
+          return a;
         }
         Promise.all(ids.map(pega)).then(function (res) {
           var grupos = res.map(function (r) {
             var lista = (r && r.reviews && r.reviews[0] && r.reviews[0].reviews) || [];
-            lista = lista.filter(function (v) { return v.rating >= 4 && v.pictures && v.pictures.length; });
+            lista = lista.filter(function (v) {
+              if (!(v.rating >= 4 && v.pictures && v.pictures.length)) return false;
+              var nm = (v.name || '').toLowerCase().trim();
+              return ocultar.indexOf(nm) < 0 && ocultar.indexOf(v._id) < 0;
+            });
             lista.sort(function (a, b) { return (b.text ? 1 : 0) - (a.text ? 1 : 0); });
             return lista;
           });
-          var todas = [], i = 0, sobrou = true;
-          while (todas.length < qtd && sobrou) {
+          var fila = [], i = 0, sobrou = true;
+          while (sobrou) {
             sobrou = false;
-            grupos.forEach(function (g) { if (g[i] && todas.length < qtd) { todas.push(g[i]); sobrou = true; } });
+            grupos.forEach(function (g) { if (g[i]) { fila.push(g[i]); sobrou = true; } });
             i++;
           }
-          if (!todas.length) return;
           var alvo = box.querySelector('[data-lista]');
-          todas.forEach(function (v) {
-            var foto = v.pictures[0];
-            var prod = v.productReviewed || {};
-            var a = document.createElement('a');
-            a.className = 'ac-galeria__item';
-            a.href = prod.url ? prod.url.replace(/^https?:\/\/[^\/]+/, '') : '#';
-            var fig = document.createElement('span');
-            fig.className = 'ac-galeria__foto';
-            var img = document.createElement('img');
-            img.src = foto.url; img.loading = 'lazy'; img.alt = 'Foto de cliente: ' + (prod.name || 'peça Âme');
-            img.onerror = function () { if (foto.thumb && img.src !== foto.thumb) img.src = foto.thumb; };
-            fig.appendChild(img);
-            if (v.pictures.length > 1) { var n = document.createElement('span'); n.className = 'ac-galeria__mais'; n.textContent = '+' + (v.pictures.length - 1); fig.appendChild(n); }
-            a.appendChild(fig);
-            var est = document.createElement('span'); est.className = 'ac-galeria__estrelas'; est.textContent = '★★★★★'.slice(0, v.rating); a.appendChild(est);
-            if (v.text) { var t = document.createElement('span'); t.className = 'ac-galeria__texto'; t.textContent = '“' + v.text.trim() + '”'; a.appendChild(t); }
-            var nome = document.createElement('span'); nome.className = 'ac-galeria__nome';
-            nome.textContent = (v.name || '').trim() + (prod.name ? ' · ' + prod.name.split('|').pop().trim() : '');
-            a.appendChild(nome);
-            alvo.appendChild(a);
-          });
-          box.hidden = false;
+          var postos = 0, pos = 0;
+          function proximoLote() {
+            if (postos >= qtd || pos >= fila.length) { if (postos) box.hidden = false; return; }
+            var lote = fila.slice(pos, pos + 8); pos += 8;
+            Promise.all(lote.map(function (v) {
+              var fotos = v.pictures.slice(0, 3);
+              return Promise.all(fotos.map(emPe)).then(function (oks) {
+                var k = oks.indexOf(true);
+                return k < 0 ? null : { v: v, foto: fotos[k] };
+              });
+            })).then(function (bons) {
+              bons.forEach(function (b) {
+                if (b && postos < qtd) { alvo.appendChild(monta(b.v, b.foto, b.v.pictures.length)); postos++; }
+              });
+              if (postos) box.hidden = false;
+              proximoLote();
+            });
+          }
+          proximoLote();
         });
       })();
     </script>
@@ -151,6 +181,7 @@
     { "type": "product", "id": "produto_3", "label": "Produto 3" },
     { "type": "product", "id": "produto_4", "label": "Produto 4" },
     { "type": "range", "id": "galeria_qtd", "label": "Quantas fotos", "min": 4, "max": 20, "step": 1, "default": 10 },
+    { "type": "textarea", "id": "ocultar", "label": "Esconder avaliações destes clientes", "info": "Um nome por linha, igual aparece na foto (ex.: Paula). Fotos deitadas/de lado já são puladas automaticamente." },
     { "type": "text", "id": "loja", "label": "Código da loja no Konfidency", "default": "ameacessoriospet" }
   ],
   "blocks": [
