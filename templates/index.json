@@ -80,20 +80,22 @@
           "type": "categoria",
           "settings": {
             "colecao": "cachorros",
+            "imagem": "shopify://shop_images/e15d8042-5739-41ae-953f-3abfa02d16e9_00001.jpg",
             "titulo": "Para cachorros",
             "texto": "Coleiras, peitorais, guias e kits",
             "botao": "Ver peças",
-            "link": ""
+            "link": "shopify://collections/cachorros"
           }
         },
         "cat_gato": {
           "type": "categoria",
           "settings": {
             "colecao": "gatos",
+            "imagem": "shopify://shop_images/90e9496d-95c0-403e-9fcb-f8b384330bda_00001.jpg",
             "titulo": "Para gatos",
             "texto": "Coleiras com fecho anti-pânico e kits",
             "botao": "Ver peças",
-            "link": ""
+            "link": "shopify://collections/gatos"
           }
         }
       },
